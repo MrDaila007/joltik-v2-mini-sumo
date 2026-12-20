@@ -56,3 +56,7 @@ Premium service (3 mil, custom stackup) is possible by email quote but is not ne
 Both `.kicad_pro` now use: clearance and track min 0.15 mm, annular ring 0.2, hole-to-hole 0.35, text height 0.8 and thickness 0.15, copper-to-edge 0.7. Net classes: `Default` 0.2 mm track; `Power` 0.8 mm track, 0.8/0.4 via, for the battery, buck, 5 V and motor nets. The 0.8 mm width is a first estimate to check with `pcb-current-check` once copper exists, not a verified current rating.
 
 Result: DRC parity 0 on both. New error on both boards: U13 pad 1 (TX) is 0.6585 mm from the outline, below the 0.7 mm rule. It comes from the RP2040-Zero footprint position, which the placement left unchanged. Owner decides: move U13 or accept with Elecrow confirmation. Mask dam below 0.25 mm at U19 and U6/U7 is not covered by a KiCad rule here and still needs the Elecrow answer.
+
+## Colours
+
+Order white solder mask with black silkscreen (owner choice, 2026-12-20). Elecrow's regular service does not let the customer pick the silkscreen colour (PDF table: "Not allowed to specify"), so black silk on white mask is the factory result. Unverified: whether white mask changes the 0.25 mm dam or the narrowed 0.24 mm openings on U19 and U6/U7 (white mask is sometimes less precise). Include this in the question to Elecrow. Silkscreen contrast is good, but dark copper-free areas show the black logo only where it sits on mask.
