@@ -63,8 +63,8 @@ def main() -> int:
         evidence["led_alternatives"] = unwrap(parts.call("jlc_find_alternatives", {"lcsc": lcsc, "limit": 3}))
 
     client = StdioMcp(
-        ["node", os.environ.get("KICAD_MCP_SERVER", "/home/danila/KiCAD-MCP-Server/dist/index.js")],
-        env={"KICAD_PYTHON": os.environ.get("KICAD_PYTHON", "/home/danila/KiCAD-MCP-Server/.venv/bin/python")},
+        ["node", os.environ.get("KICAD_MCP_SERVER", os.path.expanduser("~/KiCAD-MCP-Server/dist/index.js"))],
+        env={"KICAD_PYTHON": os.environ.get("KICAD_PYTHON", os.path.expanduser("~/KiCAD-MCP-Server/.venv/bin/python"))},
         timeout=120,
     )
     try:

@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mcp_client import HttpMcp, StdioMcp
 
 PCB = Path(__file__).resolve().parents[1]
-KICAD_SERVER = os.environ.get("KICAD_MCP_SERVER", "/home/danila/KiCAD-MCP-Server/dist/index.js")
-KICAD_PYTHON = os.environ.get("KICAD_PYTHON", "/home/danila/KiCAD-MCP-Server/.venv/bin/python")
+KICAD_SERVER = os.environ.get("KICAD_MCP_SERVER", os.path.expanduser("~/KiCAD-MCP-Server/dist/index.js"))
+KICAD_PYTHON = os.environ.get("KICAD_PYTHON", os.path.expanduser("~/KiCAD-MCP-Server/.venv/bin/python"))
 PCBPARTS_URL = os.environ.get("PCBPARTS_MCP_URL", "https://pcbparts.dev/mcp")
 
 REQUIRED_KICAD = [

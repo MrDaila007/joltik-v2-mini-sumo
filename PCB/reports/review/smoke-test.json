@@ -6,9 +6,9 @@
         "message": "Created project: led_3v3",
         "project": {
           "name": "led_3v3",
-          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pro",
-          "boardPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
-          "schematicPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_sch"
+          "path": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pro",
+          "boardPath": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+          "schematicPath": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_sch"
         },
         "_backend": "swig",
         "_realtime": false,
@@ -21,8 +21,8 @@
         "message": "Opened project: led_3v3.kicad_pcb",
         "project": {
           "name": "led_3v3",
-          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pro",
-          "boardPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
+          "path": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pro",
+          "boardPath": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
         },
         "_backend": "swig",
         "_realtime": false,
@@ -93,6 +93,7 @@
           58.42,
           50.8
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             55.879999999999995,
@@ -119,6 +120,7 @@
           58.42,
           53.34
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             55.879999999999995,
@@ -145,6 +147,7 @@
           76.2,
           44.45
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             76.2,
@@ -171,6 +174,7 @@
           76.2,
           57.15
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             76.2,
@@ -197,6 +201,7 @@
           101.6,
           39.37
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             101.6,
@@ -223,6 +228,7 @@
           101.6,
           52.07
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             101.6,
@@ -249,6 +255,7 @@
           133.35,
           50.8
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             130.81,
@@ -275,6 +282,7 @@
           120.65,
           50.8
         ],
+        "label_type": "label",
         "wire_stub": [
           [
             123.19,
@@ -291,12 +299,12 @@
     },
     {
       "erc_mcp": {
-        "text": "ERC result: 0 violation(s)\n  Errors: 0  Warnings: 0  Info: 0",
+        "text": "ERC result: 8 violation(s)\n  Errors: 0  Warnings: 8  Info: 0\n\n1. [warning] The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm' @ (50.8, 50.8)\n2. [warning] The current configuration does not include the symbol library 'Connector' @ (50.8, 50.8)\n3. [warning] The current configuration does not include the footprint library 'Capacitor_SMD' @ (76.2, 50.8)\n4. [warning] The current configuration does not include the symbol library 'Device' @ (76.2, 50.8)\n5. [warning] The current configuration does not include the footprint library 'Resistor_SMD' @ (101.6, 45.72)\n6. [warning] The current configuration does not include the symbol library 'Device' @ (101.6, 45.72)\n7. [warning] The current configuration does not include the footprint library 'LED_SMD' @ (127, 50.8)\n8. [warning] The current configuration does not include the symbol library 'Device' @ (127, 50.8)",
         "raw": {
           "content": [
             {
               "type": "text",
-              "text": "ERC result: 0 violation(s)\n  Errors: 0  Warnings: 0  Info: 0"
+              "text": "ERC result: 8 violation(s)\n  Errors: 0  Warnings: 8  Info: 0\n\n1. [warning] The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm' @ (50.8, 50.8)\n2. [warning] The current configuration does not include the symbol library 'Connector' @ (50.8, 50.8)\n3. [warning] The current configuration does not include the footprint library 'Capacitor_SMD' @ (76.2, 50.8)\n4. [warning] The current configuration does not include the symbol library 'Device' @ (76.2, 50.8)\n5. [warning] The current configuration does not include the footprint library 'Resistor_SMD' @ (101.6, 45.72)\n6. [warning] The current configuration does not include the symbol library 'Device' @ (101.6, 45.72)\n7. [warning] The current configuration does not include the footprint library 'LED_SMD' @ (127, 50.8)\n8. [warning] The current configuration does not include the symbol library 'Device' @ (127, 50.8)"
             }
           ]
         }
@@ -305,22 +313,21 @@
     {
       "save_after_sch": {
         "success": true,
-        "message": "Saved project to: /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "message": "Saved project to: <repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
         "project": {
           "name": "led_3v3",
-          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
+          "path": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
         },
         "_backend": "swig",
-        "_realtime": false,
-        "_backend_note": "session pinned to swig: the project was loaded via SWIG and the live KiCad GUI does not hold this board, so IPC is not used to avoid divergent board state (issue #223). Reopen the project while it is open in the GUI to pin IPC."
+        "_realtime": false
       }
     },
     {
       "create_board": {
         "success": true,
         "message": "Created board from schematic",
-        "schematicPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_sch",
-        "boardPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "schematicPath": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_sch",
+        "boardPath": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
         "sync": {
           "success": true,
           "dryRun": false,
@@ -405,21 +412,19 @@
           "points": []
         },
         "_backend": "swig",
-        "_realtime": false,
-        "_backend_note": "session pinned to swig: the project was loaded via SWIG and the live KiCad GUI does not hold this board, so IPC is not used to avoid divergent board state (issue #223). Reopen the project while it is open in the GUI to pin IPC."
+        "_realtime": false
       }
     },
     {
       "save_before_route": {
         "success": true,
-        "message": "Saved project to: /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "message": "Saved project to: <repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
         "project": {
           "name": "led_3v3",
-          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
+          "path": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
         },
         "_backend": "swig",
-        "_realtime": false,
-        "_backend_note": "session pinned to swig: the project was loaded via SWIG and the live KiCad GUI does not hold this board, so IPC is not used to avoid divergent board state (issue #223). Reopen the project while it is open in the GUI to pin IPC."
+        "_realtime": false
       }
     },
     {
@@ -428,7 +433,7 @@
         "message": "Closed project: led_3v3.kicad_pcb",
         "closed": true,
         "saved": true,
-        "savedPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "savedPath": "<repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
         "_backend": "swig",
         "_realtime": false
       }
@@ -442,7 +447,7 @@
           "model": "KT-0603R",
           "manufacturer": "Hubei KENTO Elec",
           "package": "0603",
-          "stock": 9526255,
+          "stock": 9481955,
           "price": 0.0076,
           "library_type": "basic",
           "preferred": false,
@@ -470,7 +475,7 @@
           "data_source": {
             "kind": "snapshot",
             "provider": "JLCPCB",
-            "observed_at": "2026-12-19T12:03:16Z"
+            "observed_at": "2026-12-20T12:02:37Z"
           }
         }
       ],
@@ -533,8 +538,8 @@
         ],
         "remaining_text": ""
       },
-      "data_as_of": "2026-12-19T12:03:16Z",
-      "prices_as_of": "2026-12-19T12:03:16Z"
+      "data_as_of": "2026-12-20T12:02:37Z",
+      "prices_as_of": "2026-12-20T12:02:37Z"
     },
     "resistor": {
       "results": [
@@ -543,7 +548,7 @@
           "model": "0603WAF3300T5E",
           "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
           "package": "0603",
-          "stock": 4211560,
+          "stock": 4190071,
           "price": 0.0014,
           "library_type": "basic",
           "preferred": false,
@@ -564,7 +569,7 @@
           "data_source": {
             "kind": "snapshot",
             "provider": "JLCPCB",
-            "observed_at": "2026-12-19T12:03:16Z"
+            "observed_at": "2026-12-20T12:02:37Z"
           }
         }
       ],
@@ -630,8 +635,8 @@
         ],
         "remaining_text": ""
       },
-      "data_as_of": "2026-12-19T12:03:16Z",
-      "prices_as_of": "2026-12-19T12:03:16Z"
+      "data_as_of": "2026-12-20T12:02:37Z",
+      "prices_as_of": "2026-12-20T12:02:37Z"
     },
     "capacitor": {
       "results": [
@@ -640,7 +645,7 @@
           "model": "CC0603KRX7R9BB104",
           "manufacturer": "YAGEO",
           "package": "0603",
-          "stock": 29430580,
+          "stock": 29089164,
           "price": 0.0045,
           "library_type": "basic",
           "preferred": false,
@@ -659,11 +664,11 @@
           "data_source": {
             "kind": "snapshot",
             "provider": "JLCPCB",
-            "observed_at": "2026-12-19T12:03:16Z"
+            "observed_at": "2026-12-20T12:02:37Z"
           }
         }
       ],
-      "total": 246,
+      "total": 247,
       "page_info": {
         "limit": 1,
         "offset": 0,
@@ -702,7 +707,7 @@
       "library_type_counts": {
         "basic": 1,
         "preferred": 0,
-        "extended": 245
+        "extended": 246
       },
       "no_fee_available": true,
       "parsed": {
@@ -740,8 +745,8 @@
         ],
         "remaining_text": ""
       },
-      "data_as_of": "2026-12-19T12:03:16Z",
-      "prices_as_of": "2026-12-19T12:03:16Z"
+      "data_as_of": "2026-12-20T12:02:37Z",
+      "prices_as_of": "2026-12-20T12:02:37Z"
     }
   },
   "led_part": {
@@ -749,7 +754,7 @@
     "model": "KT-0603R",
     "manufacturer": "Hubei KENTO Elec",
     "package": "0603",
-    "stock": 9526255,
+    "stock": 9481955,
     "price": 0.0076,
     "prices": [
       {
@@ -803,15 +808,15 @@
     "data_source": {
       "kind": "snapshot",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-19T12:03:16Z"
+      "observed_at": "2026-12-20T12:02:37Z"
     },
     "datasheet_pdf": "https://pcbparts.dev/mcp/datasheet/C2286",
     "has_easyeda_footprint": true,
     "easyeda_symbol_uuid": "0806368f73e1232ca543f14a515367b4",
     "easyeda_footprint_uuid": "5294e4298d7a4d9d966148b3893abd7c",
-    "data_as_of": "2026-12-19T12:03:16Z",
-    "prices_as_of": "2026-12-19T12:03:16Z",
-    "price_tiers_as_of": "2026-12-19T12:03:16Z",
+    "data_as_of": "2026-12-20T12:02:37Z",
+    "prices_as_of": "2026-12-20T12:02:37Z",
+    "price_tiers_as_of": "2026-12-20T12:02:37Z",
     "hint": "From the daily snapshot (stock >= 10) of data_as_of. live=true gives live stock, plus min_order, reel_qty, the datasheet page, maker_datasheet and lcsc_url, and checks an unknown (null) EasyEDA footprint. datasheet_pdf is usually JLCPCB's copy, which can be an old revision: check limits against the maker's current one (maker_datasheet, or its site)."
   },
   "led_pinout": {
@@ -876,7 +881,7 @@
       "model": "KT-0603R",
       "manufacturer": "Hubei KENTO Elec",
       "package": "0603",
-      "stock": 9508423,
+      "stock": 9471443,
       "price": 0.0076,
       "library_type": "basic",
       "preferred": false,
@@ -935,7 +940,7 @@
       "data_source": {
         "kind": "live_lookup",
         "provider": "JLCPCB",
-        "observed_at": "2026-12-20T01:51:05.475443+00:00"
+        "observed_at": "2026-12-20T16:21:36.711929+00:00"
       },
       "has_easyeda_footprint": true,
       "easyeda_symbol_uuid": "0806368f73e1232ca543f14a515367b4",
@@ -947,7 +952,7 @@
         "model": "NCD0805R1",
         "manufacturer": "Foshan NationStar Optoelectronics",
         "package": "0805",
-        "stock": 1597418,
+        "stock": 1535467,
         "price": 0.0133,
         "library_type": "basic",
         "preferred": false,
@@ -979,7 +984,7 @@
         "data_source": {
           "kind": "live_lookup",
           "provider": "JLCPCB",
-          "observed_at": "2026-12-20T01:51:06.871310+00:00"
+          "observed_at": "2026-12-20T16:21:38.716370+00:00"
         },
         "score": 1072,
         "score_breakdown": {
@@ -1001,7 +1006,7 @@
         "model": "GL0603UR01",
         "manufacturer": "Gui guang light",
         "package": "0603",
-        "stock": 2473273,
+        "stock": 2430962,
         "price": 0.0033,
         "library_type": "extended",
         "preferred": false,
@@ -1033,7 +1038,7 @@
         "data_source": {
           "kind": "live_lookup",
           "provider": "JLCPCB",
-          "observed_at": "2026-12-20T01:51:06.870995+00:00"
+          "observed_at": "2026-12-20T16:21:38.716094+00:00"
         },
         "score": 80,
         "score_breakdown": {
@@ -1054,7 +1059,7 @@
         "model": "XL-1608SURC-06",
         "manufacturer": "XINGLIGHT",
         "package": "0603",
-        "stock": 6246132,
+        "stock": 6238862,
         "price": 0.0037,
         "library_type": "extended",
         "preferred": false,
@@ -1082,7 +1087,7 @@
         "data_source": {
           "kind": "live_lookup",
           "provider": "JLCPCB",
-          "observed_at": "2026-12-20T01:51:06.870902+00:00"
+          "observed_at": "2026-12-20T16:21:38.715934+00:00"
         },
         "score": 78,
         "score_breakdown": {
@@ -1171,13 +1176,13 @@
         "lcsc": "C2286",
         "library_type": "basic",
         "price": 0.0076,
-        "stock": 9508423
+        "stock": 9471443
       },
       "recommended": {
         "lcsc": "C84256",
         "library_type": "basic",
         "price": 0.0133,
-        "stock": 1597418
+        "stock": 1535467
       },
       "savings": {
         "assembly_fee": 0.0,
@@ -1264,44 +1269,44 @@
     },
     "route": {
       "code": 0,
-      "stdout": "rerouted /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb\n",
+      "stdout": "rerouted <repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb\n",
       "stderr": ""
     }
   },
   "cli": {
     "erc": {
       "code": 0,
-      "stdout": "Found 0 violations\nSaved ERC Report to /home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/erc/led_3v3.erc.json\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/erc/led_3v3.erc.json\n",
+      "stdout": "Found 0 violations\nSaved ERC Report to <repo>/PCB/reports/erc/led_3v3.erc.json\n<repo>/PCB/reports/erc/led_3v3.erc.json\n",
       "stderr": ""
     },
     "drc": {
       "code": 0,
-      "stdout": "Found 0 violations\nFound 0 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to /home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/drc/led_3v3.drc.json\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/drc/led_3v3.drc.json\n",
+      "stdout": "Found 0 violations\nFound 0 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to <repo>/PCB/reports/drc/led_3v3.drc.json\n<repo>/PCB/reports/drc/led_3v3.drc.json\n",
       "stderr": ""
     },
     "bom": {
       "code": 0,
-      "stdout": "Wrote bill of materials to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.bom.csv'.\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.bom.csv\n",
+      "stdout": "Wrote bill of materials to '<repo>/PCB/smoke-test/led-3v3/fab/led_3v3.bom.csv'.\n<repo>/PCB/smoke-test/led-3v3/fab/led_3v3.bom.csv\n",
       "stderr": ""
     },
     "fab": {
       "code": 0,
-      "stdout": "Plotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Cu.gtl'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Cu.gbl'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Adhesive.gta'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Adhesive.gba'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Paste.gtp'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Paste.gbp'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Silkscreen.gto'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Silkscreen.gbo'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Mask.gts'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Mask.gbs'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Drawings.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Comments.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Eco1.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Eco2.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-Edge_Cuts.gm1'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-Margin.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Courtyard.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Courtyard.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Fab.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Fab.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_1.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_2.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_3.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_4.gbr'.\nCreated file '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/drill/led_3v3.drl'\nCreated file '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/drill/led_3v3-drl_map.pdf'.\nDone.\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab\n",
+      "stdout": "Plotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Cu.gtl'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Cu.gbl'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Adhesive.gta'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Adhesive.gba'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Paste.gtp'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Paste.gbp'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Silkscreen.gto'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Silkscreen.gbo'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Mask.gts'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Mask.gbs'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Drawings.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Comments.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Eco1.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Eco2.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-Edge_Cuts.gm1'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-Margin.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Courtyard.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Courtyard.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Fab.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Fab.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_1.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_2.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_3.gbr'.\nPlotted to '<repo>/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_4.gbr'.\nCreated file '<repo>/PCB/smoke-test/led-3v3/fab/drill/led_3v3.drl'\nCreated file '<repo>/PCB/smoke-test/led-3v3/fab/drill/led_3v3-drl_map.pdf'.\nDone.\n<repo>/PCB/smoke-test/led-3v3/fab\n",
       "stderr": ""
     },
     "pos": {
       "code": 0,
-      "stdout": "Wrote position data to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.pos.csv'.\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.pos.csv\n",
+      "stdout": "Wrote position data to '<repo>/PCB/smoke-test/led-3v3/fab/led_3v3.pos.csv'.\n<repo>/PCB/smoke-test/led-3v3/fab/led_3v3.pos.csv\n",
       "stderr": ""
     },
     "load_board": {
       "code": 0,
-      "stdout": "4 /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb\n",
+      "stdout": "4 <repo>/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb\n",
       "stderr": ""
     },
     "sch_pdf": {
       "code": 0,
-      "stdout": "Plotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.sch.pdf'.\nDone.\n",
+      "stdout": "Plotted to '<repo>/PCB/smoke-test/led-3v3/fab/led_3v3.sch.pdf'.\nDone.\n",
       "stderr": ""
     },
     "files": {

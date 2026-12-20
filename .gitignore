@@ -51,3 +51,7 @@ CAD/**/__pycache__/
 *.vtk
 *.vtu
 *.frd
+
+# Per-machine settings (copy from *.example)
+PCB/scripts/local.env
+CAD/scripts/local.env

@@ -3,6 +3,7 @@
 set -euo pipefail
 PCB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PCB_ROOT"
+[[ -f scripts/local.env ]] && source scripts/local.env
 
 need() {
   command -v "$1" >/dev/null 2>&1 || {
@@ -54,8 +55,8 @@ if [[ ! -f "$PCB_ROOT/tools/freerouting/freerouting-2.0.1.jar" ]]; then
   exit 1
 fi
 
-KICAD_MCP_SERVER="${KICAD_MCP_SERVER:-/home/danila/KiCAD-MCP-Server/dist/index.js}"
-KICAD_PYTHON="${KICAD_PYTHON:-/home/danila/KiCAD-MCP-Server/.venv/bin/python}"
+KICAD_MCP_SERVER="${KICAD_MCP_SERVER:-$HOME/KiCAD-MCP-Server/dist/index.js}"
+KICAD_PYTHON="${KICAD_PYTHON:-$HOME/KiCAD-MCP-Server/.venv/bin/python}"
 if [[ ! -f "$KICAD_MCP_SERVER" ]]; then
   echo "KiCad MCP server is not built at $KICAD_MCP_SERVER" >&2
   echo "Clone https://github.com/mixelpixx/KiCAD-MCP-Server, pin the SHA from docs/tools-deploy.md, build it, then set KICAD_MCP_SERVER and KICAD_PYTHON." >&2

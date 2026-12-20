@@ -3,6 +3,8 @@
 
 PCB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export PCB_ROOT
+# Per-machine overrides (git-ignored); template: local.env.example
+[[ -f "$PCB_ROOT/scripts/local.env" ]] && source "$PCB_ROOT/scripts/local.env"
 export PATH="$PCB_ROOT/tools/bin:$PCB_ROOT/.venv/bin:$PATH"
 kicad_flatpak_lib() {
   local current="$1" runtime="$2" suffix="$3"
@@ -34,7 +36,8 @@ for _ver in 6 7 8 9; do
   eval "export KICAD${_ver}_FOOTPRINT_DIR=\"\${KICAD${_ver}_FOOTPRINT_DIR:-\$KICAD_FOOTPRINT_DIR}\""
 done
 unset _ver
-export KICAD_MCP_SERVER="${KICAD_MCP_SERVER:-/home/danila/KiCAD-MCP-Server/dist/index.js}"
-export KICAD_PYTHON="${KICAD_PYTHON:-/home/danila/KiCAD-MCP-Server/.venv/bin/python}"
+export KICAD_MCP_DIR="${KICAD_MCP_DIR:-$HOME/KiCAD-MCP-Server}"
+export KICAD_MCP_SERVER="${KICAD_MCP_SERVER:-$KICAD_MCP_DIR/dist/index.js}"
+export KICAD_PYTHON="${KICAD_PYTHON:-$KICAD_MCP_DIR/.venv/bin/python}"
 export FREEROUTING_JAR="${FREEROUTING_JAR:-$PCB_ROOT/tools/freerouting/freerouting-2.0.1.jar}"
 export PYTHONPATH="$PCB_ROOT/tools/py314-site:$PCB_ROOT/.venv/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"

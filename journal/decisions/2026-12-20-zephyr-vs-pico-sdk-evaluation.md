@@ -33,7 +33,7 @@ This evaluation is based on verified repository files and the live host toolchai
   - `BUILD_OUTPUT_UF2`
   - Upcoming Rev 2.1: **`ti,ina237` driver** (verified present in Zephyr v4.4 at `drivers/sensor/ti/ina2xx/ina237.c` with `dts/bindings/sensor/ti,ina237.yaml`) and `ssd1306` + `CHARACTER_FRAMEBUFFER`.
 - **Host toolchain (verified):**
-  - Installed: `/home/danila/zephyrproject-v4.4` (Zephyr **`4.4.0`**), `/home/danila/zephyr-sdk-1.0.0`, `/home/danila/.local/bin/west`, `/home/danila/.local/bin/cmake`, `/usr/bin/ninja`.
+  - Installed: `~/zephyrproject-v4.4` (Zephyr **`4.4.0`**), `~/zephyr-sdk-1.0.0`, `~/.local/bin/west`, `~/.local/bin/cmake`, `/usr/bin/ninja`.
   - **Version drift bug in repo:** `west.yml` pins **`v4.3.0`** and `Makefile` hardcodes `$(HOME)/SDK/zephyrproject-v4.3` + `$(HOME)/SDK/zephyr-sdk-0.17.0` (paths do not exist).
   - **Not installed:** `~/pico-sdk` does not exist; `arm-none-eabi-gcc` is not on `PATH` (only `arm-zephyr-eabi` inside `zephyr-sdk-1.0.0`).
 - **Known silent-failure trap already hit in Zephyr:** `CONFIG_JOLTIK_DISPLAY=y` built a UF2 with zero display driver sources because `rp2040_zero.overlay` had no `ssd1306` node (`JOLTIK-43`).

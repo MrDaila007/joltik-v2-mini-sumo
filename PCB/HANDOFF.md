@@ -6,7 +6,7 @@ On the user's command, continue routing two board variants of the sumo robot. Th
 
 ## Working files
 
-The project root on the current machine is `/home/danila/Documents/joltik-v2-mini-sumo`. Working files are in `PCB/`. Commit `b533d6f` with both variants was pushed to `origin/main`.
+The project root is the repository checkout; its location differs per machine. Working files are in `PCB/`. Commit `b533d6f` with both variants was pushed to `origin/main`.
 
 | Variant | KiCad 10 project | EasyEDA Standard schematic | Prepared board nets |
 | --- | --- | --- | --- |

@@ -2,12 +2,12 @@
 # Grok loads this file when the session cwd is PCB/ or a parent walk finds it.
 
 [mcp_servers.kicad]
-command = "/usr/bin/node"
-args = ["/home/danila/KiCAD-MCP-Server/dist/index.js"]
+command = "bash"
+args = ["scripts/kicad-mcp.sh"]
 enabled = true
 startup_timeout_sec = 90
 tool_timeout_sec = 600
-env = { KICAD_PYTHON = "/home/danila/KiCAD-MCP-Server/.venv/bin/python" }
+# Paths come from scripts/local.env (see local.env.example).
 
 [mcp_servers.pcbparts]
 url = "https://pcbparts.dev/mcp"

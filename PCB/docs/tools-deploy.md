@@ -85,12 +85,12 @@ The `skidl-skills` branch is `master`. The others are cloned and then switched t
 
 The server is not in this repository. On the check machine it was built here:
 
-- directory: `/home/danila/KiCAD-MCP-Server`
+- directory: `$KICAD_MCP_DIR`
 - version: 2.10.0
-- commit: `069e08bf48f44dc8ff648841eb76273d059b7e5d`
+- commit: `1dc76a163d3f3037336515947882a6d26fefa29d`
 - license: MIT
 - entry: `dist/index.js`
-- `KICAD_PYTHON`: `/home/danila/KiCAD-MCP-Server/.venv/bin/python`
+- `KICAD_PYTHON`: `$KICAD_MCP_DIR/.venv/bin/python`
 
 This `python` is a shell wrapper. It starts Flatpak KiCad and the interpreter `.venv/flatpak/bin/python`. Inside Flatpak that is Python 3.14.10, and `pcbnew` reports `10.0.9`. Server packages live in `.venv/flatpak/lib/python3.14/site-packages`. The server dependency list is its own `requirements.txt`.
 
@@ -101,7 +101,7 @@ Build the server from its README:
 ```bash
 git clone https://github.com/mixelpixx/KiCAD-MCP-Server.git
 cd KiCAD-MCP-Server
-git checkout --detach 069e08bf48f44dc8ff648841eb76273d059b7e5d
+git checkout --detach 1dc76a163d3f3037336515947882a6d26fefa29d
 npm install
 npm run build
 ```

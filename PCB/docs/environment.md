@@ -7,7 +7,7 @@ Redeploy on another machine: [tools-deploy.md](tools-deploy.md).
 ## Start
 
 ```bash
-cd /home/danila/Documents/joltik-v2-mini-sumo/PCB
+cd <repo-root>/PCB
 source scripts/pcb-env.sh
 make check-deps
 make check-mcp
@@ -55,7 +55,7 @@ Do not update SHAs without a separate check.
 | ngspice | 42 | `PCB/tools/bin/ngspice` |
 | Freerouting | 2.0.1 | `PCB/tools/freerouting/freerouting-2.0.1.jar` |
 | Codex CLI | 0.177.4 | system |
-| KiCad MCP | 2.10.0 | `/home/danila/KiCAD-MCP-Server` |
+| KiCad MCP | 2.10.0 | `$KICAD_MCP_DIR` |
 
 ## Skills
 
@@ -123,3 +123,13 @@ The first MCP autoroute `route_pad_to_pad` produced crossings and shorts. The bo
 3. Set DigiKey/Mouser/LCSC keys if those skills are needed.
 4. Connect SheetsData only after separate consent: OAuth or API key and a payment plan.
 5. Before fabricating any board, read datasheets and run an independent review.
+
+## Per-machine paths
+
+No file in the repository holds an absolute machine path. Each machine keeps its own settings in `PCB/scripts/local.env`, which Git ignores.
+
+```bash
+cp PCB/scripts/local.env.example PCB/scripts/local.env   # then edit
+```
+
+`pcb-env.sh` reads it. The MCP configs in `.codex/`, `.grok/`, and `PCB/` start `scripts/kicad-mcp.sh`, which uses the same file. Defaults: `KICAD_MCP_DIR=$HOME/KiCAD-MCP-Server`. Run Codex or Grok from the repository root or from `PCB/`, because the configs use paths relative to the working directory.
