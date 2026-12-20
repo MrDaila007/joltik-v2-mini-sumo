@@ -35,3 +35,4 @@ __pycache__/
 /smoke-test/**/*_drc_violations.json
 /reports/review/skill-test-logs/
 
+/tools/jre21/

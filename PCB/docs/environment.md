@@ -137,3 +137,7 @@ cp PCB/scripts/local.env.example PCB/scripts/local.env   # then edit
 ## Brand font
 
 Silkscreen labels use `a_Simpler Bold` (family `a_Simpler`). The file is a dependency, not stored in git because its licence is unknown. Get `a_Simpler Bold.ttf` from the owner, keep it in the repository root (git ignores it) and install it once per machine so KiCad can render it: `mkdir -p ~/.local/share/fonts && cp "a_Simpler Bold.ttf" ~/.local/share/fonts/ && fc-cache -f`. Without it KiCad falls back to another font and the labels change size.
+
+## Java 21 for Freerouting
+
+Freerouting 2.0.1 does not start on Java 17. `pcb-env.sh` sets `FREEROUTING_JAVA` to `tools/jre21/bin/java`. Install per machine without sudo: download a Temurin 21 JRE (`https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jre/hotspot/normal/eclipse`) and extract it into `PCB/tools/jre21` with `--strip-components=1`. Git ignores the folder. Run Freerouting with `timeout`, because its pass limit option is ignored.

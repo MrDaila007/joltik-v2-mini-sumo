@@ -40,4 +40,5 @@ export KICAD_MCP_DIR="${KICAD_MCP_DIR:-$HOME/KiCAD-MCP-Server}"
 export KICAD_MCP_SERVER="${KICAD_MCP_SERVER:-$KICAD_MCP_DIR/dist/index.js}"
 export KICAD_PYTHON="${KICAD_PYTHON:-$KICAD_MCP_DIR/.venv/bin/python}"
 export FREEROUTING_JAR="${FREEROUTING_JAR:-$PCB_ROOT/tools/freerouting/freerouting-2.0.1.jar}"
+export FREEROUTING_JAVA="${FREEROUTING_JAVA:-$PCB_ROOT/tools/jre21/bin/java}"  # Freerouting 2.0.1 needs Java 21
 export PYTHONPATH="$PCB_ROOT/tools/py314-site:$PCB_ROOT/.venv/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
