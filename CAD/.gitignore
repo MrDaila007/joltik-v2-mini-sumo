@@ -1,0 +1,26 @@
+# Temporary skill clone area
+.tmp_setup/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# FreeCAD backups and recovery files
+*.FCBak
+*.FCStd1
+*.fcstd1
+
+# Intermediate FEM meshes and solver dumps
+*.unv
+*.med
+*.rmed
+*.vtk
+*.vtu
+*.frd
+*.cvg
+*.dat
+
+# Local CAD agent scratch
+*.FCStd.lock

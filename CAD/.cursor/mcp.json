@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "freecad": {
+      "command": "uvx",
+      "args": ["freecad-mcp"]
+    },
+    "solidcraft": {
+      "command": "solidcraft-cli",
+      "args": ["mcp", "--allow-path", "."]
+    },
+    "freecad-cam": {
+      "command": "python3",
+      "args": ["vendor/blwfish-freecad-mcp/freecad_mcp_server.py"],
+      "disabled": true
+    }
+  }
+}

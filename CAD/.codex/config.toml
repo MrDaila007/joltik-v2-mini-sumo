@@ -1,0 +1,19 @@
+# CAD workspace Codex MCP. Load after the project is trusted.
+# Start the session from CAD/ so this file wins over the repo-root PCB servers.
+
+[mcp_servers.freecad]
+command = "uvx"
+args = ["freecad-mcp"]
+startup_timeout_sec = 90
+tool_timeout_sec = 600
+
+[mcp_servers.solidcraft]
+command = "solidcraft-cli"
+args = ["mcp", "--allow-path", "."]
+startup_timeout_sec = 60
+tool_timeout_sec = 300
+
+# CAM / Report View profile. Keep disabled: it conflicts with neka-nat/freecad-mcp.
+# [mcp_servers.freecad-cam]
+# command = "python3"
+# args = ["vendor/blwfish-freecad-mcp/freecad_mcp_server.py"]

@@ -29,3 +29,15 @@ Thumbs.db
 *.SLDASM.bak
 *.SLDDRW.bak
 swxJRNL.swj
+
+# CAD agent setup leftovers, Python cache, FreeCAD backups, FEM intermediates
+CAD/.tmp_setup/
+CAD/**/__pycache__/
+*.FCBak
+*.FCStd1
+*.unv
+*.med
+*.rmed
+*.vtk
+*.vtu
+*.frd
