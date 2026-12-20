@@ -1,10 +1,10 @@
-# PCB Designer Agent — окружение
+# PCB Designer Agent — environment
 
-Документ фиксирует установленное окружение, версии, проверки и оставшиеся ручные действия.
-Дата проверки: 2026-12-20.
-Повторная установка на другой машине: [tools-deploy.md](tools-deploy.md).
+This document records the installed environment, versions, checks, and remaining manual actions.
+Check date: 2026-12-20.
+Redeploy on another machine: [tools-deploy.md](tools-deploy.md).
 
-## Запуск
+## Start
 
 ```bash
 cd /home/danila/Documents/joltik-v2-mini-sumo/PCB
@@ -13,22 +13,22 @@ make check-deps
 make check-mcp
 ```
 
-Новый проект:
+New project:
 
 ```bash
 scripts/new_pcb_project.sh my_board
 ```
 
-Smoke-тест:
+Smoke test:
 
 ```bash
 make smoke
 ```
 
-Codex: открыть доверенный проект и читать `PCB/AGENTS.md`. Роли лежат в `.codex/agents/`.
-Grok: `grok inspect` из `PCB/` показывает проектные скиллы, агентов и MCP `kicad`/`pcbparts`.
+Codex: open a trusted project and read `PCB/AGENTS.md`. Roles live in `.codex/agents/`.
+Grok: `grok inspect` from `PCB/` shows project skills, agents, and MCP `kicad`/`pcbparts`.
 
-## Обновление
+## Update
 
 ```bash
 PCB/scripts/install_skills.sh
@@ -36,12 +36,12 @@ PCB/scripts/install_env.sh
 python3 PCB/scripts/write_agents.py
 ```
 
-`install_skills.sh` заново клонирует vendor-репозитории на зафиксированные SHA и обновляет ссылки скиллов.
-Не обновлять SHA без отдельной проверки.
+`install_skills.sh` reclones vendor repositories at the pinned SHAs and refreshes skill links.
+Do not update SHAs without a separate check.
 
-## Инструменты
+## Tools
 
-| Инструмент | Версия | Где |
+| Tool | Version | Where |
 | --- | --- | --- |
 | KiCad Flatpak | 10.0.9 | `org.kicad.KiCad` |
 | kicad-cli | 10.0.9 | `PCB/tools/bin/kicad-cli` |
@@ -57,9 +57,9 @@ python3 PCB/scripts/write_agents.py
 | Codex CLI | 0.177.4 | system |
 | KiCad MCP | 2.10.0 | `/home/danila/KiCAD-MCP-Server` |
 
-## Скиллы
+## Skills
 
-| Репозиторий | SHA | Лицензия |
+| Repository | SHA | License |
 | --- | --- | --- |
 | aklofas/kicad-happy | `6b9767e19979cdef91631573753b1547efdbeab9` | MIT |
 | hminhphi/kicad-pcb-workflow | `7d457ccd2f8246f9cb9e9ef71db79e9de0bae45d` | MIT |
@@ -67,59 +67,59 @@ python3 PCB/scripts/write_agents.py
 | nickkraakman/skidl-skills | `1b33fb9151b69c5f9c3009f50b0ec3868f3da038` | MIT |
 | ChengminLi/AI-PCB-layout | `e1b9a64ac9ac306647fa30094932fb792d17e373` | CC-BY-4.0 |
 
-Установленные скиллы: `kicad`, `spice`, `emc`, `datasheets`, `bom`, `digikey`, `mouser`, `lcsc`, `element14`, `jlcpcb`, `pcbway`, `pcb-design-workflow`, `kicad-mcp`, `pcb-schematic`, `pcb-placement`, `pcb-routing`, `pcb-verify`, `pcb-current-check`, `pcb-fab-export`, `pcb-layout-design`, `power-pcb-design`, `find-part`, `erc-rules`, `new-circuit`, `design-review`, `pcb-codex-adapter`.
+Installed skills: `kicad`, `spice`, `emc`, `datasheets`, `bom`, `digikey`, `mouser`, `lcsc`, `element14`, `jlcpcb`, `pcbway`, `pcb-design-workflow`, `kicad-mcp`, `pcb-schematic`, `pcb-placement`, `pcb-routing`, `pcb-verify`, `pcb-current-check`, `pcb-fab-export`, `pcb-layout-design`, `power-pcb-design`, `find-part`, `erc-rules`, `new-circuit`, `design-review`, `pcb-codex-adapter`.
 
 ## MCP
 
-| Сервер | Статус | Примечание |
+| Server | Status | Note |
 | --- | --- | --- |
-| kicad | Работает | Handshake, 260 tools. SHA `069e08bf48f44dc8ff648841eb76273d059b7e5d`, MIT |
-| pcbparts | Работает | `https://pcbparts.dev/mcp`, version 0.11.2, 17 tools, без ключа |
-| SheetsData | Не подключён | OAuth/API key, часть вызовов платная |
-| tylerwagler/KiCad-MCP | Не установлен | Основной KiCad MCP совместим; второй writer запрещён |
+| kicad | Working | Handshake, 260 tools. SHA `069e08bf48f44dc8ff648841eb76273d059b7e5d`, MIT |
+| pcbparts | Working | `https://pcbparts.dev/mcp`, version 0.11.2, 17 tools, no key |
+| SheetsData | Not connected | OAuth/API key, some calls are paid |
+| tylerwagler/KiCad-MCP | Not installed | Primary KiCad MCP is compatible; a second writer is forbidden |
 
-## Проверки
+## Checks
 
-| Проверка | Результат |
+| Check | Result |
 | --- | --- |
-| `make check-deps` | Все пункты OK |
+| `make check-deps` | All items OK |
 | MCP handshake KiCad | OK, server `kicad-mcp-server` 2.10.0 |
 | MCP handshake pcbparts | OK, server `pcbparts` 0.11.2 |
-| `grok mcp doctor` | kicad и pcbparts healthy |
-| Поиск деталей | `jlc_search` вернул C2286 KT-0603R и другие LED 0603 |
-| Pinout/аналоги | `jlc_get_pinout` и `jlc_find_alternatives` для C2286 выполнены |
-| Поиск посадочных мест MCP | `search_footprints LED_0603` нашёл `LED_SMD:LED_0603_1608Metric` |
-| `search_symbols` | Сервер вернул timeout 30 s. Для пинов использован `list_symbol_pins` |
-| Схема smoke | `smoke-test/led-3v3/led_3v3.kicad_sch` создана MCP |
-| Плата smoke | 4 footprint, контур 30×20 mm, 11 дорожек |
-| ERC | 0 нарушений, `reports/erc/led_3v3.erc.json` |
-| DRC | 0 нарушений, 0 unconnected, 0 parity, `reports/drc/led_3v3.drc.json` |
-| BOM / Gerber / Drill / PnP | Экспортированы в `smoke-test/led-3v3/fab/` |
-| Открытие файлов | `pcbnew.LoadBoard` загрузил плату; `kicad-cli sch export pdf` построил PDF схемы |
-| ngspice | Делитель 3.3 V / 10k / 10k дал `V(out)=1.65 V` |
-| SKiDL | `Part("Device","R")` загрузил пины 1 и 2 |
-| Рабочие платы | `boards/` не изменялись |
+| `grok mcp doctor` | kicad and pcbparts healthy |
+| Part search | `jlc_search` returned C2286 KT-0603R and other 0603 LEDs |
+| Pinout/alternatives | `jlc_get_pinout` and `jlc_find_alternatives` for C2286 completed |
+| MCP footprint search | `search_footprints LED_0603` found `LED_SMD:LED_0603_1608Metric` |
+| `search_symbols` | Server returned a 30 s timeout. Pins were read with `list_symbol_pins` |
+| Smoke schematic | `smoke-test/led-3v3/led_3v3.kicad_sch` created by MCP |
+| Smoke board | 4 footprints, 30×20 mm outline, 11 tracks |
+| ERC | 0 violations, `reports/erc/led_3v3.erc.json` |
+| DRC | 0 violations, 0 unconnected, 0 parity, `reports/drc/led_3v3.drc.json` |
+| BOM / Gerber / Drill / PnP | Exported to `smoke-test/led-3v3/fab/` |
+| File open | `pcbnew.LoadBoard` loaded the board; `kicad-cli sch export pdf` built the schematic PDF |
+| ngspice | Divider 3.3 V / 10k / 10k gave `V(out)=1.65 V` |
+| SKiDL | `Part("Device","R")` loaded pins 1 and 2 |
+| Working boards | `boards/` were not changed |
 
-Чистый ERC/DRC smoke-платы не делает её производственной. Даташит производителя C2286 не читался. EasyEDA pinout C2286: pin 1 = A, pin 2 = K. Библиотека KiCad `Device:LED` / `LED_0603_1608Metric`: pin/pad 1 = K, pad 2 = A. Это расхождение нужно закрыть даташитом до любой сборки.
+Clean ERC/DRC on the smoke board does not make it production-ready. The C2286 manufacturer datasheet was not read. EasyEDA pinout C2286: pin 1 = A, pin 2 = K. KiCad library `Device:LED` / `LED_0603_1608Metric`: pin/pad 1 = K, pad 2 = A. This mismatch must be closed with the datasheet before any assembly.
 
-Первая автотрассировка MCP `route_pad_to_pad` дала пересечения и КЗ. Плата переразведена скриптом `scripts/repair_smoke_route.py`. Критические цепи нельзя оставлять слепому pad-to-pad.
+The first MCP autoroute `route_pad_to_pad` produced crossings and shorts. The board was rerouted with `scripts/repair_smoke_route.py`. Critical nets must not be left to blind pad-to-pad routing.
 
-## Ограничения
+## Limits
 
-- KiCad стоит как Flatpak. `apt` candidate 9.0.9 не ставился, чтобы не заменить 10.0.9.
-- Host Python не импортирует `pcbnew`. KiBot и KiKit запускаются через Flatpak Python 3.14 и `tools/py314-site`.
-- `sudo` на этой машине требует пароль. ngspice извлечён из `.deb` в `tools/ngspice`.
-- Текущая сессия Grok, начатая до записи MCP-конфига, может не показать tools `kicad`/`pcbparts` до перезапуска. `grok mcp doctor` из `PCB/` уже видит оба сервера.
-- `codex mcp list` показывает пользовательский `kicad`, но не `pcbparts`. Проектный `.codex/config.toml` подхватывается только у trusted project.
-- Distributor skills требуют API-ключей и не проверялись живыми запросами.
-- Freerouting на smoke-плате не запускался: плата разведена вручную скриптом.
-- GUI KiCad в этой сессии не открывался. Проверены загрузка платы Python API и PDF схемы.
-- После очистки кэша pip свободно около 1,1 ГиБ. Новые тяжёлые пакеты ставить только после освобождения места.
+- KiCad is installed as Flatpak. The `apt` candidate 9.0.9 was not installed, so it would not replace 10.0.9.
+- Host Python does not import `pcbnew`. KiBot and KiKit run through Flatpak Python 3.14 and `tools/py314-site`.
+- `sudo` on this machine requires a password. ngspice was extracted from a `.deb` into `tools/ngspice`.
+- A Grok session started before the MCP config was written may not show `kicad`/`pcbparts` tools until restart. `grok mcp doctor` from `PCB/` already sees both servers.
+- `codex mcp list` shows the user `kicad` server but not `pcbparts`. The project `.codex/config.toml` is loaded only for a trusted project.
+- Distributor skills need API keys and were not checked with live requests.
+- Freerouting was not run on the smoke board: the board was routed by script.
+- KiCad GUI was not opened in this session. Board load through the Python API and schematic PDF were checked.
+- After pip cache cleanup about 1.1 GiB is free. Install new heavy packages only after freeing space.
 
-## Ручные действия
+## Manual actions
 
-1. Перезапустить Codex/Grok в доверенном `PCB/`, чтобы сессия увидела MCP и агентов.
-2. При необходимости системного ngspice: `sudo apt-get install ngspice`.
-3. Для DigiKey/Mouser/LCSC skills задать ключи, если они понадобятся.
-4. SheetsData подключать только после отдельного согласия: OAuth или API key и платёжный план.
-5. Перед изготовлением любой платы прочитать даташиты и провести независимое ревью.
+1. Restart Codex/Grok in trusted `PCB/` so the session sees MCP and agents.
+2. If system ngspice is needed: `sudo apt-get install ngspice`.
+3. Set DigiKey/Mouser/LCSC keys if those skills are needed.
+4. Connect SheetsData only after separate consent: OAuth or API key and a payment plan.
+5. Before fabricating any board, read datasheets and run an independent review.

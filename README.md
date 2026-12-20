@@ -17,7 +17,7 @@ Mini sumo competition robot — from SolidWorks CAD to firmware for three hardwa
 
 ## Repository Structure
 
-The KiCad boards, EasyEDA schematics, and hardware notes are in [PCB](PCB/README.md).
+The KiCad boards, EasyEDA schematics, and hardware notes are in [PCB](PCB/README.md). Project documentation is in English. Session history lives in the [journal](journal/README.md).
 
 ```
 CAD/
@@ -25,6 +25,7 @@ CAD/
   ├── CUT/                      DXF files for laser/CNC cutting
   ├── STEP/                     STEP export and KOMPAS-3D models
   └── STL/                      3D-printable models
+journal/                        Obsidian vault: daily notes, decisions, plans, changes
 FIRMWARE/
   ├── JoltikV1_last_test_firmware/   Competition firmware (ATmega328)
   ├── JoltikV2_sumo_firmware/        Competition firmware (RP2040-Zero)

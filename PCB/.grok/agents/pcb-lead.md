@@ -12,4 +12,4 @@ Delegate circuit, component, simulation, layout, power, SI/EMC, verification, ma
 Do not let two agents write the same KiCad schematic or board at the same time.
 Do not declare a board ready for fabrication without an independent review.
 Keep unverified parameters marked as unverified.
-Write decisions to PCB/docs/design-decisions/ and stage evidence under PCB/reports/ or the board folder.
+Write decisions to journal/decisions/ and stage evidence under PCB/reports/ or the board folder.

@@ -1,33 +1,33 @@
-# Два варианта моторного узла
+# Two motor-node variants
 
-| Вариант | Файл EasyEDA | Моторный узел |
+| Variant | EasyEDA file | Motor node |
 | --- | --- | --- |
-| A · TA6586 | [Полная схема A](../../Schematic_Mini_sumo_rp2040_TA6586.json) | Два DIP-8 TA6586. SN74LV4T125PWR поднимает четыре сигнала PWM с 3,3 В до 5 В. Q1 MMBT3904LT1G включает буфер по MOTOR_EN. При сбросе подтяжки держат входы TA6586 в LOW. Регулируемый порог тока снаружи TA6586 не реализован. |
-| B · DRV8874 | [Полная схема B](../../Schematic_Mini_sumo_rp2040_DRV8874.json) | Два DRV8874PWPR. Прямое управление 3,3 В, режим PWM, общий nSLEEP. PMODE на 3,3 В и IMODE на GND. IPROPI каждого канала выведен на контрольную площадку, общий nFAULT подтянут к 3,3 В и выведен на TP3. Тепловая площадка каждого драйвера идёт на GND. |
+| A · TA6586 | [Full schematic A](../../Schematic_Mini_sumo_rp2040_TA6586.json) | Two DIP-8 TA6586. SN74LV4T125PWR raises four PWM signals from 3.3 V to 5 V. Q1 MMBT3904LT1G enables the buffer from MOTOR_EN. At reset, pull-downs hold TA6586 inputs LOW. An adjustable current threshold outside TA6586 is not implemented. |
+| B · DRV8874 | [Full schematic B](../../Schematic_Mini_sumo_rp2040_DRV8874.json) | Two DRV8874PWPR. Direct 3.3 V control, PWM mode, shared nSLEEP. PMODE to 3.3 V and IMODE to GND. IPROPI of each channel is brought to a test pad; shared nFAULT is pulled to 3.3 V and brought to TP3. The thermal pad of each driver goes to GND. |
 
-Это два самостоятельных варианта одной платы. Рабочий исходник EasyEDA и старая разводка KiCad сохранены отдельно. Для производства один вариант нужно перенести в PCB и проверить в редакторе.
+These are two independent variants of one board. The working EasyEDA source and the old KiCad layout are kept separately. For production, one variant must be transferred to PCB and checked in the editor.
 
-## Что общее для обеих схем
+## Common to both schematics
 
-- Два 50:1 HPCB 6 В. J3 принимает **регулируемые 6 В** от внешнего преобразователя. Сырая шина VCC от 2S–3S LiHV остаётся отдельной. Нужен запас сверх **3 А суммарно** на моторной шине на время пуска и защита стабилизатора от подъёма напряжения при торможении. При наличии только 2S проверить, что источник сохраняет 6 В в конце разряда под нагрузкой.
-- J3 — JST VH 2 контакта, **1 = 6 В, 2 = GND**. В версии DRV8874 наружные M1 и M2 тоже используют JST VH. В версии TA сохранены существующие M1/M2 из исходной схемы.
-- GP27 используется как `MOTOR_EN`. HIGH разрешает движение, LOW оставляет оба моста выключенными. Разрешение подавать после настройки PWM и запуска по правилам робота. Для DRV8874 после разрешения учесть задержку nSLEEP.
-- C14 на сырой VCC заменён на Panasonic **EEE-FK1E471P 470 мкФ 25 В**, под него потребуется большее посадочное место. C11 и C13 на регулируемых 6 В остались 470 мкФ 10 В. Проверить выбросы на реальном преобразователе. Задачи по U4, USB и DRC из [отчёта](hardware-review-2026-12-20.md) остаются актуальны.
-- Существующие сенсоры, JP1 центрального датчика и делитель VBAT сохранены. Для DRV8874 стартовый расчёт `1,50 В / (2,2 кОм × 455 мкА/А)` даёт около **1,50 А на мотор**. Уставку подтвердить на стенде. 100 нФ между VCP и VM и 22 нФ между CPH и CPL установлены для каждого моста. [Даташит DRV8874](../datasheets/TI-DRV8874-datasheet.pdf)
+- Two 50:1 HPCB 6 V motors. J3 takes **regulated 6 V** from an external converter. The raw VCC rail from 2S–3S LiHV stays separate. The motor rail needs margin above **3 A combined** during start, and the regulator needs protection against voltage rise during braking. If only 2S is available, check that the source still holds 6 V at end of discharge under load.
+- J3 is JST VH 2-pin, **1 = 6 V, 2 = GND**. On the DRV8874 version, outer M1 and M2 also use JST VH. The TA version keeps the existing M1/M2 from the original schematic.
+- GP27 is used as `MOTOR_EN`. HIGH allows motion; LOW leaves both bridges off. Apply enable after PWM setup and start according to robot rules. For DRV8874, account for nSLEEP delay after enable.
+- C14 on raw VCC was replaced with Panasonic **EEE-FK1E471P 470 uF 25 V**; it needs a larger footprint. C11 and C13 on regulated 6 V stayed 470 uF 10 V. Check spikes on the real converter. Tasks for U4, USB, and DRC from the [review](hardware-review-2026-12-20.md) remain open.
+- Existing sensors, center-sensor JP1, and the VBAT divider are kept. For DRV8874, the starting calculation `1.50 V / (2.2 kohm × 455 uA/A)` gives about **1.50 A per motor**. Confirm the setpoint on the bench. 100 nF between VCP and VM and 22 nF between CPH and CPL are fitted on each bridge. [DRV8874 datasheet](../datasheets/TI-DRV8874-datasheet.pdf)
 
-## Цена комплекта на два мотора
+## Kit price for two motors
 
-Снимок публичных розничных карточек на 20 декабря 2026 г., пересчёт по курсу ЕЦБ за 18 декабря **1 EUR = 1,0704 USD**. Сравнение охватывает основные микросхемы. Дополнительно к варианту TA нужны Q1 и пассивные детали, к DRV — внешние конденсаторы, резисторы и тепловая разводка. Доставка, налоги, PCB, сборка и общий источник 6 В в сумму не входят. [Курс ЕЦБ](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html?date=2026-12-18)
+Snapshot of public retail listings on 20 December 2026, converted at the ECB rate for 18 December **1 EUR = 1.0704 USD**. The comparison covers the main ICs. The TA variant also needs Q1 and passives; the DRV variant needs external capacitors, resistors, and thermal layout. Shipping, tax, PCB, assembly, and the shared 6 V source are not included. [ECB rate](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html?date=2026-12-18)
 
-| Вариант | Розничная цена позиций | Сумма |
+| Variant | Retail price of listed parts | Total |
 | --- | --- | --- |
-| TA6586 | 2 × €1,135 TA6586 и $0,95 за SN74LV4T125PWR. [HESTORE](https://www.hestore.eu/en/prod_10043462.html), [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/SN74LV4T125PWR/4806529) | **≈ €3,16** |
-| DRV8874 | 2 × $4,08 за DRV8874PWPR. [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV8874PWPR/11502339) | **≈ €7,62** |
+| TA6586 | 2 × €1.135 TA6586 and $0.95 for SN74LV4T125PWR. [HESTORE](https://www.hestore.eu/en/prod_10043462.html), [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/SN74LV4T125PWR/4806529) | **≈ €3.16** |
+| DRV8874 | 2 × $4.08 for DRV8874PWPR. [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV8874PWPR/11502339) | **≈ €7.62** |
 
-По этим карточкам разница составляет около **€4,47** на пару каналов. Если TA6586 уже есть, основная дополнительная микросхема для варианта A стоит около $0,95. Карточка LCSC для TA6586 C128851 показывает отсутствие доступности, поэтому цена TA взята у HESTORE. [LCSC TA6586](https://www.lcsc.com/product-detail/C128851.html)
+From these listings the difference is about **€4.47** per pair of channels. If TA6586 parts are already on hand, the main extra IC for variant A costs about $0.95. The LCSC listing for TA6586 C128851 shows no availability, so the TA price was taken from HESTORE. [LCSC TA6586](https://www.lcsc.com/product-detail/C128851.html)
 
-**Для бюджетного прототипа** выбрать TA6586 с буфером. **Для соревновательной платы** преимущество двух DRV8874 — измеряемое аппаратное ограничение тока каждого мотора и выход аварии. Проверить оба подхода при пуске, кратком упоре и реверсе.
+**For a budget prototype**, choose TA6586 with the buffer. **For a competition board**, two DRV8874 devices add measurable hardware current limit on each motor and a fault output. Check both approaches at start, brief stall, and reverse.
 
-## Проверка файлов
+## File check
 
-Сверены распиновки, нормы питания, цепи управления, типовые обвязки и электрическая связность. A содержит **50 компонентов и 180 выводов**, B — **54 компонента и 190 выводов**. Новая разводка и штатные ERC/DRC для этих вариантов ещё не выполнены.
+Pinouts, supply ratings, control nets, typical support circuits, and electrical connectivity were checked. A contains **50 components and 180 pins**, B contains **54 components and 190 pins**. New layout and standard ERC/DRC for these variants have not been run yet.

@@ -30,6 +30,12 @@ Thumbs.db
 *.SLDDRW.bak
 swxJRNL.swj
 
+# Obsidian vault local UI state
+journal/.obsidian/workspace.json
+journal/.obsidian/workspace-mobile.json
+journal/.obsidian/cache
+journal/.obsidian/graph.json
+
 # CAD agent setup leftovers, Python cache, FreeCAD backups, FEM intermediates
 CAD/.tmp_setup/
 CAD/**/__pycache__/

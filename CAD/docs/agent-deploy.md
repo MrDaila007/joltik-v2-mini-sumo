@@ -1,125 +1,125 @@
-# Настройки CAD-агента и повторная установка
+# CAD agent setup and redeploy
 
-Запись от 2026-12-20. Нужна, чтобы поднять то же окружение FreeCAD + SolidCraft на другой машине.
-Модели робота этим документом не описываются.
+Recorded 2026-12-20. Use this note to bring up the same FreeCAD + SolidCraft environment on another machine.
+This document does not describe the robot models.
 
-Проверка после установки, из каталога `CAD/`:
+After install, from `CAD/`:
 
 ```bash
 scripts/redeploy_cad_agent.sh
 scripts/check_cad_env.sh
 ```
 
-Сессию агента открывать из `CAD/`. Иначе клиент может взять корневые PCB MCP.
+Open the agent session from `CAD/`. Otherwise the client may pick up the root PCB MCP servers.
 
-## Что уже должно стоять на машине
+## What must already be on the machine
 
-Эти программы в репозиторий не входят.
+These programs are not part of the repository.
 
-| Что | Зачем | На машине сборки 2026-12-20 |
+| Item | Why | On the 2026-12-20 build machine |
 | --- | --- | --- |
-| git | клон репозитория | 2.43.0 |
-| Python 3.12+ | скрипты проверки и CAM-профиль | 3.12.3 |
-| SolidCraft | параметрика, лист, MCP | 0.67.1, `solidcraft` и `solidcraft-cli` в `PATH` |
-| FreeCAD 1.0+ | B-Rep, STEP, FEM, CAM | не был установлен |
-| uv / uvx | запуск `freecad-mcp` | не был установлен |
-| Node.js | не обязателен для CAD MCP | был 24.24.0 |
+| git | clone the repository | 2.43.0 |
+| Python 3.12+ | check scripts and the CAM profile | 3.12.3 |
+| SolidCraft | parametric, sheet metal, MCP | 0.67.1, `solidcraft` and `solidcraft-cli` on `PATH` |
+| FreeCAD 1.0+ | B-Rep, STEP, FEM, CAM | was not installed |
+| uv / uvx | run `freecad-mcp` | was not installed |
+| Node.js | not required for CAD MCP | 24.24.0 was present |
 
-`cargo` для этой установки не нужен: SolidCraft ставится готовым пакетом.
-`trimesh` нужен только для `scripts/check_mesh.py`.
+`cargo` is not needed for this install: SolidCraft is installed from a ready package.
+`trimesh` is needed only for `scripts/check_mesh.py`.
 
 SolidCraft: https://solidcraft.io/download  
 FreeCAD: https://www.freecad.org/downloads.php  
 uv: https://docs.astral.sh/uv/guides/tools/
 
-На Windows команды `solidcraft-cli` и `python3` должны быть в `PATH`. Если бинарник называется иначе, поправьте четыре MCP-конфига.
+On Windows, `solidcraft-cli` and `python3` must be on `PATH`. If the binary has another name, edit the four MCP configs.
 
-## Что лежит в git
+## What is in git
 
-- правила `CAD/AGENTS.md` и `CAD/CLAUDE.md`
-- локальный чек-лист `CAD/SETUP_CAD_AGENT.md`
-- эта заметка
-- скиллы `CAD/.agents/skills/`
-- ссылки `CAD/.claude/skills`, `CAD/.cursor/skills`, `CAD/.codex/skills`
-- MCP-конфиги:
+- rules `CAD/AGENTS.md` and `CAD/CLAUDE.md`
+- local checklist `CAD/SETUP_CAD_AGENT.md`
+- this note
+- skills `CAD/.agents/skills/`
+- links `CAD/.claude/skills`, `CAD/.cursor/skills`, `CAD/.codex/skills`
+- MCP configs:
   - `CAD/.mcp.json`
   - `CAD/.cursor/mcp.json`
   - `CAD/.codex/config.toml`
   - `CAD/.grok/config.toml`
-- скрипты `CAD/scripts/`
-- индекс документации FreeCAD `CAD/data/freecad_doc_index.json`
-- аддон `CAD/vendor/FreeCADMCP/`
-- выключенный CAM-профиль `CAD/vendor/blwfish-freecad-mcp/`
-- пустые рабочие каталоги `cad/`, `exports/`, `reports/`
+- scripts `CAD/scripts/`
+- FreeCAD documentation index `CAD/data/freecad_doc_index.json`
+- addon `CAD/vendor/FreeCADMCP/`
+- disabled CAM profile `CAD/vendor/blwfish-freecad-mcp/`
+- empty working directories `cad/`, `exports/`, `reports/`
 
-Конфиги без абсолютных путей этой машины. `solidcraft-cli` берётся из `PATH`. `--allow-path .` разрешает запись в текущий каталог сессии, поэтому сессию нужно открывать из `CAD/`.
+Configs have no absolute paths from this machine. `solidcraft-cli` is taken from `PATH`. `--allow-path .` allows writes in the current session directory, so the session must be opened from `CAD/`.
 
-## Скиллы
+## Skills
 
-Скиллы уже скопированы в `CAD/.agents/skills/`. На новой машине их не нужно клонировать заново, если репозиторий взят из git.
+Skills are already copied into `CAD/.agents/skills/`. On a new machine they do not need to be cloned again if the repository came from git.
 
-Источники на момент сборки:
+Sources at build time:
 
-| Репозиторий | SHA | Что взято |
+| Repository | SHA | Taken |
 | --- | --- | --- |
 | https://github.com/tangency-labs/solidcraft | `082553b7556632401fd17b48cb8f18ef4f54cace` | `solidcraft-modeling`, `solidcraft-sheetmetal`, `solidcraft-editing`, `solidcraft-mechanisms`, `solidcraft-checking`, `solidcraft-reporting`, `solidcraft-plugins` |
 | https://github.com/glotoff/freecad-skills | `9fe36d37dfb1a0684b277a9d143876d45d1f6b15` | `freecad-user`, `freecad-power-user`, `freecad-developer` |
 | https://github.com/RamunasSab/cad-design-review | `78f650ddf84f05672dbba5e05e1c42e05365f7bd` | `cad-design-review` |
 | https://github.com/almightyshui/Mechanical-AI-Skill | `f15480dc5a50f3c583cb43965dc99ad944ee6f2c` | `mechanical-ai-skill` |
 
-Если скилл нужно обновить, клонируйте репозиторий и снова скопируйте папку скилла в `CAD/.agents/skills/`. Ссылки `.claude/skills`, `.cursor/skills` и `.codex/skills` подхватят обновление сами.
+To update a skill, clone the repository and copy the skill folder into `CAD/.agents/skills/` again. The `.claude/skills`, `.cursor/skills`, and `.codex/skills` links pick up the update.
 
 ## MCP
 
-| Сервер | Состояние | Команда |
+| Server | State | Command |
 | --- | --- | --- |
-| `solidcraft` | включён | `solidcraft-cli mcp --allow-path .` |
-| `freecad` | включён | `uvx freecad-mcp` |
-| `freecad-cam` | выключен | `python3 vendor/blwfish-freecad-mcp/freecad_mcp_server.py` |
+| `solidcraft` | enabled | `solidcraft-cli mcp --allow-path .` |
+| `freecad` | enabled | `uvx freecad-mcp` |
+| `freecad-cam` | disabled | `python3 vendor/blwfish-freecad-mcp/freecad_mcp_server.py` |
 
-Основной FreeCAD MCP: https://github.com/neka-nat/freecad-mcp  
-SHA на момент сборки: `987dfb4b929535db18e69bd5b714b905e94e9af4`  
-Аддон лежит в `CAD/vendor/FreeCADMCP/`. Сервер ставится через `uvx`, в git его Python-пакет не кладётся.
+Primary FreeCAD MCP: https://github.com/neka-nat/freecad-mcp  
+SHA at build time: `987dfb4b929535db18e69bd5b714b905e94e9af4`  
+The addon lives in `CAD/vendor/FreeCADMCP/`. The server is installed through `uvx`; its Python package is not stored in git.
 
 CAM / Report View MCP: https://github.com/blwfish/freecad-mcp  
-SHA на момент сборки: `756214fbabdb4a733ba4868f96b2c9dd9f90566c`  
-Профиль выключен, чтобы не конфликтовать с `freecad`. Не включайте оба FreeCAD MCP сразу.
+SHA at build time: `756214fbabdb4a733ba4868f96b2c9dd9f90566c`  
+The profile is disabled so it does not conflict with `freecad`. Do not enable both FreeCAD MCP servers at once.
 
-SolidCraft MCP в этой версии работает по stdio, не как отдельный HTTP на 7878.
+SolidCraft MCP in this version uses stdio, not a separate HTTP server on 7878.
 
-Обычный запуск, его уже делает конфиг:
+Normal start, already done by the config:
 
 ```bash
 solidcraft-cli mcp --allow-path .
 ```
 
-Живое окно на порту 7878:
+Live window on port 7878:
 
 ```bash
 solidcraft --control 7878
 solidcraft-cli mcp --connect 127.0.0.1:7878 --allow-path .
 ```
 
-Без `--control` текущее приложение слушает агентов на `127.0.0.1:27878`, если включено **Preferences → Assistant → Agents through MCP → Let AI agents connect**.
+Without `--control`, the current app listens for agents on `127.0.0.1:27878` if **Preferences → Assistant → Agents through MCP → Let AI agents connect** is enabled.
 
-FreeCAD RPC после старта аддона: `127.0.0.1:9875`.
+FreeCAD RPC after the addon starts: `127.0.0.1:9875`.
 
-## Порядок на новой машине
+## Order on a new machine
 
-1. Поставить git, Python 3.12+, SolidCraft. FreeCAD и uv поставить до работы с FreeCAD MCP.
-2. Склонировать этот репозиторий.
-3. Проверить, что `solidcraft-cli` есть в `PATH`. На Linux после пакета это обычно уже так.
-4. Из `CAD/` выполнить `scripts/redeploy_cad_agent.sh`. Скрипт восстановит ссылки скиллов, скопирует `FreeCADMCP` в пользовательскую папку `Mod` и напечатает статус.
-5. Если FreeCAD уже стоит: открыть его, выбрать верстак **MCP Addon**, нажать **Start RPC Server**.
-6. Открыть доверенный проект агента из каталога `CAD/` и перезапустить сессию, чтобы подхватились MCP.
-7. Проверить SolidCraft smoke-тестом из `SETUP_CAD_AGENT.md`. FreeCAD проверять только после установки FreeCAD и uv.
+1. Install git, Python 3.12+, and SolidCraft. Install FreeCAD and uv before working with FreeCAD MCP.
+2. Clone this repository.
+3. Confirm `solidcraft-cli` is on `PATH`. On Linux after the package install this is usually already true.
+4. From `CAD/`, run `scripts/redeploy_cad_agent.sh`. The script restores skill links, copies `FreeCADMCP` into the user `Mod` folder, and prints status.
+5. If FreeCAD is already installed: open it, select the **MCP Addon** workbench, click **Start RPC Server**.
+6. Open a trusted agent project from `CAD/` and restart the session so MCP is picked up.
+7. Check SolidCraft with the smoke test in `SETUP_CAD_AGENT.md`. Check FreeCAD only after FreeCAD and uv are installed.
 
-Аддон FreeCAD на Linux обычно попадает в `~/.FreeCAD/Mod/FreeCADMCP` или `~/.local/share/FreeCAD/Mod/FreeCADMCP`. Скрипт спрашивает путь у самого FreeCAD, если бинарник есть в `PATH`.
+On Linux the FreeCAD addon usually lands in `~/.FreeCAD/Mod/FreeCADMCP` or `~/.local/share/FreeCAD/Mod/FreeCADMCP`. The script asks FreeCAD for the path if the binary is on `PATH`.
 
-## Что сознательно не входит в установку
+## Intentionally left out of the install
 
-- `CAD/Joltik2.0 Assembly.sc`: локальная сборка SolidCraft, не часть агентного окружения
-- `CAD/.tmp_setup/`: временные клоны
-- `__pycache__/`, `*.FCBak`, `*.FCStd1`, промежуточные FEM-сетки
-- установленный в домашнюю папку аддон FreeCAD: его ставит скрипт на каждой машине
-- PCB-окружение: оно описано в `PCB/docs/tools-deploy.md`
+- `CAD/Joltik2.0 Assembly.sc`: local SolidCraft assembly, not part of the agent environment
+- `CAD/.tmp_setup/`: temporary clones
+- `__pycache__/`, `*.FCBak`, `*.FCStd1`, intermediate FEM meshes
+- FreeCAD addon installed in the home folder: the script installs it on each machine
+- PCB environment: described in `PCB/docs/tools-deploy.md`

@@ -1,36 +1,36 @@
-# Монтаж моторного узла на плате
+# Motor-node assembly on the PCB
 
-Обе версии рассчитаны на монтаж **отдельных микросхем на PCB**. Внешним остаётся источник стабилизированных 6 В для моторов, вход J3. 5 В логики подаются отдельно. В [ведомости обвязки](motor-assembly-bom.csv) указаны позиции, номиналы, корпуса и ссылки на посадочные места KiCad через идентификаторы библиотек.
+Both versions are designed for mounting **discrete ICs on the PCB**. The external remaining source is regulated 6 V for the motors, input J3. Logic 5 V is supplied separately. The [support-parts list](motor-assembly-bom.csv) gives positions, values, packages, and KiCad footprint links through library IDs.
 
-## Вариант TA6586
+## TA6586 variant
 
-- **U6 и U7** — TA6586, DIP‑8 с шагом между рядами 7,62 мм. На каждый поставить 100 нФ возле VCC/GND и 470 мкФ на шине 6 В. В разводке сохранить параллельные пары 5–6 и 7–8, подвести к ним широкую медь.
-- **U17** — SN74LV4T125PWR, TSSOP‑14, от 5 В с 100 нФ рядом. На плате развести четыре PWM‑линии через четыре канала. Выводы TA6586 подтянуть к GND через R18–R21 по 10 кОм. Сигнал MOTOR_EN через Q1 управляет общим разрешением буфера. При сбросе нужны LOW на обоих входах каждого TA6586.
-- При раздельном включении шин разрешать моторы после установки 5 В и VMOT. Проверить работу от 5‑вольтовых уровней на входах конкретных TA6586 при холодном старте и нагреве.
+- **U6 and U7** — TA6586, DIP-8 with 7.62 mm row spacing. Fit 100 nF near VCC/GND on each device and 470 uF on the 6 V rail. In layout, keep parallel pairs 5–6 and 7–8 and feed them with wide copper.
+- **U17** — SN74LV4T125PWR, TSSOP-14, from 5 V with 100 nF nearby. Route four PWM lines through four channels. Pull TA6586 inputs to GND through R18–R21 at 10 kohm. MOTOR_EN through Q1 controls the common buffer enable. At reset, both inputs of each TA6586 need LOW.
+- If the rails come up separately, enable motors after 5 V and VMOT are present. Check operation from 5 V levels on the inputs of the actual TA6586 devices at cold start and after heating.
 
-[Схема TA6586](../../Schematic_Mini_sumo_rp2040_TA6586.json) · [TA6586](../datasheets/TA6586-C128851-datasheet.pdf) · [SN74LV4T125](../datasheets/TI-SN74LV4T125-datasheet.pdf)
+[TA6586 schematic](../../Schematic_Mini_sumo_rp2040_TA6586.json) · [TA6586](../datasheets/TA6586-C128851-datasheet.pdf) · [SN74LV4T125](../datasheets/TI-SN74LV4T125-datasheet.pdf)
 
-## Вариант DRV8874
+## DRV8874 variant
 
-На **каждый мост U6/U7** предусмотрены следующие компоненты.
+The following parts are provided for **each bridge U6/U7**.
 
-| Цепь | Компонент | Положение при разводке |
+| Net | Component | Placement in layout |
 | --- | --- | --- |
-| CPH–CPL | 22 нФ, X7R 50 В, C18 или C20 | Рядом с выводами 13 и 14, короткая петля |
-| VCP–VM | 100 нФ, X7R 50 В, C19 или C21 | Рядом с выводами 12 и 11 |
-| VM–PGND | 100 нФ, C9 или C10, плюс 470 мкФ C11 или C13 на 6 В | Керамику максимально близко к VM и PGND, электролит рядом с мостом |
-| IPROPI–GND | 2,2 кОм, R18 или R19 | Короткое соединение с землёй. TP1 и TP2 для измерения тока |
-| VREF | Общие 12 кОм / 10 кОм и 100 нФ, R20/R21/C22 | Около драйверов, вдали от OUT и зарядового насоса |
-| nFAULT и nSLEEP | R22 и R23 по 10 кОм | nFAULT подтянут к 3,3 В и выведен на TP3. MOTOR_EN по умолчанию LOW |
+| CPH–CPL | 22 nF, X7R 50 V, C18 or C20 | Next to pins 13 and 14, short loop |
+| VCP–VM | 100 nF, X7R 50 V, C19 or C21 | Next to pins 12 and 11 |
+| VM–PGND | 100 nF, C9 or C10, plus 470 uF C11 or C13 on 6 V | Ceramic as close as possible to VM and PGND, electrolytic next to the bridge |
+| IPROPI–GND | 2.2 kohm, R18 or R19 | Short connection to ground. TP1 and TP2 for current measurement |
+| VREF | Shared 12 kohm / 10 kohm and 100 nF, R20/R21/C22 | Near the drivers, away from OUT and the charge pump |
+| nFAULT and nSLEEP | R22 and R23 at 10 kohm | nFAULT pulled to 3.3 V and brought to TP3. MOTOR_EN defaults to LOW |
 
-**PowerPAD:** KiCad-площадка 17 должна быть соединена с GND и припаяна. Локальное посадочное место PWP0016J содержит 16 выводов 1,50 × 0,45 мм с шагом 0,65 мм. Медь PowerPAD — 3,40 × 5,00 мм, открытие маски — 2,46 × 3,55 мм. Апертуры соответствуют примеру TI для трафарета 0,125 мм. Для монтажа этой микросхемы применять пасту и оплавление, чтобы пропаять площадку под корпусом. Тепловые переходные отверстия и полигон GND добавить при разводке. Для отверстий под пастой согласовать с производителем заполнение или закрытие согласно чертежу TI.
+**PowerPAD:** KiCad pad 17 must be connected to GND and soldered. Local footprint PWP0016J has 16 pads 1.50 × 0.45 mm on 0.65 mm pitch. PowerPAD copper is 3.40 × 5.00 mm, mask opening 2.46 × 3.55 mm. Apertures match the TI example for a 0.125 mm stencil. Assemble this IC with paste and reflow so the pad under the package is soldered. Add thermal vias and a GND pour during routing. For vias under paste, agree fill or tenting with the fabricator according to the TI drawing.
 
-[Схема DRV8874](../../Schematic_Mini_sumo_rp2040_DRV8874.json) · [Посадочное место](../../MiniSumo_Motor.pretty/HTSSOP-16-1EP_TI_PWP0016J.kicad_mod) · [Чертёж платы и трафарета TI](../datasheets/TI-DRV8874-datasheet.pdf#page=40)
+[DRV8874 schematic](../../Schematic_Mini_sumo_rp2040_DRV8874.json) · [Footprint](../../MiniSumo_Motor.pretty/HTSSOP-16-1EP_TI_PWP0016J.kicad_mod) · [TI board and stencil drawing](../datasheets/TI-DRV8874-datasheet.pdf#page=40)
 
-## Общие проверки перед пайкой
+## Common checks before soldering
 
-1. Сверить маркировку вывода 1 у микросхем, полярность C11/C13/C14 и контакты разъёма J3. C14 — Panasonic 470 мкФ 25 В в новом корпусе, J3 — JST VH 3,96 мм.
-2. Устранить старые дефекты апертур пасты со снимка PCB, применив стандартные посадочные места для резисторов и керамики. Для выбранной платы проверить маску и пасту в Gerber, замыкание контура и результат DRC.
-3. Начать стендовую проверку с источника с ограничением тока, двигатели отключены. Проверить 5 В, 3,3 В, 6 В, состояние MOTOR_EN и отсутствие напряжения батареи на VMOT. Для DRV8874 проверить VREF около 1,5 В. Затем подключить моторы и измерить ток при пуске и реверсе.
+1. Check pin-1 marking on the ICs, polarity of C11/C13/C14, and J3 connector contacts. C14 is Panasonic 470 uF 25 V in the new package; J3 is JST VH 3.96 mm.
+2. Clear old paste-aperture defects from the PCB snapshot by using standard footprints for resistors and ceramics. For the chosen board, check mask and paste in Gerber, outline closure, and DRC.
+3. Start bench checks from a current-limited source with motors disconnected. Check 5 V, 3.3 V, 6 V, MOTOR_EN state, and absence of battery voltage on VMOT. For DRV8874, check VREF near 1.5 V. Then connect motors and measure current at start and reverse.
 
-Распиновка посадочных мест для **20 позиций TA6586** и **24 позиций DRV8874** сверена с обоими файлами схем. Своё посадочное место DRV8874 прошло загрузку и экспорт в KiCad 10.0.9. Проверка платы с размещением и трассировкой ещё предстоит.
+Footprint pinouts for **20 TA6586 positions** and **24 DRV8874 positions** were checked against both schematic files. The custom DRV8874 footprint loaded and exported in KiCad 10.0.9. Board check with placement and routing is still pending.

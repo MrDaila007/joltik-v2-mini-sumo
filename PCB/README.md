@@ -1,38 +1,38 @@
 # PCB Joltik v2 Mini Sumo
 
-Рабочая директория — `PCB/` в репозитории Joltik v2 Mini Sumo. Открывайте файл проекта `.kicad_pro` в KiCad 10. Схемы открываются отдельно в EasyEDA Standard.
+The working directory is `PCB/` in the Joltik v2 Mini Sumo repository. Open the `.kicad_pro` project file in KiCad 10. Schematics open separately in EasyEDA Standard.
 
-| Вариант | Проект KiCad | Плата | Схема |
+| Variant | KiCad project | Board | Schematic |
 | --- | --- | --- | --- |
-| TA6586 | [Проект](boards/TA6586/MiniSumo_TA6586.kicad_pro) | [Плата](boards/TA6586/MiniSumo_TA6586.kicad_pcb) | [EasyEDA](boards/TA6586/MiniSumo_TA6586.json) |
-| DRV8874 | [Проект](boards/DRV8874/MiniSumo_DRV8874.kicad_pro) | [Плата](boards/DRV8874/MiniSumo_DRV8874.kicad_pcb) | [EasyEDA](boards/DRV8874/MiniSumo_DRV8874.json) |
+| TA6586 | [Project](boards/TA6586/MiniSumo_TA6586.kicad_pro) | [Board](boards/TA6586/MiniSumo_TA6586.kicad_pcb) | [EasyEDA](boards/TA6586/MiniSumo_TA6586.json) |
+| DRV8874 | [Project](boards/DRV8874/MiniSumo_DRV8874.kicad_pro) | [Board](boards/DRV8874/MiniSumo_DRV8874.kicad_pcb) | [EasyEDA](boards/DRV8874/MiniSumo_DRV8874.json) |
 
-Оба варианта имеют четыре слоя, контур около 80 × 38 мм и сохранённые монтажные отверстия. Расстановка сохранена, трассировка и итоговый DRC предстоят. После правок схемы EasyEDA сверяйте её цепи с платой KiCad. Списки цепей, использованные при подготовке плат, лежат рядом с проектами в `nets.json`.
+Both variants have four layers, an outline of about 80 × 38 mm, and the original mounting holes. Placement is saved; routing and final DRC are still pending. After EasyEDA schematic edits, check those nets against the KiCad board. Net lists used while preparing the boards sit next to the projects in `nets.json`.
 
-- [Исходная плата](BackupProjects_danilae007_personal_0_20261219.kicad_pcb) и [её проект KiCad](BackupProjects_danilae007_personal_0_20261219.kicad_pro).
-- [Документация, даташиты, BOM и отчёты](docs/README.md). В документах по выбору драйверов приведены ссылки на ранние схемы вариантов.
-- [Локальная библиотека моторного узла](MiniSumo_Motor.pretty) и [импортированные посадочные места](BackupProjects_danilae007_personal_0_20261219-import-fps.pretty). Таблицы проектов находят их по относительным путям.
+- [Original board](BackupProjects_danilae007_personal_0_20261219.kicad_pcb) and [its KiCad project](BackupProjects_danilae007_personal_0_20261219.kicad_pro).
+- [Documentation, datasheets, BOM, and reports](docs/README.md). Driver-selection notes still link to earlier variant schematics.
+- [Local motor-node library](MiniSumo_Motor.pretty) and [imported footprints](BackupProjects_danilae007_personal_0_20261219-import-fps.pretty). Project tables find them through relative paths.
 
-## Экспорт для трассировки
+## Export for routing
 
-Команды для KiCad Flatpak. Выполните их из корня репозитория. Для DRV8874 подставьте `DRV8874` вместо `TA6586`.
+Commands for KiCad Flatpak. Run them from the repository root. For DRV8874, substitute `DRV8874` for `TA6586`.
 
 ```bash
 cd PCB
 flatpak run --command=python3 org.kicad.KiCad "$PWD/tools/export_dsn.py" TA6586
 ```
 
-Команда сохраняет DSN в `.work/TA6586/`. Перед запуском Freerouting проверьте ширины силовых цепей и назначение внутренних слоёв. Настройки предыдущей попытки, журналы и локальная копия Freerouting 2.0.1 сохранены в `.history/motor-routing`. Git игнорирует `.history/` и `.work/`.
+The command saves the DSN in `.work/TA6586/`. Before starting Freerouting, check power-net widths and inner-layer assignment. Settings from the previous attempt, logs, and a local copy of Freerouting 2.0.1 are stored in `.history/motor-routing`. Git ignores `.history/` and `.work/`.
 
 ## PCB Designer Agent
 
-Окружение агентов, скиллов, MCP и скриптов описано в [AGENTS.md](AGENTS.md) и [docs/environment.md](docs/environment.md).
-Повторная установка на другой машине: [docs/tools-deploy.md](docs/tools-deploy.md).
-Проверка инструментов выполняется в [smoke-test](smoke-test/README.md) и не меняет платы в `boards/`.
+The agent, skill, MCP, and script environment is described in [AGENTS.md](AGENTS.md) and [docs/environment.md](docs/environment.md).
+Redeploy on another machine: [docs/tools-deploy.md](docs/tools-deploy.md).
+Tool checks run in [smoke-test](smoke-test/README.md) and do not change boards in `boards/`.
 
 ## DRC
 
-Выполните из папки `PCB/`.
+Run from the `PCB/` folder.
 
 ```bash
 mkdir -p .work

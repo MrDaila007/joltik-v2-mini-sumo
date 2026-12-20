@@ -45,7 +45,7 @@ Do not reinstall the KiCad MCP server. Do not start a second MCP that writes KiC
 6. `new-circuit`, `find-part`, `erc-rules`, `design-review` when the schematic is written in SKiDL.
 7. Distributor skills only when the matching API credentials exist. Otherwise use `pcbparts` and local datasheets.
 
-If two skills disagree, the manufacturer datasheet, the selected fabricator's current rules, and the user's requirement win. Record the conflict in `docs/design-decisions/`.
+If two skills disagree, the manufacturer datasheet, the selected fabricator's current rules, and the user's requirement win. Record the conflict in `journal/decisions/`.
 
 ## Write lock
 

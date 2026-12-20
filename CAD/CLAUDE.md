@@ -1,15 +1,17 @@
 # CLAUDE.md
 
-Правила CAD-агента для этого каталога задаёт `AGENTS.md`. Читай его перед моделированием, проверкой и экспортом.
+CAD agent rules for this directory are in `AGENTS.md`. Read it before modeling, checking, and export.
 
-Кратко:
+Repository-wide language and journal rules are in the root `AGENTS.md`. Write session notes to `journal/`.
 
-- Новая параметрика, лист и шарниры — SolidCraft.
-- Сложный B-Rep, чужой STEP, FEM и CAM — FreeCAD.
-- Обмен между ними — через `exports/step/`.
-- До построения зафиксируй габариты, origin, технологию и критические сопряжения.
-- После крупного этапа проверь тело, Bounding Box, объём/массу и скриншот.
-- Чистовые файлы клади в `exports/`, отчёты — в `reports/`.
+In short:
 
-Запуск MCP и ручной чек-лист: `SETUP_CAD_AGENT.md`.
-Повторная установка на другой машине: `docs/agent-deploy.md`.
+- New parametric parts, sheet metal, and hinges — SolidCraft.
+- Complex B-Rep, foreign STEP, FEM, and CAM — FreeCAD.
+- Exchange between them — through `exports/step/`.
+- Before modeling, record size, origin, process, and critical mates.
+- After a major stage, check the body, bounding box, volume/mass, and a screenshot.
+- Put finished files in `exports/` and reports in `reports/`.
+
+MCP startup and the manual checklist: `SETUP_CAD_AGENT.md`.
+Redeploy on another machine: `docs/agent-deploy.md`.

@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Repository-wide agent rules, English documentation, English commit messages, and the Obsidian journal are in `AGENTS.md`. Write session notes to `journal/`.
+
 ## Project Overview
 
 Joltik V2 is a mini sumo robot project containing both CAD designs (SolidWorks) and Arduino firmware. The robot uses IR distance sensors and edge sensors to detect opponents and ring boundaries, with dual-motor tank-style drive for movement.

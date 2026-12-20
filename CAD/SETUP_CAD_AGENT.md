@@ -1,47 +1,47 @@
-# Окружение CAD-агента
+# CAD agent environment
 
-Сборка лежит в `CAD/`. Существующие `SolidWorks/`, `STEP/`, `STL/` и `CUT/` не трогались.
-Повторная установка на другой машине: `docs/agent-deploy.md`.
+The assembly lives in `CAD/`. Existing `SolidWorks/`, `STEP/`, `STL/`, and `CUT/` were left unchanged.
+Redeploy on another machine: `docs/agent-deploy.md`.
 
-## Что уже найдено на этой машине
+## Already found on this machine
 
 - Ubuntu 24.04, `git`, `python3` 3.12, `node`, `npx`
-- SolidCraft 0.67.1: `/usr/bin/solidcraft` и `/usr/bin/solidcraft-cli`
-- MCP SolidCraft уже прописан глобально в Claude Code, Cursor и Codex как `solidcraft-cli mcp`
+- SolidCraft 0.67.1: `/usr/bin/solidcraft` and `/usr/bin/solidcraft-cli`
+- SolidCraft MCP is already registered globally in Claude Code, Cursor, and Codex as `solidcraft-cli mcp`
 
-## Что нужно поставить вручную
+## Install manually
 
-Тяжёлые пакеты без подтверждения не ставились.
+Heavy packages were not installed without confirmation.
 
-1. **FreeCAD** — в системе нет `freecad` / `freecadcmd`. Поставьте 1.0 или новее.
-2. **uv / uvx** — нужны для `uvx freecad-mcp`.
-3. **trimesh** — опционально, для `scripts/check_mesh.py`.
-4. **cargo** — не нужен: SolidCraft уже установлен из пакета.
+1. **FreeCAD** — `freecad` / `freecadcmd` are not on this system. Install 1.0 or newer.
+2. **uv / uvx** — needed for `uvx freecad-mcp`.
+3. **trimesh** — optional, for `scripts/check_mesh.py`.
+4. **cargo** — not needed: SolidCraft is already installed from a package.
 
-После установки FreeCAD выполните:
+After installing FreeCAD, run:
 
 ```bash
 CAD/scripts/install_freecad_addon.sh
 ```
 
-Скрипт копирует `CAD/vendor/FreeCADMCP` в пользовательскую папку `Mod`.
+The script copies `CAD/vendor/FreeCADMCP` into the user `Mod` folder.
 
-## Скиллы
+## Skills
 
-Канонически лежат в `CAD/.agents/skills/`. Те же каталоги видны через ссылки:
+Canonical location: `CAD/.agents/skills/`. The same directories are visible through links:
 
 - `CAD/.claude/skills`
 - `CAD/.cursor/skills`
 - `CAD/.codex/skills`
 
-| Скилл | Откуда |
+| Skill | Source |
 | --- | --- |
 | `solidcraft-modeling`, `solidcraft-sheetmetal`, `solidcraft-editing`, `solidcraft-mechanisms`, `solidcraft-checking`, `solidcraft-reporting`, `solidcraft-plugins` | `tangency-labs/solidcraft` |
 | `freecad-user`, `freecad-power-user`, `freecad-developer` | `glotoff/freecad-skills` |
 | `cad-design-review` | `RamunasSab/cad-design-review` |
 | `mechanical-ai-skill` | `almightyshui/Mechanical-AI-Skill` |
 
-Индекс документации FreeCAD: `CAD/data/freecad_doc_index.json`. Поиск:
+FreeCAD documentation index: `CAD/data/freecad_doc_index.json`. Search:
 
 ```bash
 python3 CAD/scripts/freecad_doc_query.py Pad
@@ -49,65 +49,65 @@ python3 CAD/scripts/freecad_doc_query.py Pad
 
 ## MCP
 
-| Сервер | Состояние | Запуск |
+| Server | State | Start |
 | --- | --- | --- |
-| `solidcraft` | включён | `solidcraft-cli mcp --allow-path .` |
-| `freecad` | включён | `uvx freecad-mcp` |
-| `freecad-cam` | выключен | `python3 vendor/blwfish-freecad-mcp/freecad_mcp_server.py` |
+| `solidcraft` | enabled | `solidcraft-cli mcp --allow-path .` |
+| `freecad` | enabled | `uvx freecad-mcp` |
+| `freecad-cam` | disabled | `python3 vendor/blwfish-freecad-mcp/freecad_mcp_server.py` |
 
-Конфиги:
+Configs:
 
-- `CAD/.mcp.json` — Claude Code и общий формат
+- `CAD/.mcp.json` — Claude Code and the shared format
 - `CAD/.cursor/mcp.json` — Cursor
 - `CAD/.codex/config.toml` — Codex
 - `CAD/.grok/config.toml` — Grok
 
-Сессию CAD лучше открывать из каталога `CAD/`, иначе клиент может взять корневые PCB-серверы.
+Open the CAD session from `CAD/`, otherwise the client may pick up the root PCB servers.
 
-### Как запускать SolidCraft
+### How to start SolidCraft
 
-Актуальная схема этой версии — stdio, не отдельный HTTP на 7878.
+The current version uses stdio, not a separate HTTP server on 7878.
 
-Обычный режим, его уже использует конфиг:
+Normal mode, already used by the config:
 
 ```bash
 solidcraft-cli mcp --allow-path .
 ```
 
-Клиент агента стартует эту команду сам. Если открыт SolidCraft и включено **Preferences → Assistant → Agents through MCP → Let AI agents connect**, сервер подключается к окну. Иначе поднимает headless-сессию.
+The agent client starts this command itself. If SolidCraft is open and **Preferences → Assistant → Agents through MCP → Let AI agents connect** is enabled, the server attaches to the window. Otherwise it starts a headless session.
 
-Живое окно на порту 7878, как просили в задании:
+Live window on port 7878, as requested in the original task:
 
 ```bash
 solidcraft --control 7878
 solidcraft-cli mcp --connect 127.0.0.1:7878 --allow-path .
 ```
 
-Без флага `--control` текущее приложение слушает агентов на `127.0.0.1:27878`.
+Without `--control`, the current app listens for agents on `127.0.0.1:27878`.
 
-### Как запускать FreeCAD
+### How to start FreeCAD
 
-1. Установите FreeCAD и `uv`.
-2. Выполните `CAD/scripts/install_freecad_addon.sh`.
-3. Откройте FreeCAD.
-4. Выберите верстак **MCP Addon**.
-5. Нажмите **Start RPC Server**. По умолчанию RPC слушает `127.0.0.1:9875`.
-6. Перезапустите агентную сессию, чтобы подхватился `uvx freecad-mcp`.
+1. Install FreeCAD and `uv`.
+2. Run `CAD/scripts/install_freecad_addon.sh`.
+3. Open FreeCAD.
+4. Select the **MCP Addon** workbench.
+5. Click **Start RPC Server**. By default RPC listens on `127.0.0.1:9875`.
+6. Restart the agent session so `uvx freecad-mcp` is picked up.
 
-Профиль `blwfish/freecad-mcp` оставлен выключенным. Его AICopilot нельзя ставить рядом с FreeCADMCP, пока включён основной сервер `freecad`. Для запуска CAM сначала поставьте зависимости из `CAD/vendor/blwfish-freecad-mcp/requirements.txt`, скопируйте `AICopilot` в `Mod` и только потом включайте `freecad-cam`.
+The `blwfish/freecad-mcp` profile stays disabled. Its AICopilot must not be installed next to FreeCADMCP while the primary `freecad` server is enabled. To start CAM, first install dependencies from `CAD/vendor/blwfish-freecad-mcp/requirements.txt`, copy `AICopilot` into `Mod`, and only then enable `freecad-cam`.
 
-## Ручной чек-лист
+## Manual checklist
 
-- [ ] Открыть агента из каталога `CAD/`
-- [ ] Убедиться, что в списке MCP есть `solidcraft`
-- [ ] Для живого окна запустить `solidcraft --control 7878` или включить доступ агентов в настройках SolidCraft
-- [ ] Поставить FreeCAD и `uv`
-- [ ] Выполнить `scripts/install_freecad_addon.sh`
-- [ ] В FreeCAD: **MCP Addon** → **Start RPC Server**
-- [ ] Перезапустить сессию агента и проверить, что появился сервер `freecad`
-- [ ] Не включать `freecad-cam`, пока работает основной FreeCAD MCP
+- [ ] Open the agent from the `CAD/` directory
+- [ ] Confirm `solidcraft` is in the MCP list
+- [ ] For a live window, run `solidcraft --control 7878` or enable agent access in SolidCraft settings
+- [ ] Install FreeCAD and `uv`
+- [ ] Run `scripts/install_freecad_addon.sh`
+- [ ] In FreeCAD: **MCP Addon** → **Start RPC Server**
+- [ ] Restart the agent session and confirm the `freecad` server appears
+- [ ] Do not enable `freecad-cam` while the primary FreeCAD MCP is running
 
-Проверка окружения:
+Environment check:
 
 ```bash
 CAD/scripts/check_cad_env.sh
@@ -115,16 +115,16 @@ CAD/scripts/check_cad_env.sh
 
 ## Smoke Test
 
-Промпт для проверки связки:
+Prompt for checking the stack:
 
 ```text
-Построй параметрический Г-образный кронштейн в SolidCraft.
-Габарит полок 60×40×40 мм, толщина 4 мм, два ребра жёсткости,
-два крепёжных отверстия М6 с проходным диаметром 6.6 мм.
-Сначала зафиксируй origin, технологию 3D-печати и ожидаемый Bounding Box.
-После построения проверь валидность тела, Bounding Box и объём,
-сделай скриншот изометрии и вида спереди, сохрани .sc в cad/solidcraft/,
-экспортируй STEP в exports/step/ и положи скриншот с кратким отчётом в reports/.
+Build a parametric L-bracket in SolidCraft.
+Flange size 60×40×40 mm, thickness 4 mm, two stiffening ribs,
+two M6 mounting holes with 6.6 mm clearance.
+First record the origin, 3D-print process, and expected bounding box.
+After modeling, check body validity, bounding box, and volume,
+take isometric and front screenshots, save the .sc in cad/solidcraft/,
+export STEP to exports/step/, and put the screenshot plus a short report in reports/.
 ```
 
-Ожидаемый минимум: тело одно, отверстия сквозные, рёбра стоят во внутреннем угле, STEP открывается, в отчёте есть измеренные числа, а не только картинка.
+Expected minimum: one body, through holes, ribs in the inner corner, STEP opens, and the report contains measured numbers, not only pictures.
