@@ -573,6 +573,22 @@
       {
         "netclass": "Power",
         "pattern": "MOTOR_ARM_B"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "U6_5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "U6_7"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "U7_5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "U7_7"
       }
     ]
   },
