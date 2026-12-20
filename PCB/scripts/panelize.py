@@ -41,10 +41,9 @@ for v in BOARDS:
 # Two full-width tabs with mouse bites across the 2 mm gap.
 panel.buildTabAnnotationsFixed(2, 0, 5 * mm, 5 * mm, 1 * mm, [])
 panel.buildPartitionLineFromBB()
-cuts = panel.buildTabsFromAnnotations(1 * mm)
+cuts = panel.buildTabsFromAnnotations(0)
 panel.makeMouseBites(cuts, 0.6 * mm, 0.4 * mm, offset=0)
 panel.makeRailsTb(5 * mm)
-panel.makeRailsLr(5 * mm)
 panel.addCornerTooling(4, 2.5 * mm, 2.5 * mm, 2 * mm)
 box = panel.boardSubstrate.boundingBox()
 w, h = box.GetWidth(), box.GetHeight()
@@ -54,3 +53,5 @@ for fx, fy in ((w // 4, 3.5 * mm), (3 * w // 4, 3.5 * mm), (w // 2, h - 3.5 * mm
 panel.save()
 box = panel.boardSubstrate.boundingBox()
 print("panel %.2f x %.2f mm" % (box.GetWidth() / mm, box.GetHeight() / mm))
+import subprocess, sys
+subprocess.run([sys.executable, str(Path(__file__).with_name("panel_fix_outline.py")), str(OUT)], check=True)
