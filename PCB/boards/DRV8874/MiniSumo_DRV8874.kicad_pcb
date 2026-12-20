@@ -7085,7 +7085,7 @@
 			(uuid "472694bf-7456-42a8-afa5-d0780af1baa2")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7098,7 +7098,7 @@
 			(uuid "4e70b025-dd22-44e1-ba40-769bcade6d61")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7111,7 +7111,7 @@
 			(uuid "ee225d7c-5138-4881-957b-a37df3658953")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7124,7 +7124,7 @@
 			(uuid "62995439-6031-4691-bd39-2befd9751e42")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7137,7 +7137,7 @@
 			(uuid "3548e473-8ec6-4eed-8893-8d83a8c242b7")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7150,7 +7150,7 @@
 			(uuid "8bd3784b-1c33-4d77-b0c8-baeefa874107")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7163,20 +7163,20 @@
 			(uuid "eae186a9-5d46-4cb8-a6d5-e8fd01b81470")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "29"
-			(at -17.78 7.455 90)
+			(at -14.480 7.455 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "049476ad-892e-40ee-a0a6-13a329f34a9e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7189,7 +7189,7 @@
 			(uuid "b52eff53-c8c4-4b07-848f-fed1b733707d")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7202,20 +7202,20 @@
 			(uuid "47031bdf-5e2d-4970-9854-cac58e0d2d03")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "28"
-			(at -17.78 9.995 90)
+			(at -14.480 9.995 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "45ec3c87-96ea-47be-9a1b-f9b1f80bcec6")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7228,7 +7228,7 @@
 			(uuid "8c1e31b5-ce82-4c2f-ad61-1b54a0c6b6d9")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7241,20 +7241,20 @@
 			(uuid "d7b7f0cc-840c-4d45-a299-2a3a0b209de1")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "27"
-			(at -17.78 12.535 90)
+			(at -14.480 12.535 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "cd9979d7-cc7a-4fa3-945d-dc19bc81aca1")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7267,20 +7267,20 @@
 			(uuid "d941d0ce-da79-4b5c-b564-3d0213ca5949")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "26"
-			(at -17.78 15.075 90)
+			(at -14.480 15.075 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "4fc7b624-a558-4c91-b017-666e383dea8d")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7293,20 +7293,20 @@
 			(uuid "a74efee3-a968-4ba6-8e15-e4d5140ee268")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "15"
-			(at -17.78 17.615 90)
+			(at -14.480 17.615 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "69f3ab1d-0c2d-4c05-a137-97df6d2523b7")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7319,7 +7319,7 @@
 			(uuid "f7c4d399-3ec6-433e-9973-726fd4535b58")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7332,7 +7332,7 @@
 			(uuid "07f9e3d9-bad9-4320-ac1a-d3398258bd48")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7345,7 +7345,7 @@
 			(uuid "d39fcf44-4740-4f0e-9faa-3042345f6722")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7358,7 +7358,7 @@
 			(uuid "db25bb7a-d8c8-4407-811d-b20b26406693")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7371,7 +7371,7 @@
 			(uuid "5586dbbd-d1c9-43d9-9687-b7ce2ab0d70a")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -7384,20 +7384,20 @@
 			(uuid "e73f0117-d054-4030-b0e6-b45ae794c5e2")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "13"
-			(at -13.335 22.06 90)
+			(at -13.335 21.26 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9bf14711-b8ea-498e-a83a-2fd6b9d19583")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left top)
@@ -9566,8 +9566,8 @@
 			(uuid "7640d567-ece7-4be9-9f73-8c46d184a056")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.2032)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -9579,21 +9579,21 @@
 			(uuid "09235c33-49ee-4d25-8aab-1e5d649ca68a")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.2032)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
 		)
 		(fp_text user "GND"
-			(at -3.683 0.971 90)
+			(at -3.983 0.971 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8a5fb316-e135-4372-a147-608cb7c0687c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.2032)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -9605,8 +9605,8 @@
 			(uuid "244200dd-26b4-4fbe-9f38-5dcfaf3a6eb1")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.2032)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
