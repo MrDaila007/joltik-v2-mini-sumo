@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20",
+  "board": "PCB/smoke-test/led-3v3",
+  "production_ready": false,
+  "skills_present": 26,
+  "erc_errors": 0,
+  "drc_errors": 0,
+  "unrouted": 0,
+  "parity": 0,
+  "working_boards_unchanged": true,
+  "mcp": {
+    "kicad": "ok",
+    "pcbparts": "ok",
+    "smoke_backend": "swig",
+    "closed_without_save": true
+  },
+  "subagents": {
+    "verification": "success",
+    "spice-engineer": "success"
+  },
+  "skipped": [
+    "digikey",
+    "mouser",
+    "element14",
+    "freerouting",
+    "kicad-gui-smoke",
+    "power-pcb-design",
+    "gerber_check.py missing scipy"
+  ],
+  "open_issues": [
+    "C2286 catalog pin 1 = A, KiCad Device:LED pin 1 = K, manufacturer datasheet not read",
+    "smoke BOM has no MPN",
+    "no ground plane on the smoke board",
+    "gnd_graph unreliable without zones"
+  ]
+}

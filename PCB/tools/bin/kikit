@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PCB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+export PYTHONPATH="$PCB_ROOT/tools/py314-site:$PCB_ROOT/.venv/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PCB_ROOT/tools/bin/kicad-python" -m kikit.ui "$@"

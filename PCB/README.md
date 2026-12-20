@@ -24,6 +24,12 @@ flatpak run --command=python3 org.kicad.KiCad "$PWD/tools/export_dsn.py" TA6586
 
 Команда сохраняет DSN в `.work/TA6586/`. Перед запуском Freerouting проверьте ширины силовых цепей и назначение внутренних слоёв. Настройки предыдущей попытки, журналы и локальная копия Freerouting 2.0.1 сохранены в `.history/motor-routing`. Git игнорирует `.history/` и `.work/`.
 
+## PCB Designer Agent
+
+Окружение агентов, скиллов, MCP и скриптов описано в [AGENTS.md](AGENTS.md) и [docs/environment.md](docs/environment.md).
+Повторная установка на другой машине: [docs/tools-deploy.md](docs/tools-deploy.md).
+Проверка инструментов выполняется в [smoke-test](smoke-test/README.md) и не меняет платы в `boards/`.
+
 ## DRC
 
 Выполните из папки `PCB/`.

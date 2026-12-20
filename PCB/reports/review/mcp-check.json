@@ -1,0 +1,207 @@
+{
+  "kicad": {
+    "ok": true,
+    "server": {
+      "name": "kicad-mcp-server",
+      "version": "2.10.0",
+      "description": "MCP server for KiCAD PCB design operations"
+    },
+    "tool_count": 260,
+    "missing_required": []
+  },
+  "pcbparts": {
+    "ok": true,
+    "server": {
+      "name": "pcbparts",
+      "version": "0.11.2"
+    },
+    "tool_count": 17,
+    "missing_required": [],
+    "sample_search": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"results\":[{\"lcsc\":\"C2286\",\"model\":\"KT-0603R\",\"manufacturer\":\"Hubei KENTO Elec\",\"package\":\"0603\",\"stock\":9526255,\"price\":0.0076,\"library_type\":\"basic\",\"preferred\":false,\"category\":\"Optoelectronics\",\"subcategory\":\"LED Indication - Discrete\",\"subcategory_id\":71,\"mounting_type\":\"smd\",\"specs\":{\"Mounting Style\":\"-\",\"Wavelength - Dominant\":\"615nm~630nm\",\"Operating Temperature\":\"-40℃~+85℃\",\"Color Temperature\":\"-\",\"Test Current\":\"20mA\",\"Viewing Angle\":\"120°\",\"Lamp Holder Type\":\"1.6mm x 0.8mm square LED\",\"Luminous Intensity\":\"300mcd\",\"Power(Watts)\":\"40mW\",\"Diode Configuration\":\"Discrete Diode\",\"Illumination Color\":\"Red\",\"Lens Color\":\"Water Clear\",\"Peak Wavelength\":\"645nm\",\"Voltage - Forward(Vf)\":\"1.8V~2.4V\"},\"pcba_type\":\"economic\",\"data_source\":{\"kind\":\"snapshot\",\"provider\":\"JLCPCB\",\"observed_at\":\"2026-12-19T12:03:16Z\"}},{\"lcsc\":\"C965799\",\"model\":\"XL-1608SURC-06\",\"manufacturer\":\"XINGLIGHT\",\"package\":\"0603\",\"stock\":6249915,\"price\":0.0037,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Optoelectronics\",\"subcategory\":\"LED Indication - Discrete\",\"subcategory_id\":71,\"mounting_type\":\"smd\",\"specs\":{\"Mounting Style\":\"Top-mount\",\"Wavelength - Dominant\":\"620nm~630nm\",\"Operating Temperature\":\"-40℃~+85℃\",\"Color Temperature\":\"-\",\"Test Current\":\"20mA\",\"Viewing Angle\":\"120°\",\"Lamp Holder Type\":\"1.6mm x 0.8mm square LED\",\"Luminous Intensity\":\"225mcd\",\"Power(Watts)\":\"50mW\",\"Diode Configuration\":\"Discrete Diode\",\"Illumination Color\":\"Red\",\"Lens Color\":\"Water Clear\",\"Peak Wavelength\":\"625nm\",\"Voltage - Forward(Vf)\":\"2.3V\"},\"pcba_type\":\"economic\",\"data_source\":{\"kind\":\"snapshot\",\"provider\":\"JLCPCB\",\"observed_at\":\"2026-12-19T12:03:16Z\"}},{\"lcsc\":\"C51933292\",\"model\":\"GL0603UR01\",\"manufacturer\":\"Gui guang light\",\"package\":\"0603\",\"stock\":2470498,\"price\":0.0033,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Optoelectronics\",\"subcategory\":\"LED Indication - Discrete\",\"subcategory_id\":71,\"mounting_type\":\"smd\",\"specs\":{\"Mounting Style\":\"Top-mount\",\"Operating Temperature\":\"-40℃~+85℃\",\"Wavelength - Dominant\":\"620nm~625nm\",\"Half wave width\":\"-\",\"Color Temperature\":\"-\",\"ESD Withstand Voltage\":\"-\",\"Test Current\":\"20mA\",\"Viewing Angle\":\"120°\",\"Lamp Holder Type\":\"-\",\"Emitting Material\":\"-\",\"Luminous Intensity\":\"60mcd~100mcd\",\"Power(Watts)\":\"-\",\"Lumens\":\"-\",\"Diode Configuration\":\"Discrete Diode\",\"Illumination Color\":\"Red\",\"Lens Color\":\"Water Clear\",\"Peak Wavelength\":\"-\",\"Voltage - Forward(Vf)\":\"1.8V~2.2V\"},\"pcba_type\":\"economic\",\"data_source\":{\"kind\":\"snapshot\",\"provider\":\"JLCPCB\",\"observed_at\":\"2026-12-19T12:03:16Z\"}}],\"total\":161,\"page_info\":{\"limit\":3,\"offset\":0,\"returned\":3},\"filters_applied\":{\"query\":null,\"subcategory_id\":71,\"subcategory_name\":\"led indication - discrete\",\"subcategory_resolved\":\"LED Indication - Discrete\",\"subcategory_ids\":null,\"category_id\":null,\"category_name\":null,\"category_resolved\":null,\"spec_filters\":[{\"name\":\"Illumination Color\",\"op\":\"=\",\"value\":\"Red\"}],\"library_type\":null,\"prefer_no_fee\":true,\"min_stock\":10,\"package\":\"0603\",\"packages\":null,\"manufacturer\":null,\"manufacturers\":null,\"match_all_terms\":true},\"library_type_counts\":{\"basic\":1,\"preferred\":0,\"extended\":160},\"no_fee_available\":true,\"parsed\":{\"original_query\":\"LED red 0603\",\"detected\":{\"package\":\"0603\",\"component_type\":\"led\",\"subcategory\":\"led indication - discrete\",\"semantic\":[\"red\"]},\"subcategory\":\"led indication - discrete\",\"package\":\"0603\",\"mounting_type\":null,\"spec_filters\":[{\"name\":\"Illumination Color\",\"op\":\"=\",\"value\":\"Red\"}],\"remaining_text\":\"\"},\"data_as_of\":\"2026-12-19T12:03:16Z\",\"prices_as_of\":\"2026-12-19T12:03:16Z\"}"
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "lcsc": "C2286",
+            "model": "KT-0603R",
+            "manufacturer": "Hubei KENTO Elec",
+            "package": "0603",
+            "stock": 9526255,
+            "price": 0.0076,
+            "library_type": "basic",
+            "preferred": false,
+            "category": "Optoelectronics",
+            "subcategory": "LED Indication - Discrete",
+            "subcategory_id": 71,
+            "mounting_type": "smd",
+            "specs": {
+              "Mounting Style": "-",
+              "Wavelength - Dominant": "615nm~630nm",
+              "Operating Temperature": "-40℃~+85℃",
+              "Color Temperature": "-",
+              "Test Current": "20mA",
+              "Viewing Angle": "120°",
+              "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+              "Luminous Intensity": "300mcd",
+              "Power(Watts)": "40mW",
+              "Diode Configuration": "Discrete Diode",
+              "Illumination Color": "Red",
+              "Lens Color": "Water Clear",
+              "Peak Wavelength": "645nm",
+              "Voltage - Forward(Vf)": "1.8V~2.4V"
+            },
+            "pcba_type": "economic",
+            "data_source": {
+              "kind": "snapshot",
+              "provider": "JLCPCB",
+              "observed_at": "2026-12-19T12:03:16Z"
+            }
+          },
+          {
+            "lcsc": "C965799",
+            "model": "XL-1608SURC-06",
+            "manufacturer": "XINGLIGHT",
+            "package": "0603",
+            "stock": 6249915,
+            "price": 0.0037,
+            "library_type": "extended",
+            "preferred": false,
+            "category": "Optoelectronics",
+            "subcategory": "LED Indication - Discrete",
+            "subcategory_id": 71,
+            "mounting_type": "smd",
+            "specs": {
+              "Mounting Style": "Top-mount",
+              "Wavelength - Dominant": "620nm~630nm",
+              "Operating Temperature": "-40℃~+85℃",
+              "Color Temperature": "-",
+              "Test Current": "20mA",
+              "Viewing Angle": "120°",
+              "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+              "Luminous Intensity": "225mcd",
+              "Power(Watts)": "50mW",
+              "Diode Configuration": "Discrete Diode",
+              "Illumination Color": "Red",
+              "Lens Color": "Water Clear",
+              "Peak Wavelength": "625nm",
+              "Voltage - Forward(Vf)": "2.3V"
+            },
+            "pcba_type": "economic",
+            "data_source": {
+              "kind": "snapshot",
+              "provider": "JLCPCB",
+              "observed_at": "2026-12-19T12:03:16Z"
+            }
+          },
+          {
+            "lcsc": "C51933292",
+            "model": "GL0603UR01",
+            "manufacturer": "Gui guang light",
+            "package": "0603",
+            "stock": 2470498,
+            "price": 0.0033,
+            "library_type": "extended",
+            "preferred": false,
+            "category": "Optoelectronics",
+            "subcategory": "LED Indication - Discrete",
+            "subcategory_id": 71,
+            "mounting_type": "smd",
+            "specs": {
+              "Mounting Style": "Top-mount",
+              "Operating Temperature": "-40℃~+85℃",
+              "Wavelength - Dominant": "620nm~625nm",
+              "Half wave width": "-",
+              "Color Temperature": "-",
+              "ESD Withstand Voltage": "-",
+              "Test Current": "20mA",
+              "Viewing Angle": "120°",
+              "Lamp Holder Type": "-",
+              "Emitting Material": "-",
+              "Luminous Intensity": "60mcd~100mcd",
+              "Power(Watts)": "-",
+              "Lumens": "-",
+              "Diode Configuration": "Discrete Diode",
+              "Illumination Color": "Red",
+              "Lens Color": "Water Clear",
+              "Peak Wavelength": "-",
+              "Voltage - Forward(Vf)": "1.8V~2.2V"
+            },
+            "pcba_type": "economic",
+            "data_source": {
+              "kind": "snapshot",
+              "provider": "JLCPCB",
+              "observed_at": "2026-12-19T12:03:16Z"
+            }
+          }
+        ],
+        "total": 161,
+        "page_info": {
+          "limit": 3,
+          "offset": 0,
+          "returned": 3
+        },
+        "filters_applied": {
+          "query": null,
+          "subcategory_id": 71,
+          "subcategory_name": "led indication - discrete",
+          "subcategory_resolved": "LED Indication - Discrete",
+          "subcategory_ids": null,
+          "category_id": null,
+          "category_name": null,
+          "category_resolved": null,
+          "spec_filters": [
+            {
+              "name": "Illumination Color",
+              "op": "=",
+              "value": "Red"
+            }
+          ],
+          "library_type": null,
+          "prefer_no_fee": true,
+          "min_stock": 10,
+          "package": "0603",
+          "packages": null,
+          "manufacturer": null,
+          "manufacturers": null,
+          "match_all_terms": true
+        },
+        "library_type_counts": {
+          "basic": 1,
+          "preferred": 0,
+          "extended": 160
+        },
+        "no_fee_available": true,
+        "parsed": {
+          "original_query": "LED red 0603",
+          "detected": {
+            "package": "0603",
+            "component_type": "led",
+            "subcategory": "led indication - discrete",
+            "semantic": [
+              "red"
+            ]
+          },
+          "subcategory": "led indication - discrete",
+          "package": "0603",
+          "mounting_type": null,
+          "spec_filters": [
+            {
+              "name": "Illumination Color",
+              "op": "=",
+              "value": "Red"
+            }
+          ],
+          "remaining_text": ""
+        },
+        "data_as_of": "2026-12-19T12:03:16Z",
+        "prices_as_of": "2026-12-19T12:03:16Z"
+      },
+      "isError": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Repo-root Codex MCP and agent settings for hardware work under PCB/.
+# Project config loads only when the project is trusted.
+
+[agents]
+max_concurrent_threads_per_session = 6
+
+[mcp_servers.kicad]
+command = "/usr/bin/node"
+args = ["/home/danila/KiCAD-MCP-Server/dist/index.js"]
+startup_timeout_sec = 90
+tool_timeout_sec = 600
+
+[mcp_servers.kicad.env]
+KICAD_PYTHON = "/home/danila/KiCAD-MCP-Server/.venv/bin/python"
+
+[mcp_servers.pcbparts]
+url = "https://pcbparts.dev/mcp"
+startup_timeout_sec = 30
+tool_timeout_sec = 120

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Host library paths from pcb-env.sh are for SKiDL. Flatpak KiCad must use its own tables.
+set -euo pipefail
+exec flatpak run \
+  --unset-env=KICAD_SYMBOL_DIR \
+  --unset-env=KICAD_FOOTPRINT_DIR \
+  --unset-env=KICAD_3DMODEL_DIR \
+  --unset-env=KICAD6_SYMBOL_DIR \
+  --unset-env=KICAD7_SYMBOL_DIR \
+  --unset-env=KICAD8_SYMBOL_DIR \
+  --unset-env=KICAD9_SYMBOL_DIR \
+  --unset-env=KICAD10_SYMBOL_DIR \
+  --unset-env=KICAD6_FOOTPRINT_DIR \
+  --unset-env=KICAD7_FOOTPRINT_DIR \
+  --unset-env=KICAD8_FOOTPRINT_DIR \
+  --unset-env=KICAD9_FOOTPRINT_DIR \
+  --unset-env=KICAD10_FOOTPRINT_DIR \
+  --unset-env=KICAD10_3DMODEL_DIR \
+  --command=kicad-cli org.kicad.KiCad "$@"

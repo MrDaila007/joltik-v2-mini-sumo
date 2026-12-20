@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Flatpak does not inherit host PYTHONPATH unless it is passed with --env.
+set -euo pipefail
+args=(flatpak run)
+if [[ -n "${PYTHONPATH:-}" ]]; then
+  args+=(--env=PYTHONPATH="$PYTHONPATH")
+fi
+args+=(--command=python3 org.kicad.KiCad "$@")
+exec "${args[@]}"

@@ -1,0 +1,1313 @@
+{
+  "steps": [
+    {
+      "create_project": {
+        "success": true,
+        "message": "Created project: led_3v3",
+        "project": {
+          "name": "led_3v3",
+          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pro",
+          "boardPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+          "schematicPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_sch"
+        },
+        "_backend": "swig",
+        "_realtime": false,
+        "sessionBackend": "swig"
+      }
+    },
+    {
+      "open_project": {
+        "success": true,
+        "message": "Opened project: led_3v3.kicad_pcb",
+        "project": {
+          "name": "led_3v3",
+          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pro",
+          "boardPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
+        },
+        "_backend": "swig",
+        "_realtime": false,
+        "sessionBackend": "swig"
+      }
+    },
+    {
+      "add_J1": {
+        "text": "Successfully added J1 (Connector:Conn_01x02_Pin) to schematic",
+        "raw": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Successfully added J1 (Connector:Conn_01x02_Pin) to schematic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "add_C1": {
+        "text": "Successfully added C1 (Device:C) to schematic",
+        "raw": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Successfully added C1 (Device:C) to schematic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "add_R1": {
+        "text": "Successfully added R1 (Device:R) to schematic",
+        "raw": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Successfully added R1 (Device:R) to schematic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "add_D1": {
+        "text": "Successfully added D1 (Device:LED) to schematic",
+        "raw": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Successfully added D1 (Device:LED) to schematic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "connect_J1_1": {
+        "success": true,
+        "message": "Connected J1/1 to net '+3V3'",
+        "pin_location": [
+          55.879999999999995,
+          50.8
+        ],
+        "label_location": [
+          58.42,
+          50.8
+        ],
+        "wire_stub": [
+          [
+            55.879999999999995,
+            50.8
+          ],
+          [
+            58.42,
+            50.8
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_J1_2": {
+        "success": true,
+        "message": "Connected J1/2 to net 'GND'",
+        "pin_location": [
+          55.879999999999995,
+          53.339999999999996
+        ],
+        "label_location": [
+          58.42,
+          53.34
+        ],
+        "wire_stub": [
+          [
+            55.879999999999995,
+            53.339999999999996
+          ],
+          [
+            58.42,
+            53.34
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_C1_1": {
+        "success": true,
+        "message": "Connected C1/1 to net '+3V3'",
+        "pin_location": [
+          76.2,
+          46.989999999999995
+        ],
+        "label_location": [
+          76.2,
+          44.45
+        ],
+        "wire_stub": [
+          [
+            76.2,
+            46.989999999999995
+          ],
+          [
+            76.2,
+            44.45
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_C1_2": {
+        "success": true,
+        "message": "Connected C1/2 to net 'GND'",
+        "pin_location": [
+          76.2,
+          54.61
+        ],
+        "label_location": [
+          76.2,
+          57.15
+        ],
+        "wire_stub": [
+          [
+            76.2,
+            54.61
+          ],
+          [
+            76.2,
+            57.15
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_R1_1": {
+        "success": true,
+        "message": "Connected R1/1 to net '+3V3'",
+        "pin_location": [
+          101.6,
+          41.91
+        ],
+        "label_location": [
+          101.6,
+          39.37
+        ],
+        "wire_stub": [
+          [
+            101.6,
+            41.91
+          ],
+          [
+            101.6,
+            39.37
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_R1_2": {
+        "success": true,
+        "message": "Connected R1/2 to net 'LED_A'",
+        "pin_location": [
+          101.6,
+          49.53
+        ],
+        "label_location": [
+          101.6,
+          52.07
+        ],
+        "wire_stub": [
+          [
+            101.6,
+            49.53
+          ],
+          [
+            101.6,
+            52.07
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_D1_A": {
+        "success": true,
+        "message": "Connected D1/A to net 'LED_A'",
+        "pin_location": [
+          130.81,
+          50.8
+        ],
+        "label_location": [
+          133.35,
+          50.8
+        ],
+        "wire_stub": [
+          [
+            130.81,
+            50.8
+          ],
+          [
+            133.35,
+            50.8
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "connect_D1_K": {
+        "success": true,
+        "message": "Connected D1/K to net 'GND'",
+        "pin_location": [
+          123.19,
+          50.8
+        ],
+        "label_location": [
+          120.65,
+          50.8
+        ],
+        "wire_stub": [
+          [
+            123.19,
+            50.8
+          ],
+          [
+            120.65,
+            50.8
+          ]
+        ],
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "erc_mcp": {
+        "text": "ERC result: 0 violation(s)\n  Errors: 0  Warnings: 0  Info: 0",
+        "raw": {
+          "content": [
+            {
+              "type": "text",
+              "text": "ERC result: 0 violation(s)\n  Errors: 0  Warnings: 0  Info: 0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "save_after_sch": {
+        "success": true,
+        "message": "Saved project to: /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "project": {
+          "name": "led_3v3",
+          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
+        },
+        "_backend": "swig",
+        "_realtime": false,
+        "_backend_note": "session pinned to swig: the project was loaded via SWIG and the live KiCad GUI does not hold this board, so IPC is not used to avoid divergent board state (issue #223). Reopen the project while it is open in the GUI to pin IPC."
+      }
+    },
+    {
+      "create_board": {
+        "success": true,
+        "message": "Created board from schematic",
+        "schematicPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_sch",
+        "boardPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "sync": {
+          "success": true,
+          "dryRun": false,
+          "message": "PCB updated from schematic: 4 footprints added, 3 nets added, 8 pad nets changed, 0 cleared, 4 footprints updated, 0 renamed, 0 replaced, 0 deleted (8 pads assigned)",
+          "sheets_scanned": [
+            "/"
+          ],
+          "netSource": "kicad-cli",
+          "pads_changed_count": 8,
+          "pads_changed": [
+            "R1/1: '' -> '/+3V3'",
+            "R1/2: '' -> '/LED_A'",
+            "J1/1: '' -> '/+3V3'",
+            "J1/2: '' -> '/GND'",
+            "D1/1: '' -> '/GND'",
+            "D1/2: '' -> '/LED_A'",
+            "C1/1: '' -> '/+3V3'",
+            "C1/2: '' -> '/GND'"
+          ],
+          "footprints_linked": [],
+          "footprints_updated": [
+            "R1: field 'Description'",
+            "J1: field 'Description'",
+            "D1: field 'Description'",
+            "C1: field 'Description'"
+          ],
+          "footprint_changes_pending": [],
+          "footprints_renamed": [],
+          "footprints_replaced": [],
+          "footprints_deleted": [],
+          "pads_cleared": [],
+          "nets_added": [
+            "/+3V3",
+            "/GND",
+            "/LED_A"
+          ],
+          "nets_total": 3,
+          "pads_assigned": 8,
+          "unmatched_pad_count": 0,
+          "unmatched_pads": [],
+          "unmatched_pads_sample": [],
+          "warnings": [],
+          "footprints_added": [
+            {
+              "reference": "C1",
+              "footprint": "Capacitor_SMD:C_0603_1608Metric"
+            },
+            {
+              "reference": "D1",
+              "footprint": "LED_SMD:LED_0603_1608Metric"
+            },
+            {
+              "reference": "J1",
+              "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+            },
+            {
+              "reference": "R1",
+              "footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          ],
+          "footprints_skipped": []
+        },
+        "_backend": "swig",
+        "_realtime": false
+      }
+    },
+    {
+      "outline": {
+        "success": true,
+        "message": "Added board outline: rectangle",
+        "outline": {
+          "shape": "rectangle",
+          "width": 30,
+          "height": 20,
+          "center": {
+            "x": 15,
+            "y": 10,
+            "unit": "mm"
+          },
+          "radius": null,
+          "cornerRadius": 0,
+          "points": []
+        },
+        "_backend": "swig",
+        "_realtime": false,
+        "_backend_note": "session pinned to swig: the project was loaded via SWIG and the live KiCad GUI does not hold this board, so IPC is not used to avoid divergent board state (issue #223). Reopen the project while it is open in the GUI to pin IPC."
+      }
+    },
+    {
+      "save_before_route": {
+        "success": true,
+        "message": "Saved project to: /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "project": {
+          "name": "led_3v3",
+          "path": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb"
+        },
+        "_backend": "swig",
+        "_realtime": false,
+        "_backend_note": "session pinned to swig: the project was loaded via SWIG and the live KiCad GUI does not hold this board, so IPC is not used to avoid divergent board state (issue #223). Reopen the project while it is open in the GUI to pin IPC."
+      }
+    },
+    {
+      "close": {
+        "success": true,
+        "message": "Closed project: led_3v3.kicad_pcb",
+        "closed": true,
+        "saved": true,
+        "savedPath": "/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb",
+        "_backend": "swig",
+        "_realtime": false
+      }
+    }
+  ],
+  "part_search": {
+    "led": {
+      "results": [
+        {
+          "lcsc": "C2286",
+          "model": "KT-0603R",
+          "manufacturer": "Hubei KENTO Elec",
+          "package": "0603",
+          "stock": 9526255,
+          "price": 0.0076,
+          "library_type": "basic",
+          "preferred": false,
+          "category": "Optoelectronics",
+          "subcategory": "LED Indication - Discrete",
+          "subcategory_id": 71,
+          "mounting_type": "smd",
+          "specs": {
+            "Mounting Style": "-",
+            "Wavelength - Dominant": "615nm~630nm",
+            "Operating Temperature": "-40℃~+85℃",
+            "Color Temperature": "-",
+            "Test Current": "20mA",
+            "Viewing Angle": "120°",
+            "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+            "Luminous Intensity": "300mcd",
+            "Power(Watts)": "40mW",
+            "Diode Configuration": "Discrete Diode",
+            "Illumination Color": "Red",
+            "Lens Color": "Water Clear",
+            "Peak Wavelength": "645nm",
+            "Voltage - Forward(Vf)": "1.8V~2.4V"
+          },
+          "pcba_type": "economic",
+          "data_source": {
+            "kind": "snapshot",
+            "provider": "JLCPCB",
+            "observed_at": "2026-12-19T12:03:16Z"
+          }
+        }
+      ],
+      "total": 1,
+      "page_info": {
+        "limit": 1,
+        "offset": 0,
+        "returned": 1
+      },
+      "filters_applied": {
+        "query": null,
+        "subcategory_id": 71,
+        "subcategory_name": "led indication - discrete",
+        "subcategory_resolved": "LED Indication - Discrete",
+        "subcategory_ids": null,
+        "category_id": null,
+        "category_name": null,
+        "category_resolved": null,
+        "spec_filters": [
+          {
+            "name": "Illumination Color",
+            "op": "=",
+            "value": "Red"
+          }
+        ],
+        "library_type": "basic",
+        "prefer_no_fee": true,
+        "min_stock": 10,
+        "package": "0603",
+        "packages": null,
+        "manufacturer": null,
+        "manufacturers": null,
+        "match_all_terms": true
+      },
+      "library_type_counts": {
+        "basic": 1,
+        "preferred": 0,
+        "extended": 0
+      },
+      "no_fee_available": true,
+      "parsed": {
+        "original_query": "LED red 0603",
+        "detected": {
+          "package": "0603",
+          "component_type": "led",
+          "subcategory": "led indication - discrete",
+          "semantic": [
+            "red"
+          ]
+        },
+        "subcategory": "led indication - discrete",
+        "package": "0603",
+        "mounting_type": null,
+        "spec_filters": [
+          {
+            "name": "Illumination Color",
+            "op": "=",
+            "value": "Red"
+          }
+        ],
+        "remaining_text": ""
+      },
+      "data_as_of": "2026-12-19T12:03:16Z",
+      "prices_as_of": "2026-12-19T12:03:16Z"
+    },
+    "resistor": {
+      "results": [
+        {
+          "lcsc": "C23138",
+          "model": "0603WAF3300T5E",
+          "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+          "package": "0603",
+          "stock": 4211560,
+          "price": 0.0014,
+          "library_type": "basic",
+          "preferred": false,
+          "category": "Resistors",
+          "subcategory": "Chip Resistor - Surface Mount",
+          "subcategory_id": 2980,
+          "mounting_type": "smd",
+          "specs": {
+            "Resistance": "330Ω",
+            "Operating Temperature": "-55℃~+155℃",
+            "Power(Watts)": "100mW",
+            "Type": "Thick Film Resistor",
+            "Voltage-Supply(Max)": "75V",
+            "Tolerance": "±1%",
+            "Temperature Coefficient": "±100ppm/℃"
+          },
+          "pcba_type": "economic",
+          "data_source": {
+            "kind": "snapshot",
+            "provider": "JLCPCB",
+            "observed_at": "2026-12-19T12:03:16Z"
+          }
+        }
+      ],
+      "total": 105,
+      "page_info": {
+        "limit": 1,
+        "offset": 0,
+        "returned": 1
+      },
+      "filters_applied": {
+        "query": null,
+        "subcategory_id": 2980,
+        "subcategory_name": "chip resistor - surface mount",
+        "subcategory_resolved": "Chip Resistor - Surface Mount",
+        "subcategory_ids": null,
+        "category_id": null,
+        "category_name": null,
+        "category_resolved": null,
+        "spec_filters": [
+          {
+            "name": "Resistance",
+            "op": "=",
+            "value": "330Ohm"
+          }
+        ],
+        "library_type": null,
+        "prefer_no_fee": true,
+        "min_stock": 10,
+        "package": "0603",
+        "packages": null,
+        "manufacturer": null,
+        "manufacturers": null,
+        "match_all_terms": true
+      },
+      "library_type_counts": {
+        "basic": 1,
+        "preferred": 0,
+        "extended": 104
+      },
+      "no_fee_available": true,
+      "parsed": {
+        "original_query": "330 ohm 0603",
+        "detected": {
+          "package": "0603",
+          "values": [
+            {
+              "raw": "330 ohm",
+              "type": "resistance",
+              "normalized": "330Ohm"
+            }
+          ],
+          "subcategory_inferred": "chip resistor - surface mount"
+        },
+        "subcategory": "chip resistor - surface mount",
+        "package": "0603",
+        "mounting_type": null,
+        "spec_filters": [
+          {
+            "name": "Resistance",
+            "op": "=",
+            "value": "330Ohm"
+          }
+        ],
+        "remaining_text": ""
+      },
+      "data_as_of": "2026-12-19T12:03:16Z",
+      "prices_as_of": "2026-12-19T12:03:16Z"
+    },
+    "capacitor": {
+      "results": [
+        {
+          "lcsc": "C14663",
+          "model": "CC0603KRX7R9BB104",
+          "manufacturer": "YAGEO",
+          "package": "0603",
+          "stock": 29430580,
+          "price": 0.0045,
+          "library_type": "basic",
+          "preferred": false,
+          "category": "Capacitors",
+          "subcategory": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+          "subcategory_id": 2929,
+          "mounting_type": "smd",
+          "specs": {
+            "Voltage Rating": "50V",
+            "Tolerance": "±10%",
+            "Capacitance": "100nF",
+            "Temperature Coefficient": "X7R"
+          },
+          "pcba_type": "economic",
+          "specs_note": "Capacitance is the nominal value at 0 V. Class II dielectrics (X5R, X7R, Y5V) lose capacitance under DC bias, more in small cases, often half or more near the rated voltage; the maker's DC-bias curve (Murata SimSurfing, Samsung, TDK, KEMET K-SIM) gives the effective value at your voltage.",
+          "data_source": {
+            "kind": "snapshot",
+            "provider": "JLCPCB",
+            "observed_at": "2026-12-19T12:03:16Z"
+          }
+        }
+      ],
+      "total": 246,
+      "page_info": {
+        "limit": 1,
+        "offset": 0,
+        "returned": 1
+      },
+      "filters_applied": {
+        "query": null,
+        "subcategory_id": 2929,
+        "subcategory_name": "multilayer ceramic capacitors mlcc - smd/smt",
+        "subcategory_resolved": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+        "subcategory_ids": null,
+        "category_id": null,
+        "category_name": null,
+        "category_resolved": null,
+        "spec_filters": [
+          {
+            "name": "Capacitance",
+            "op": "=",
+            "value": "100nF"
+          },
+          {
+            "name": "Voltage Rating",
+            "op": ">=",
+            "value": "16V"
+          }
+        ],
+        "library_type": null,
+        "prefer_no_fee": true,
+        "min_stock": 10,
+        "package": "0603",
+        "packages": null,
+        "manufacturer": null,
+        "manufacturers": null,
+        "match_all_terms": true
+      },
+      "library_type_counts": {
+        "basic": 1,
+        "preferred": 0,
+        "extended": 245
+      },
+      "no_fee_available": true,
+      "parsed": {
+        "original_query": "100nF 16V 0603",
+        "detected": {
+          "package": "0603",
+          "values": [
+            {
+              "raw": "100nF",
+              "type": "capacitance",
+              "normalized": "100nF"
+            },
+            {
+              "raw": "16V",
+              "type": "voltage",
+              "normalized": "16V"
+            }
+          ],
+          "subcategory_inferred": "multilayer ceramic capacitors mlcc - smd/smt"
+        },
+        "subcategory": "multilayer ceramic capacitors mlcc - smd/smt",
+        "package": "0603",
+        "mounting_type": null,
+        "spec_filters": [
+          {
+            "name": "Capacitance",
+            "op": "=",
+            "value": "100nF"
+          },
+          {
+            "name": "Voltage Rating",
+            "op": ">=",
+            "value": "16V"
+          }
+        ],
+        "remaining_text": ""
+      },
+      "data_as_of": "2026-12-19T12:03:16Z",
+      "prices_as_of": "2026-12-19T12:03:16Z"
+    }
+  },
+  "led_part": {
+    "lcsc": "C2286",
+    "model": "KT-0603R",
+    "manufacturer": "Hubei KENTO Elec",
+    "package": "0603",
+    "stock": 9526255,
+    "price": 0.0076,
+    "prices": [
+      {
+        "qty": "1+",
+        "price": 0.0076
+      },
+      {
+        "qty": "1000+",
+        "price": 0.0058
+      },
+      {
+        "qty": "4000+",
+        "price": 0.0046
+      },
+      {
+        "qty": "8000+",
+        "price": 0.004
+      },
+      {
+        "qty": "48000+",
+        "price": 0.0037
+      },
+      {
+        "qty": "100000+",
+        "price": 0.0036
+      }
+    ],
+    "library_type": "basic",
+    "preferred": false,
+    "category": "Optoelectronics",
+    "subcategory": "LED Indication - Discrete",
+    "subcategory_id": 71,
+    "mounting_type": "smd",
+    "specs": {
+      "Mounting Style": "-",
+      "Wavelength - Dominant": "615nm~630nm",
+      "Operating Temperature": "-40℃~+85℃",
+      "Color Temperature": "-",
+      "Test Current": "20mA",
+      "Viewing Angle": "120°",
+      "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+      "Luminous Intensity": "300mcd",
+      "Power(Watts)": "40mW",
+      "Diode Configuration": "Discrete Diode",
+      "Illumination Color": "Red",
+      "Lens Color": "Water Clear",
+      "Peak Wavelength": "645nm",
+      "Voltage - Forward(Vf)": "1.8V~2.4V"
+    },
+    "pcba_type": "economic",
+    "data_source": {
+      "kind": "snapshot",
+      "provider": "JLCPCB",
+      "observed_at": "2026-12-19T12:03:16Z"
+    },
+    "datasheet_pdf": "https://pcbparts.dev/mcp/datasheet/C2286",
+    "has_easyeda_footprint": true,
+    "easyeda_symbol_uuid": "0806368f73e1232ca543f14a515367b4",
+    "easyeda_footprint_uuid": "5294e4298d7a4d9d966148b3893abd7c",
+    "data_as_of": "2026-12-19T12:03:16Z",
+    "prices_as_of": "2026-12-19T12:03:16Z",
+    "price_tiers_as_of": "2026-12-19T12:03:16Z",
+    "hint": "From the daily snapshot (stock >= 10) of data_as_of. live=true gives live stock, plus min_order, reel_qty, the datasheet page, maker_datasheet and lcsc_url, and checks an unknown (null) EasyEDA footprint. datasheet_pdf is usually JLCPCB's copy, which can be an old revision: check limits against the maker's current one (maker_datasheet, or its site)."
+  },
+  "led_pinout": {
+    "lcsc": "C2286",
+    "model": "KT-0603R",
+    "manufacturer": "Hubei KENTO Elec",
+    "package": "0603",
+    "pin_count": 2,
+    "pins": [
+      {
+        "number": "1",
+        "name": "A"
+      },
+      {
+        "number": "2",
+        "name": "K"
+      }
+    ],
+    "easyeda_symbol_uuid": "0806368f73e1232ca543f14a515367b4",
+    "note": "These pin numbers are EasyEDA's and match its footprint's pads, but polarized two-pin parts have no standard numbering: EasyEDA puts the anode or + on pin 1 for some parts and the cathode or - for others, and the maker's datasheet or another library's footprint may number them the other way. Connect the part by pin name, not number.",
+    "footprint": {
+      "name": "LED-SMD_L1.6-W0.8-R-RD",
+      "pad_count": 2,
+      "numbered_pads": 2,
+      "pad_sizes": [
+        {
+          "size": "0.8x0.8 mm rect",
+          "count": 2
+        }
+      ],
+      "source_link": "https://item.szlcsc.com/347796.html",
+      "non_plated_holes": [],
+      "pads": [
+        {
+          "number": "1",
+          "x": 0.75,
+          "y": 0.0,
+          "shape": "rect",
+          "size": [
+            0.8,
+            0.8
+          ],
+          "layer": "top"
+        },
+        {
+          "number": "2",
+          "x": -0.75,
+          "y": 0.0,
+          "shape": "rect",
+          "size": [
+            0.8,
+            0.8
+          ],
+          "layer": "top"
+        }
+      ]
+    }
+  },
+  "led_alternatives": {
+    "original": {
+      "lcsc": "C2286",
+      "model": "KT-0603R",
+      "manufacturer": "Hubei KENTO Elec",
+      "package": "0603",
+      "stock": 9508423,
+      "price": 0.0076,
+      "library_type": "basic",
+      "preferred": false,
+      "category": "Optoelectronics",
+      "subcategory": "LED Indication - Discrete",
+      "subcategory_id": 71,
+      "mounting_type": "smd",
+      "pcba_type": "economic",
+      "specs": {
+        "Mounting Style": "-",
+        "Wavelength - Dominant": "615nm~630nm",
+        "Operating Temperature": "-40℃~+85℃",
+        "Color Temperature": "-",
+        "Test Current": "20mA",
+        "Viewing Angle": "120°",
+        "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+        "Luminous Intensity": "300mcd",
+        "Power(Watts)": "40mW",
+        "Diode Configuration": "Discrete Diode",
+        "Illumination Color": "Red",
+        "Lens Color": "Water Clear",
+        "Peak Wavelength": "645nm",
+        "Voltage - Forward(Vf)": "1.8V~2.4V"
+      },
+      "min_order": 1,
+      "reel_qty": 4000,
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf",
+      "datasheet_pdf": "https://pcbparts.dev/mcp/datasheet/C2286",
+      "lcsc_url": "https://www.lcsc.com/product-detail/led-indication-discrete_hubei-kento-elec-kt-0603r_C2286.html",
+      "prices": [
+        {
+          "qty": "1+",
+          "price": 0.0076
+        },
+        {
+          "qty": "1000+",
+          "price": 0.0058
+        },
+        {
+          "qty": "4000+",
+          "price": 0.0046
+        },
+        {
+          "qty": "8000+",
+          "price": 0.004
+        },
+        {
+          "qty": "48000+",
+          "price": 0.0037
+        },
+        {
+          "qty": "100000+",
+          "price": 0.0036
+        }
+      ],
+      "data_source": {
+        "kind": "live_lookup",
+        "provider": "JLCPCB",
+        "observed_at": "2026-12-20T01:51:05.475443+00:00"
+      },
+      "has_easyeda_footprint": true,
+      "easyeda_symbol_uuid": "0806368f73e1232ca543f14a515367b4",
+      "easyeda_footprint_uuid": "5294e4298d7a4d9d966148b3893abd7c"
+    },
+    "alternatives": [
+      {
+        "lcsc": "C84256",
+        "model": "NCD0805R1",
+        "manufacturer": "Foshan NationStar Optoelectronics",
+        "package": "0805",
+        "stock": 1597418,
+        "price": 0.0133,
+        "library_type": "basic",
+        "preferred": false,
+        "category": "Optoelectronics",
+        "subcategory": "LED Indication - Discrete",
+        "subcategory_id": 71,
+        "mounting_type": "smd",
+        "pcba_type": "economic",
+        "specs": {
+          "Mounting Style": "Top-mount",
+          "Operating Temperature": "-30℃~+85℃",
+          "Wavelength - Dominant": "615nm~630nm",
+          "Half wave width": "15nm",
+          "Color Temperature": "-",
+          "ESD Withstand Voltage": "-",
+          "Test Current": "25mA",
+          "Viewing Angle": "130°",
+          "Lamp Holder Type": "1.2mm square LED",
+          "Emitting Material": "-",
+          "Luminous Intensity": "195mcd",
+          "Power(Watts)": "65mW",
+          "Lumens": "-",
+          "Diode Configuration": "Discrete Diode",
+          "Illumination Color": "Red",
+          "Lens Color": "Water Clear",
+          "Peak Wavelength": "630nm",
+          "Voltage - Forward(Vf)": "1.6V~2.6V"
+        },
+        "data_source": {
+          "kind": "live_lookup",
+          "provider": "JLCPCB",
+          "observed_at": "2026-12-20T01:51:06.871310+00:00"
+        },
+        "score": 1072,
+        "score_breakdown": {
+          "library_type": 1000,
+          "availability": 70,
+          "same_manufacturer": 0,
+          "price": 2
+        },
+        "specs_verified": [
+          "Illumination Color"
+        ],
+        "specs_unparseable": [],
+        "unchecked_requirements": [],
+        "package_warning": "Different package: 0805 vs original 0603",
+        "has_easyeda_footprint": true
+      },
+      {
+        "lcsc": "C51933292",
+        "model": "GL0603UR01",
+        "manufacturer": "Gui guang light",
+        "package": "0603",
+        "stock": 2473273,
+        "price": 0.0033,
+        "library_type": "extended",
+        "preferred": false,
+        "category": "Optoelectronics",
+        "subcategory": "LED Indication - Discrete",
+        "subcategory_id": 71,
+        "mounting_type": "smd",
+        "pcba_type": "economic",
+        "specs": {
+          "Mounting Style": "Top-mount",
+          "Operating Temperature": "-40℃~+85℃",
+          "Wavelength - Dominant": "620nm~625nm",
+          "Half wave width": "-",
+          "Color Temperature": "-",
+          "ESD Withstand Voltage": "-",
+          "Test Current": "20mA",
+          "Viewing Angle": "120°",
+          "Lamp Holder Type": "-",
+          "Emitting Material": "-",
+          "Luminous Intensity": "60mcd~100mcd",
+          "Power(Watts)": "-",
+          "Lumens": "-",
+          "Diode Configuration": "Discrete Diode",
+          "Illumination Color": "Red",
+          "Lens Color": "Water Clear",
+          "Peak Wavelength": "-",
+          "Voltage - Forward(Vf)": "1.8V~2.2V"
+        },
+        "data_source": {
+          "kind": "live_lookup",
+          "provider": "JLCPCB",
+          "observed_at": "2026-12-20T01:51:06.870995+00:00"
+        },
+        "score": 80,
+        "score_breakdown": {
+          "library_type": 0,
+          "availability": 70,
+          "same_manufacturer": 0,
+          "price": 10
+        },
+        "specs_verified": [
+          "Illumination Color"
+        ],
+        "specs_unparseable": [],
+        "unchecked_requirements": [],
+        "has_easyeda_footprint": true
+      },
+      {
+        "lcsc": "C965799",
+        "model": "XL-1608SURC-06",
+        "manufacturer": "XINGLIGHT",
+        "package": "0603",
+        "stock": 6246132,
+        "price": 0.0037,
+        "library_type": "extended",
+        "preferred": false,
+        "category": "Optoelectronics",
+        "subcategory": "LED Indication - Discrete",
+        "subcategory_id": 71,
+        "mounting_type": "smd",
+        "pcba_type": "economic",
+        "specs": {
+          "Mounting Style": "Top-mount",
+          "Wavelength - Dominant": "620nm~630nm",
+          "Operating Temperature": "-40℃~+85℃",
+          "Color Temperature": "-",
+          "Test Current": "20mA",
+          "Viewing Angle": "120°",
+          "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+          "Luminous Intensity": "225mcd",
+          "Power(Watts)": "50mW",
+          "Diode Configuration": "Discrete Diode",
+          "Illumination Color": "Red",
+          "Lens Color": "Water Clear",
+          "Peak Wavelength": "625nm",
+          "Voltage - Forward(Vf)": "2.3V"
+        },
+        "data_source": {
+          "kind": "live_lookup",
+          "provider": "JLCPCB",
+          "observed_at": "2026-12-20T01:51:06.870902+00:00"
+        },
+        "score": 78,
+        "score_breakdown": {
+          "library_type": 0,
+          "availability": 70,
+          "same_manufacturer": 0,
+          "price": 8
+        },
+        "specs_verified": [
+          "Illumination Color"
+        ],
+        "specs_unparseable": [],
+        "unchecked_requirements": [],
+        "has_easyeda_footprint": true
+      }
+    ],
+    "unverified_alternatives": [],
+    "summary": {
+      "found": 3,
+      "unverified_count": 0,
+      "extended_count": 14,
+      "basic_preferred_count": 1,
+      "message": "Found 1 basic/preferred alternative(s)",
+      "is_supported_category": true,
+      "price_note": "Part prices and unit_price_diff use the qty 1 tier; savings.order_total uses price breaks at component_quantity when both parts have tiers and a break above the first applies, otherwise qty 1 (see savings.price_basis)",
+      "stages": {
+        "retrieval": {
+          "live_search": {
+            "retrieved": 15,
+            "limit": 15,
+            "hit_limit": true,
+            "error": null
+          },
+          "database": {
+            "retrieved": 15,
+            "limit": 15,
+            "hit_limit": true,
+            "error": null,
+            "scanned": 16,
+            "scan_limit": 2000,
+            "scan_hit_limit": false
+          }
+        },
+        "primary": {
+          "passed": 15,
+          "failed": 1,
+          "unknown": 0
+        },
+        "specs": {
+          "passed": 15,
+          "failed": 0,
+          "unknown": 0
+        },
+        "eligibility": {
+          "library": {
+            "passed": 15,
+            "failed": 0
+          },
+          "package": {
+            "applied": false,
+            "passed": 16,
+            "failed": 0
+          }
+        },
+        "footprints": {
+          "requested": null,
+          "checked": 0,
+          "compatible": 0,
+          "incompatible": 0,
+          "unknown": 0,
+          "not_checked_cap": 0,
+          "eligible_checked": 0,
+          "fallback_checked": 0
+        },
+        "output": {
+          "limit_per_list": 3,
+          "alternatives_truncated": 12,
+          "unverified_alternatives_truncated": 0,
+          "similar_parts_truncated": 0,
+          "extended_examples_truncated": 0
+        }
+      }
+    },
+    "comparison": {
+      "original": {
+        "lcsc": "C2286",
+        "library_type": "basic",
+        "price": 0.0076,
+        "stock": 9508423
+      },
+      "recommended": {
+        "lcsc": "C84256",
+        "library_type": "basic",
+        "price": 0.0133,
+        "stock": 1597418
+      },
+      "savings": {
+        "assembly_fee": 0.0,
+        "is_estimate": true,
+        "assembly_service_assumption": "Economic",
+        "loading_fee_per_extended_type_estimate_usd": 3.0,
+        "fee_basis": "rounded legacy estimate; confirm the current assembly quote",
+        "unit_price_diff": -0.0057,
+        "original_unit_price_at_quantity": 0.0076,
+        "replacement_unit_price_at_quantity": 0.0133,
+        "unit_price_diff_at_quantity": -0.0057,
+        "price_basis": "qty 1",
+        "price_tiers_as_of": null,
+        "board_quantity": 1,
+        "placements_per_board": 1,
+        "component_quantity": 1,
+        "order_total": -0.0057,
+        "note": "Rounded Economic loading-fee estimate ($3 per extended type), not a current quote; Standard assembly has different fees. Fees are per unique part type per order, assuming the original type is removed and the replacement type is newly added. Order totals use price breaks at component_quantity when both parts have tiers and component_quantity reaches a break above either part's first; a part below its second break uses its qty-1 price, and without tiers on both parts, both use qty 1. Original tiers are live; replacement tiers are from the snapshot at price_tiers_as_of (null when qty 1 is the basis). These are estimates, not order quotes."
+      }
+    },
+    "confidence": {
+      "level": "high",
+      "reason": "All catalog rule checks passed; review datasheets for replacement suitability",
+      "unchecked_requirements": []
+    },
+    "search_criteria": {
+      "primary_attribute": "Illumination Color",
+      "matched_value": "Red",
+      "subcategory": "LED Indication - Discrete",
+      "compatibility_verified": true
+    }
+  },
+  "symbol_pins": {
+    "Device:R": {
+      "text": "Device:R — 2 pin(s):\n  Pin 1 () — type: passive\n  Pin 2 () — type: passive",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Device:R — 2 pin(s):\n  Pin 1 () — type: passive\n  Pin 2 () — type: passive"
+          }
+        ]
+      }
+    },
+    "Device:C": {
+      "text": "Device:C — 2 pin(s):\n  Pin 1 () — type: passive\n  Pin 2 () — type: passive",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Device:C — 2 pin(s):\n  Pin 1 () — type: passive\n  Pin 2 () — type: passive"
+          }
+        ]
+      }
+    },
+    "Device:LED": {
+      "text": "Device:LED — 2 pin(s):\n  Pin 1 (K) — type: passive\n  Pin 2 (A) — type: passive",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Device:LED — 2 pin(s):\n  Pin 1 (K) — type: passive\n  Pin 2 (A) — type: passive"
+          }
+        ]
+      }
+    },
+    "Connector:Conn_01x02_Pin": {
+      "text": "Connector:Conn_01x02_Pin — 2 pin(s):\n  Pin 1 (Pin_1) — type: passive\n  Pin 2 (Pin_2) — type: passive",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Connector:Conn_01x02_Pin — 2 pin(s):\n  Pin 1 (Pin_1) — type: passive\n  Pin 2 (Pin_2) — type: passive"
+          }
+        ]
+      }
+    }
+  },
+  "local_route": {
+    "lib_tables": {
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "route": {
+      "code": 0,
+      "stdout": "rerouted /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb\n",
+      "stderr": ""
+    }
+  },
+  "cli": {
+    "erc": {
+      "code": 0,
+      "stdout": "Found 0 violations\nSaved ERC Report to /home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/erc/led_3v3.erc.json\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/erc/led_3v3.erc.json\n",
+      "stderr": ""
+    },
+    "drc": {
+      "code": 0,
+      "stdout": "Found 0 violations\nFound 0 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to /home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/drc/led_3v3.drc.json\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/reports/drc/led_3v3.drc.json\n",
+      "stderr": ""
+    },
+    "bom": {
+      "code": 0,
+      "stdout": "Wrote bill of materials to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.bom.csv'.\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.bom.csv\n",
+      "stderr": ""
+    },
+    "fab": {
+      "code": 0,
+      "stdout": "Plotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Cu.gtl'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Cu.gbl'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Adhesive.gta'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Adhesive.gba'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Paste.gtp'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Paste.gbp'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Silkscreen.gto'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Silkscreen.gbo'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Mask.gts'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Mask.gbs'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Drawings.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Comments.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Eco1.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_Eco2.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-Edge_Cuts.gm1'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-Margin.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Courtyard.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Courtyard.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-F_Fab.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-B_Fab.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_1.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_2.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_3.gbr'.\nPlotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/gerber/led_3v3-User_4.gbr'.\nCreated file '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/drill/led_3v3.drl'\nCreated file '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/drill/led_3v3-drl_map.pdf'.\nDone.\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab\n",
+      "stderr": ""
+    },
+    "pos": {
+      "code": 0,
+      "stdout": "Wrote position data to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.pos.csv'.\n/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.pos.csv\n",
+      "stderr": ""
+    },
+    "load_board": {
+      "code": 0,
+      "stdout": "4 /home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/led_3v3.kicad_pcb\n",
+      "stderr": ""
+    },
+    "sch_pdf": {
+      "code": 0,
+      "stdout": "Plotted to '/home/danila/Documents/joltik-v2-mini-sumo/PCB/smoke-test/led-3v3/fab/led_3v3.sch.pdf'.\nDone.\n",
+      "stderr": ""
+    },
+    "files": {
+      "project": true,
+      "schematic": true,
+      "board": true
+    }
+  }
+}

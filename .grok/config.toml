@@ -1,0 +1,15 @@
+# Repo-root Grok MCP servers. PCB/.grok/config.toml wins when cwd is PCB/.
+
+[mcp_servers.kicad]
+command = "/usr/bin/node"
+args = ["/home/danila/KiCAD-MCP-Server/dist/index.js"]
+enabled = true
+startup_timeout_sec = 90
+tool_timeout_sec = 600
+env = { KICAD_PYTHON = "/home/danila/KiCAD-MCP-Server/.venv/bin/python" }
+
+[mcp_servers.pcbparts]
+url = "https://pcbparts.dev/mcp"
+enabled = true
+startup_timeout_sec = 30
+tool_timeout_sec = 120

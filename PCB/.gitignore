@@ -13,3 +13,25 @@ fp-info-cache
 
 # Python tool cache
 __pycache__/
+.venv/
+
+# Local extracted or downloaded tools
+/tools/ngspice/
+/tools/py314-site/
+/tools/freerouting/*.jar
+/tools/bin/ngspice
+
+# Vendor skill clones are restored by scripts/install_skills.sh
+/vendor/
+
+# SKiDL and smoke-test leftovers
+/skidl.erc
+/skidl_REPL.erc
+/smoke-test/**/fab/
+/smoke-test/**/fab-skill/
+/smoke-test/**/analysis/
+/smoke-test/**/build/
+/smoke-test/**/.mcp-backups/
+/smoke-test/**/*_drc_violations.json
+/reports/review/skill-test-logs/
+

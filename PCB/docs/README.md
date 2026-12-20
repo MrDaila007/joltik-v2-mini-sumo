@@ -37,6 +37,8 @@
 
 ## Материалы проекта
 
+- [Установленные PCB-инструменты и повторная установка](tools-deploy.md)
+
 - [Монтаж микросхем и обвязка на PCB](review/motor-pcb-assembly.md)
 - [Монтажный BOM и посадочные места](review/motor-assembly-bom.csv)
 - [Варианты TA6586 и DRV8874, схема и стоимость](review/motor-driver-variants-and-cost.md)
