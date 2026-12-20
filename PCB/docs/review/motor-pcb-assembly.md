@@ -8,7 +8,7 @@ Both versions are designed for mounting **discrete ICs on the PCB**. The externa
 - **U17** — SN74LV4T125PWR, TSSOP-14, from 5 V with 100 nF nearby. Route four PWM lines through four channels. Pull TA6586 inputs to GND through R18–R21 at 10 kohm. MOTOR_EN through Q1 controls the common buffer enable. At reset, both inputs of each TA6586 need LOW.
 - If the rails come up separately, enable motors after 5 V and VMOT are present. Check operation from 5 V levels on the inputs of the actual TA6586 devices at cold start and after heating.
 
-[TA6586 schematic](../../Schematic_Mini_sumo_rp2040_TA6586.json) · [TA6586](../datasheets/TA6586-C128851-datasheet.pdf) · [SN74LV4T125](../datasheets/TI-SN74LV4T125-datasheet.pdf)
+[TA6586 schematic](../../boards/revisions/2.1/Schematic_Mini_sumo_rp2040_TA6586.json) · [TA6586](../datasheets/TA6586-C128851-datasheet.pdf) · [SN74LV4T125](../datasheets/TI-SN74LV4T125-datasheet.pdf)
 
 ## DRV8874 variant
 
@@ -25,7 +25,7 @@ The following parts are provided for **each bridge U6/U7**.
 
 **PowerPAD:** KiCad pad 17 must be connected to GND and soldered. Local footprint PWP0016J has 16 pads 1.50 × 0.45 mm on 0.65 mm pitch. PowerPAD copper is 3.40 × 5.00 mm, mask opening 2.46 × 3.55 mm. Apertures match the TI example for a 0.125 mm stencil. Assemble this IC with paste and reflow so the pad under the package is soldered. Add thermal vias and a GND pour during routing. For vias under paste, agree fill or tenting with the fabricator according to the TI drawing.
 
-[DRV8874 schematic](../../Schematic_Mini_sumo_rp2040_DRV8874.json) · [Footprint](../../MiniSumo_Motor.pretty/HTSSOP-16-1EP_TI_PWP0016J.kicad_mod) · [TI board and stencil drawing](../datasheets/TI-DRV8874-datasheet.pdf#page=40)
+[DRV8874 schematic](../../boards/revisions/2.1/Schematic_Mini_sumo_rp2040_DRV8874.json) · [Footprint](../../MiniSumo_Motor.pretty/HTSSOP-16-1EP_TI_PWP0016J.kicad_mod) · [TI board and stencil drawing](../datasheets/TI-DRV8874-datasheet.pdf#page=40)
 
 ## Common checks before soldering
 

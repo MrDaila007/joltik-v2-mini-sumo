@@ -1,6 +1,6 @@
-# TA6586 and DRV8874 routing baseline
+# Rev 2.1 TA6586 and DRV8874 routing baseline
 
-Reviewed 20 December 2026 against the two four-layer KiCad 10 boards and their paired EasyEDA schematics listed in the [handoff](../../HANDOFF.md). The scope was to verify the electrical connections and placement baseline before designing power routing. Retain the original outline and mounting holes, and treat battery VCC, regulated 5 V logic, and regulated 6 V motor supply as separate positive rails with common ground.
+Reviewed 20 December 2026 against the two four-layer KiCad 10 boards and their paired EasyEDA schematics listed in the [handoff](../../HANDOFF.md). The scope was to verify the electrical connections and placement baseline before designing power routing. The saved baseline uses separate battery VCC, regulated 5 V logic and regulated 6 V motor nets with common ground.
 
 | Variant | Electrical footprints | Numbered pads matched | Assigned nets | Placement DRC errors | DRC warnings | Unconnected items |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -8,6 +8,8 @@ Reviewed 20 December 2026 against the two four-layer KiCad 10 boards and their p
 | DRV8874 | 63 | 212/212 | 48 | 0 | 47 | 154 |
 
 The EasyEDA pin and wire graph was extracted using the existing local EasyEDA helper and compared with numbered pads loaded directly through KiCad pcbnew. The comparison covered named nets, complete pin groups on anonymous nets, and unassigned pads. The saved `nets.json` snapshots and the board values also agreed with the respective sources. Each board has four additional mechanical footprints. KiCad 10.0.9 found zero geometric errors, zero tracks and zero copper zones at this stage. Warning types were silk overlap, silk over copper, silk edge clearance, text height, and footprint library mismatch. Native ERC and KiCad schematic parity remain unverified. [TA6586 DRC](../drc/MiniSumo_TA6586.placement.drc.json), [DRV8874 DRC](../drc/MiniSumo_DRV8874.placement.drc.json).
+
+The owner subsequently required battery-only power for Rev 2.1. The J3/J4 table entries describe the saved baseline. The revised design feeds the motor driver supply directly from XT30 and generates the 5 V logic rail on the PCB. [Battery-only power decision](../../../journal/decisions/2026-12-20-rev21-battery-only-power.md).
 
 ## Shared interfaces and open items
 
@@ -24,6 +26,6 @@ With a 3S LiHV pack at 4.35 V per cell, the nominal divider calculation yields 3
 
 ## Power routing review gate
 
-The handoff specifies two 6 V motors at approximately 1.5 A stall each, so 3 A is the starting estimate for the common feed. Reverse and braking current and supply rise remain unverified. Both layout files are at the placement stage on four copper layers with 1.6 mm nominal board thickness. The intended fabricator, finished copper thickness, regulator model, and allowable supply rise are still open inputs.
+The handoff specifies two motors rated at 6 V and approximately 1.5 A stall each at that voltage. The 3 A total applies to the former 6 V baseline. The direct battery feed requires a new current budget. Reverse and braking current and supply rise remain unverified. Both layout files are at the placement stage on four copper layers with 1.6 mm nominal board thickness. The intended fabricator, finished copper thickness, regulator model, and allowable supply rise are still open inputs.
 
-Next stage after the baseline is accepted is the power-path and stackup plan. It needs to cover the common 6 V feed and return, local motor decoupling and, for DRV8874, charge-pump connections and thermal-pad return. The plan and routing mode require owner review before adding copper.
+Next stage after the baseline is accepted is the power-path and stackup plan. It needs to cover the common battery feed and return, local motor decoupling and, for DRV8874, charge-pump connections and thermal-pad return. The plan and routing mode require owner review before adding copper.

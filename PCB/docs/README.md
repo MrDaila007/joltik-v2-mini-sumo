@@ -42,15 +42,18 @@
 - [IC assembly and PCB support parts](review/motor-pcb-assembly.md)
 - [Assembly BOM and footprints](review/motor-assembly-bom.csv)
 - [TA6586 and DRV8874 variants, schematic, and cost](review/motor-driver-variants-and-cost.md)
-- [Schematic A · TA6586](../Schematic_Mini_sumo_rp2040_TA6586.json)
-- [Schematic B · DRV8874](../Schematic_Mini_sumo_rp2040_DRV8874.json)
+- [Schematic A · TA6586](../boards/revisions/2.1/Schematic_Mini_sumo_rp2040_TA6586.json)
+- [Schematic B · DRV8874](../boards/revisions/2.1/Schematic_Mini_sumo_rp2040_DRV8874.json)
 - [Motor driver selection and delay measurement](review/motor-driver-selection.md)
 - [Schematic and board review, plus improvement list from 20 December 2026](review/hardware-review-2026-12-20.md)
+- [Rev 2.1 schematic delta and BOM](review/rev21-schematic-delta-bom.md)
+- [Rev 2.1 schematic check](../reports/review/rev21-schematic-check.md)
 - [Fresh DRC report from 20 December 2026](review/DRC-recheck-2026-12-20.json)
-- [Current EasyEDA schematic](../Schematic_Mini_sumo_rp2040_fix_updated.json)
-- [DRC of the original board after copper refill](review/DRC-baseline.json)
+- [Rev 2 updated EasyEDA schematic](../boards/revisions/2/Schematic_Mini_sumo_rp2040_fix_updated.json)
+- [Rev 2 DRC after copper refill](review/DRC-baseline.json)
 - [DRC of the diagnostic copy with a closed outline](review/DRC-closed-outline-diagnostic.json)
-- [Original EasyEDA archive from 19 December 2026](EasyEDA-original-backup-2026-12-19.zip)
+- [Rev 1 EasyEDA archive, fabricated board](../boards/revisions/1/EasyEDA-rev1-fabricated-2026-12-19.zip). Contains the schematic and PCB JSON from the owner-supplied backup `BackupProjects_danilae007_personal_1_20261219.zip`.
+- [Rev 2 EasyEDA archive, unbuilt design](../boards/revisions/2/EasyEDA-rev2-2026-12-19.zip).
 
 ## Parts notes
 

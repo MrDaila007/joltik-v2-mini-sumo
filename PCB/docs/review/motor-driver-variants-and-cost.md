@@ -2,8 +2,8 @@
 
 | Variant | EasyEDA file | Motor node |
 | --- | --- | --- |
-| A · TA6586 | [Full schematic A](../../Schematic_Mini_sumo_rp2040_TA6586.json) | Two DIP-8 TA6586. SN74LV4T125PWR raises four PWM signals from 3.3 V to 5 V. Q1 MMBT3904LT1G enables the buffer from MOTOR_EN. At reset, pull-downs hold TA6586 inputs LOW. An adjustable current threshold outside TA6586 is not implemented. |
-| B · DRV8874 | [Full schematic B](../../Schematic_Mini_sumo_rp2040_DRV8874.json) | Two DRV8874PWPR. Direct 3.3 V control, PWM mode, shared nSLEEP. PMODE to 3.3 V and IMODE to GND. IPROPI of each channel is brought to a test pad; shared nFAULT is pulled to 3.3 V and brought to TP3. The thermal pad of each driver goes to GND. |
+| A · TA6586 | [Full schematic A](../../boards/revisions/2.1/Schematic_Mini_sumo_rp2040_TA6586.json) | Two DIP-8 TA6586. SN74LV4T125PWR raises four PWM signals from 3.3 V to 5 V. Q1 MMBT3904LT1G enables the buffer from MOTOR_EN. At reset, pull-downs hold TA6586 inputs LOW. An adjustable current threshold outside TA6586 is not implemented. |
+| B · DRV8874 | [Full schematic B](../../boards/revisions/2.1/Schematic_Mini_sumo_rp2040_DRV8874.json) | Two DRV8874PWPR. Direct 3.3 V control, PWM mode, shared nSLEEP. PMODE to 3.3 V and IMODE to GND. IPROPI of each channel is brought to a test pad; shared nFAULT is pulled to 3.3 V and brought to TP3. The thermal pad of each driver goes to GND. |
 
 These are two independent variants of one board. The working EasyEDA source and the old KiCad layout are kept separately. For production, one variant must be transferred to PCB and checked in the editor.
 

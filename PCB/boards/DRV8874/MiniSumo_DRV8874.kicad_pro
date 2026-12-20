@@ -314,7 +314,13 @@
     "bus_aliases": {},
     "legacy_lib_dir": "",
     "legacy_lib_list": [],
-    "top_level_sheets": []
+    "top_level_sheets": [
+      {
+        "filename": "MiniSumo_DRV8874.kicad_sch",
+        "name": "MiniSumo_DRV8874",
+        "uuid": "074f75ff-1581-4c1c-ae07-22f1aa592f0f"
+      }
+    ]
   },
   "sheets": [],
   "text_variables": {},

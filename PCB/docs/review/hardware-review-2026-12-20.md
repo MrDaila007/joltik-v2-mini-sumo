@@ -2,10 +2,12 @@
 
 Review date: 20 December 2026. The project needs schematic and PCB synchronization before assembly. The most critical items are the battery divider, USB and battery power, and connector mechanics.
 
+The owner later confirmed that this review covered unbuilt Rev 2. The fabricated board is Rev 1. [Rev 1 EasyEDA archive](../../boards/revisions/1/EasyEDA-rev1-fabricated-2026-12-19.zip).
+
 ## Files checked
 
-- [Current EasyEDA schematic](../../Schematic_Mini_sumo_rp2040_fix_updated.json) contains 39 electrical components and 145 pins.
-- [Saved KiCad PCB](../../.history/BackupProjects_danilae007_personal_0_20261219.kicad_pcb) contains 38 electrical components, 139 unique reference-pin pairs, and four mounting holes.
+- [Rev 2 updated EasyEDA schematic](../../boards/revisions/2/Schematic_Mini_sumo_rp2040_fix_updated.json) contains 39 electrical components and 145 pins.
+- [Saved KiCad PCB](../../boards/revisions/2/BackupProjects_danilae007_personal_0_20261219.kicad_pcb) contains 38 electrical components, 139 unique reference-pin pairs, and four mounting holes.
 - From the electrical graph, the PCB still contains R4 and R10. JP1, U16, and C17 exist only on the schematic. Pin 14 of `5V_SEN` sits on `3.3V` on the PCB, while the schematic assigns it to `FC_VSEL`. Other shared named pins match. Value comparison shows 10 mismatches, listed below.
 - KiCad 10.0.9 after zone refill showed 85 errors, 337 warnings, and 0 unconnected items for the saved PCB. EasyEDA built-in ERC and KiCad schematic-to-board checks were not run. Matching used the EasyEDA source electrical graph and PCB pads. [Fresh DRC report](DRC-recheck-2026-12-20.json)
 
@@ -48,7 +50,7 @@ To support both batteries, a separate **6 V motor rail** is preferred, with shor
 | HC-06 U13 | UART is crossed correctly. Check pin order, supply of the actual adapter board, and keep-out under the antenna. [HC-06 reference datasheet](../datasheets/HC-06-Linvor-datasheet.pdf) |
 | KEY1/KEY3 buttons | PCB holes form a 6.50 × 4.50 mm rectangle, matching the button drawing. R2/R8 10 kohm pull-ups to 3.3 V fit. KEY3 grounds the shared START line, so an external start module must allow that connection. If the module output actively drives high, provide isolation or a separate input. [Hroparts drawing](../datasheets/Hroparts-K2-1102DP-E4SW-04-C136684.pdf) |
 | XT30U-M | Schematic polarity is 1 = plus, 2 = GND. XT30U-M is normally soldered to wires. For cable mounting, provide strain relief. For rigid mounting, choose a board-mount XT30 and use its own pad drawing. [XT30U documentation](../datasheets/AMASS-XT30U-spec.pdf) |
-| Line sensors and R15 | LINE_L/LINE_R connector supplies 3.3 V, and outputs go straight into GP29/GP28. Supply, level, and ADC/GPIO mode compatibility depend on the sensor model. R15 joins GPIO9 to the SERVO net with no separate connector in the current revision. If no servo is planned, remove R15 from the BOM. For simultaneous servo and SEN_FC, assign two GPIOs. [Schematic](../../Schematic_Mini_sumo_rp2040_fix_updated.json) |
+| Line sensors and R15 | LINE_L/LINE_R connector supplies 3.3 V, and outputs go straight into GP29/GP28. Supply, level, and ADC/GPIO mode compatibility depend on the sensor model. R15 joins GPIO9 to the SERVO net with no separate connector in the current revision. If no servo is planned, remove R15 from the BOM. For simultaneous servo and SEN_FC, assign two GPIOs. [Schematic](../../boards/revisions/2/Schematic_Mini_sumo_rp2040_fix_updated.json) |
 
 ## 3. Layout and optimizations
 
