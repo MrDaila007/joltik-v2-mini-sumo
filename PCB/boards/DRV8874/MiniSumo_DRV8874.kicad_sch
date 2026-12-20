@@ -6337,7 +6337,7 @@
 			(at 243.84 53.34 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Package_SO:TSSOP-10_3x3mm_P0.5mm"
+		(property "Footprint" "MiniSumo_Motor:VSSOP-10_3x3mm_P0.5mm_TI_DGS0010A"
 			(at 243.84 40.64 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8749,7 +8749,7 @@
 			(at 91.44 373.38 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
+		(property "Footprint" "MiniSumo_Motor:SolderJumper-3_0805_Open_HandSolder"
 			(at 91.44 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8810,7 +8810,7 @@
 			(at 142.24 373.38 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+		(property "Footprint" "MiniSumo_Motor:SolderJumper-2_0805_Open_HandSolder"
 			(at 142.24 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8870,7 +8870,7 @@
 			(at 193.04 373.38 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MiniSumo_Motor:SW_SMD_Hanxia_HX-3x4x2-2P_4.0x3.0mm_H2.0mm"
 			(at 193.04 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8930,7 +8930,7 @@
 			(at 243.84 373.38 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MiniSumo_Motor:SW_SMD_Hanxia_HX-3x4x2-2P_4.0x3.0mm_H2.0mm"
 			(at 243.84 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8990,7 +8990,7 @@
 			(at 294.64 373.38 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Inductor_SMD:L_APV_ANR4020"
+		(property "Footprint" "MiniSumo_Motor:L_APV_PNR4020"
 			(at 294.64 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
