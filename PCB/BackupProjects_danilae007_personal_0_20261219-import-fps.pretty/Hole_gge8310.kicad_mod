@@ -1,0 +1,60 @@
+(footprint "Hole_gge8310"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "252dd52f-748e-47d8-a2ee-468ec63255f7")
+		(effects
+			(font
+				(size 0.5 0.5)
+			)
+		)
+	)
+	(property "Value" "Hole_gge8310"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "58466109-b5db-4dbc-9156-b7dea559a8a8")
+		(effects
+			(font
+				(size 0.5 0.5)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b979d3ba-05e9-4e14-a364-fa1207d113ec")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "364e7ac0-f5f5-4f0d-9790-b33cedbe7633")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3 3)
+		(drill 3)
+		(layers "*.Cu" "*.Mask")
+		(uuid "27636a7e-957e-4d81-97cc-4513533535fd")
+	)
+	(embedded_fonts no)
+)

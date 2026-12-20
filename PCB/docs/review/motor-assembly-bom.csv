@@ -1,0 +1,25 @@
+Variant;References;Quantity;Schematic value;Manufacturer part;KiCad footprint;Assembly note
+TA6586;J3;1;VMOT input 6V;B2P-VH(LF)(SN);Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical;1 = VMOT 6 В, 2 = GND
+TA6586;C9, C10;2;100nF;CT41G-0805-2X1-50V-0.1uF-K(N);Capacitor_SMD:C_0805_2012Metric;100 нФ 50 В, около VM/GND
+TA6586;C11, C13;2;470uF;RVT1A471M0607;Capacitor_SMD:CP_Elec_6.3x7.7;470 мкФ 10 В, шина 6 В, вывод 1 = плюс
+TA6586;C14;1;470uF 25V;EEE-FK1E471P;Capacitor_SMD:CP_Elec_10x10.5;470 мкФ 25 В, сырая VCC, вывод 1 = плюс
+TA6586;U6, U7;2;TA6586;TA6586;Package_DIP:DIP-8_W7.62mm;Один TA6586 на мотор
+TA6586;M1, M2;2;M1, M2;;Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical;Разъёмы моторов
+TA6586;U17;1;SN74LV4T125PWR;SN74LV4T125PWR;Package_SO:TSSOP-14_4.4x5mm_P0.65mm;Согласование четырёх PWM-входов
+TA6586;Q1;1;MMBT3904LT1G;MMBT3904LT1G;Package_TO_SOT_SMD:SOT-23;MMBT3904LT1G, 1 = B, 2 = E, 3 = C
+TA6586;C18;1;100nF;;Capacitor_SMD:C_0805_2012Metric;100 нФ 50 В, около U17
+TA6586;R18, R19, R20, R21, R22, R24;6;10k;;Resistor_SMD:R_0603_1608Metric;10 кОм, 1%
+TA6586;R23;1;100k;;Resistor_SMD:R_0603_1608Metric;100 кОм, 1%
+DRV8874;J3;1;VMOT input 6V;B2P-VH(LF)(SN);Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical;1 = VMOT 6 В, 2 = GND
+DRV8874;C9, C10;2;100nF;;Capacitor_SMD:C_0805_2012Metric;100 нФ 50 В, около VM/GND
+DRV8874;C11, C13;2;470uF 10V;RVT1A471M0607;Capacitor_SMD:CP_Elec_6.3x7.7;470 мкФ 10 В, шина 6 В, вывод 1 = плюс
+DRV8874;C14;1;470uF 25V;EEE-FK1E471P;Capacitor_SMD:CP_Elec_10x10.5;470 мкФ 25 В, сырая VCC, вывод 1 = плюс
+DRV8874;U6, U7;2;DRV8874PWPR;DRV8874PWPR;MiniSumo_Motor:HTSSOP-16-1EP_TI_PWP0016J;PowerPAD = pad 17, GND. Паста для трафарета 0,125 мм
+DRV8874;M1, M2;2;Motor L, Motor R;B2P-VH(LF)(SN);Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical;Разъёмы моторов
+DRV8874;C18, C20;2;22nF;;Capacitor_SMD:C_0805_2012Metric;22 нФ X7R 50 В, CPH–CPL
+DRV8874;C19, C21;2;100nF;;Capacitor_SMD:C_0805_2012Metric;100 нФ X7R 50 В, VCP–VM
+DRV8874;C22;1;100nF;;Capacitor_SMD:C_0805_2012Metric;100 нФ X7R 50 В, VREF–GND
+DRV8874;R18, R19;2;2.2k;;Resistor_SMD:R_0603_1608Metric;2,2 кОм, 1%, IPROPI
+DRV8874;R20;1;12k;;Resistor_SMD:R_0603_1608Metric;12 кОм, 1%, верх делителя VREF
+DRV8874;R21, R22, R23;3;10k;;Resistor_SMD:R_0603_1608Metric;10 кОм, 1%, VREF, nFAULT, MOTOR_EN
+DRV8874;TP1, TP2, TP3;3;TestPoint;;TestPoint:TestPoint_Pad_D1.5mm;IPROPI обоих мостов и nFAULT

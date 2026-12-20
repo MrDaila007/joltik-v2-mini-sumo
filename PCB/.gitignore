@@ -1,0 +1,15 @@
+# Local KiCad history and generated routing files
+/.history/
+/.work/
+*.dsn
+*.ses
+*.log
+
+# KiCad local settings, locks, caches, and backups
+*.kicad_prl
+*.lck
+fp-info-cache
+*-backups/
+
+# Python tool cache
+__pycache__/

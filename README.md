@@ -17,6 +17,8 @@ Mini sumo competition robot — from SolidWorks CAD to firmware for three hardwa
 
 ## Repository Structure
 
+The KiCad boards, EasyEDA schematics, and hardware notes are in [PCB](PCB/README.md).
+
 ```
 CAD/
   ├── *.SLDASM / *.SLDPRT      SolidWorks assemblies & parts

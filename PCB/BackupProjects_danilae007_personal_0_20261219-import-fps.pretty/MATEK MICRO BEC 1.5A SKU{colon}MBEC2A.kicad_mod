@@ -1,0 +1,212 @@
+(footprint "MATEK MICRO BEC 1.5A SKU{colon}MBEC2A"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 3.556 -2.6924 0)
+		(layer "F.SilkS")
+		(uuid "26a49abd-e552-44b6-a516-44a5cb7d7678")
+		(effects
+			(font
+				(size 0.9144 0.9144)
+				(thickness 0.1524)
+			)
+			(justify left top)
+		)
+	)
+	(property "Value" "matek ubec"
+		(at 3.556 -4.4704 0)
+		(layer "F.SilkS")
+		(uuid "c7f9a7b3-278d-405d-b52d-b97298dad456")
+		(effects
+			(font
+				(size 0.9144 0.9144)
+				(thickness 0.1524)
+			)
+			(justify left top)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a723b7c9-ffd2-4ff7-b51d-a53826b53175")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d487ba8b-a187-49ac-b98f-a18287d0db8c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.778 -1.524)
+		(end 9.222 -1.524)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "c3338458-67dd-4cec-bc4e-8d6d7cd554ce")
+	)
+	(fp_line
+		(start -1.778 15.476)
+		(end -1.778 -1.524)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "a04faa43-8ad4-4c33-9523-da97b12306e3")
+	)
+	(fp_line
+		(start 9.222 -1.524)
+		(end 9.222 15.476)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "10d90649-185d-47dd-a2f9-720bf5845258")
+	)
+	(fp_line
+		(start 9.222 15.476)
+		(end -1.778 15.476)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "63f71f32-4e0a-4558-b06c-3de0672ad370")
+	)
+	(fp_rect
+		(start -1.012 1.012)
+		(end 8.632 -1.012)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ddce39b7-2fc8-45e7-ad01-90b02b425738")
+	)
+	(fp_text user "7-12V IN"
+		(at 0.9552 7.7059 270)
+		(unlocked yes)
+		(layer "B.SilkS")
+		(uuid "3473f31f-4fd1-41b4-a7ef-616511b0d4ba")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2032)
+			)
+			(justify left top mirror)
+		)
+	)
+	(fp_text user "GND"
+		(at 3.34 4.064 270)
+		(unlocked yes)
+		(layer "B.SilkS")
+		(uuid "50ce5a0c-1f49-4990-b134-34f7de9ad0af")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2032)
+			)
+			(justify left top mirror)
+		)
+	)
+	(fp_text user "GND"
+		(at 6.0352 4.0785 270)
+		(unlocked yes)
+		(layer "B.SilkS")
+		(uuid "5d59a726-793d-46e3-9ded-06b297ef657d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2032)
+			)
+			(justify left top mirror)
+		)
+	)
+	(fp_text user "5V/12V OUT"
+		(at 8.3852 10.1427 270)
+		(unlocked yes)
+		(layer "B.SilkS")
+		(uuid "30bcd1d9-d839-4b1b-9b23-1328e939372f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2032)
+			)
+			(justify left top mirror)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "6ebe81a6-e9f2-48a9-b28b-51ebe72a41b8")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole oval
+		(at 0 0)
+		(size 1.524 1.524)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(solder_paste_margin 0)
+		(thermal_bridge_angle 0)
+		(uuid "d0638fd0-68de-4300-8556-bcf9bd661b1d")
+	)
+	(pad "2" thru_hole rect
+		(at 2.54 0)
+		(size 1.524 1.524)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(solder_paste_margin 0)
+		(thermal_bridge_angle 0)
+		(uuid "e43eae58-4a14-4d3f-87e3-209b69c255e1")
+	)
+	(pad "3" thru_hole rect
+		(at 5.08 0)
+		(size 1.524 1.524)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(solder_paste_margin 0)
+		(thermal_bridge_angle 0)
+		(uuid "01811bf7-1056-4f65-a7fe-6452a1d30d31")
+	)
+	(pad "4" thru_hole oval
+		(at 7.62 0)
+		(size 1.524 1.524)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(solder_paste_margin 0)
+		(thermal_bridge_angle 0)
+		(uuid "f7a9f4b5-2980-47ce-b4f9-5e65e25e008c")
+	)
+	(embedded_fonts no)
+)

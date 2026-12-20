@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "BackupProjects_danilae007_personal_0_20261219-import-fps") (type "KiCad") (uri "${KIPRJMOD}/../../BackupProjects_danilae007_personal_0_20261219-import-fps.pretty") (options "kicad_import_cache=1") (descr ""))
+	(lib (name "MiniSumo_Motor") (type "KiCad") (uri "${KIPRJMOD}/../../MiniSumo_Motor.pretty") (options "") (descr "Mini Sumo motor footprints"))
+)
