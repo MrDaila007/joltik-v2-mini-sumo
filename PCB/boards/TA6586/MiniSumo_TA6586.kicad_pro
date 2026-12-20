@@ -572,10 +572,6 @@
       },
       {
         "netclass": "Power",
-        "pattern": "MOTOR_ARM_B"
-      },
-      {
-        "netclass": "Power",
         "pattern": "U6_5"
       },
       {
