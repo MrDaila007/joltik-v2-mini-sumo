@@ -37,3 +37,7 @@ Record these as separate notes with wiki links:
 Use the templates in `journal/templates/`. New engineering decisions belong in `journal/decisions/`. Domain folders keep a short pointer to the journal note.
 
 See `journal/README.md` and `journal/00-Index.md`.
+
+## Tasks board
+
+Paseo Tasks is local to each PC. The shared `JOLTIK` snapshot is `tasks/`. Board sync uses the `paseo-board-sync` skill. After board changes, run `python3 tasks/scripts/export_board.py`. On another PC, pull git and run `python3 tasks/scripts/import_board.py`. Do not copy the local Tasks SQLite database. See `tasks/README.md`.

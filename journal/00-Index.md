@@ -19,8 +19,12 @@ Open this vault from `journal/`. Start with the latest daily note.
 - Decision: [[decisions/2026-12-20-part-materials]]
 - Plan: [[plans/2026-12-20-docs-english-and-journal]]
 - Plan: [[plans/2026-12-20-solidcraft-redraw]]
+- Decision: [[decisions/2026-12-20-paseo-board-git-sync]]
+- Change: [[changes/2026-12-20-paseo-board-git-sync]]
 - Change: [[changes/2026-12-20-rev21-schematic-update]]
 - Change: [[changes/2026-12-20-project-rules-journal-english]]
+- Tasks snapshot: `../tasks/README.md`
+- Board sync skill: `../.grok/skills/paseo-board-sync/SKILL.md`
 
 ## Folders
 

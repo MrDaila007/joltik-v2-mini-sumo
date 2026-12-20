@@ -40,6 +40,10 @@ journal/.obsidian/workspace-mobile.json
 journal/.obsidian/cache
 journal/.obsidian/graph.json
 
+# Python cache
+__pycache__/
+*.pyc
+
 # CAD agent setup leftovers, Python cache, FreeCAD backups, FEM intermediates
 CAD/.tmp_setup/
 CAD/**/__pycache__/
