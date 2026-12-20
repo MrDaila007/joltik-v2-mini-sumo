@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.637Z
+updated_at: 2026-12-20T16:39:05.450Z
 ---
 
 # JOLTIK-34: Restore the original Rev 2.1 silkscreen and pin labels

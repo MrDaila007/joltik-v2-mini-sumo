@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.769Z
+updated_at: 2026-12-20T16:39:03.023Z
 ---
 
 # JOLTIK-13: Rebuild and verify Logo backing (`Part2`) in SolidCraft

@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.124Z
+updated_at: 2026-12-20T16:39:04.764Z
 ---
 
 # JOLTIK-28: Review the fabricated Rev 1 design and imported diagnostic DRC

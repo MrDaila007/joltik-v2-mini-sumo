@@ -6,7 +6,7 @@ priority: medium
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.614Z
+updated_at: 2026-12-20T16:39:08.111Z
 ---
 
 # JOLTIK-57: Enable hardware I2C1 (GP2/GP3) for SSD1306 OLED and INA237 (0x40)
@@ -39,6 +39,4 @@ Enable hardware `I2C1` on `GP2` (`SDA`) and `GP3` (`SCL`) shared between the det
 
 ## Comments
 
-### 2026-12-20T15:36:51.615Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

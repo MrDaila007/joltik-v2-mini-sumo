@@ -6,7 +6,7 @@ priority: medium
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.697Z
+updated_at: 2026-12-20T16:39:08.224Z
 ---
 
 # JOLTIK-58: Add VBAT ADC0 (GP26) readout with 39k/10k divider scaling
@@ -37,6 +37,4 @@ Add independent pack voltage reading on `GP26` (`ADC0`) matching the Rev 2.1 `39
 
 ## Comments
 
-### 2026-12-20T15:36:51.697Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

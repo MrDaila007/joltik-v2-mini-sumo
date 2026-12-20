@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:27.869Z
+updated_at: 2026-12-20T16:39:01.856Z
 ---
 
 # JOLTIK-3: Record material and process assignments for custom parts

@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.346Z
+updated_at: 2026-12-20T16:39:02.440Z
 ---
 
 # JOLTIK-8: Rebuild and verify Weight boost (×2) in SolidCraft

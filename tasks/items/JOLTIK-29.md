@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.212Z
+updated_at: 2026-12-20T16:39:04.879Z
 ---
 
 # JOLTIK-29: Review the unbuilt Rev 2 electrical design

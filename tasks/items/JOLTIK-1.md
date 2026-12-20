@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T16:32:35.187Z
+updated_at: 2026-12-20T16:39:01.626Z
 ---
 
 # JOLTIK-1: Archive the original SolidWorks design and production exports

@@ -6,7 +6,7 @@ priority: medium
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:41:43.739Z
+updated_at: 2026-12-20T16:39:08.342Z
 ---
 
 # JOLTIK-59: Align Zephyr v4.4 toolchain paths after the accepted RTOS decision
@@ -40,10 +40,4 @@ Close the RTOS decision gate documented in `journal/decisions/2026-12-20-zephyr-
 
 ## Comments
 
-### 2026-12-20T15:36:51.796Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-### 2026-12-20T15:41:43.641Z · agent · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Owner accepted staying on Zephyr v4.4.0 through Rev 2.1 bring-up. See `journal/decisions/2026-12-20-zephyr-vs-pico-sdk-evaluation.md`. Toolchain path alignment (`west.yml`, `Makefile`, README, pinout) stays queued until firmware edits begin. No firmware source was changed.
+(none)

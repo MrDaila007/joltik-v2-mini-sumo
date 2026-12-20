@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.523Z
+updated_at: 2026-12-20T16:39:02.683Z
 ---
 
 # JOLTIK-10: Rebuild and verify Wheel disc (×2) in SolidCraft

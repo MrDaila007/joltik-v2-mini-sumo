@@ -6,7 +6,7 @@ priority: high
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.352Z
+updated_at: 2026-12-20T16:39:07.770Z
 ---
 
 # JOLTIK-54: Remap opponent sensors GP10-GP13 and add center sensor FC (GP9)
@@ -41,6 +41,4 @@ Update `sensors.c/h`, `combat.c`, `display.c`, `shell_cmds.c`, and target overla
 
 ## Comments
 
-### 2026-12-20T15:36:51.353Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

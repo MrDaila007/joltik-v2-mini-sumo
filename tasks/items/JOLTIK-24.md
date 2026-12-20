@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:29.739Z
+updated_at: 2026-12-20T16:39:04.286Z
 ---
 
 # JOLTIK-24: Resolve material grades and verify the assembled mass budget

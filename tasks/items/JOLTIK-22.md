@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:29.541Z
+updated_at: 2026-12-20T16:39:04.053Z
 ---
 
 # JOLTIK-22: Review thin print features and servo mount fit

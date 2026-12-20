@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:31.989Z
+updated_at: 2026-12-20T16:39:07.305Z
 ---
 
 # JOLTIK-50: Benchmark the fabricated Rev 1 on the bench

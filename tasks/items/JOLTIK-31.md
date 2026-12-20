@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.379Z
+updated_at: 2026-12-20T16:39:05.105Z
 ---
 
 # JOLTIK-31: Prepare and verify the four-layer TA6586 placement baseline

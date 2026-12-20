@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.459Z
+updated_at: 2026-12-20T16:39:05.221Z
 ---
 
 # JOLTIK-32: Prepare and verify the four-layer DRV8874 placement baseline

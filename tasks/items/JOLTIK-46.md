@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:31.649Z
+updated_at: 2026-12-20T16:39:06.850Z
 ---
 
 # JOLTIK-46: Review power routing and four-layer stackup before adding copper

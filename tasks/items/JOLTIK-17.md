@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:29.115Z
+updated_at: 2026-12-20T16:39:03.486Z
 ---
 
 # JOLTIK-17: Assemble the 13 rebuilt SolidCraft parts

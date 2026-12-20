@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.800Z
+updated_at: 2026-12-20T16:39:05.676Z
 ---
 
 # JOLTIK-36: Approve Rev 2.1 SMD buttons and solder jumper footprints

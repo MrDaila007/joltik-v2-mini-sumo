@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.290Z
+updated_at: 2026-12-20T16:39:04.992Z
 ---
 
 # JOLTIK-30: Compare TA6586 and DRV8874 and record draft BOM and cost

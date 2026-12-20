@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.142Z
+updated_at: 2026-12-20T16:39:02.203Z
 ---
 
 # JOLTIK-6: Rebuild and verify Front plate in SolidCraft

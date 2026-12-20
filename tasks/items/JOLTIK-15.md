@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.941Z
+updated_at: 2026-12-20T16:39:03.254Z
 ---
 
 # JOLTIK-15: Rebuild and verify Charger port in SolidCraft

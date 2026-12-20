@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:27.782Z
+updated_at: 2026-12-20T16:39:01.741Z
 ---
 
 # JOLTIK-2: Set up the CAD workspace and review tools

@@ -6,7 +6,7 @@ priority: medium
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.878Z
+updated_at: 2026-12-20T16:39:08.459Z
 ---
 
 # JOLTIK-60: Update firmware unit tests and run Rev 2.1 bring-up checks
@@ -42,6 +42,4 @@ Update `native_sim` tests for the Rev 2.1 hardware contract and run firmware-sid
 
 ## Comments
 
-### 2026-12-20T15:36:51.878Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

@@ -6,7 +6,7 @@ priority: high
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.176Z
+updated_at: 2026-12-20T16:39:07.540Z
 ---
 
 # JOLTIK-52: Add GP27 MOTOR_EN sequencing and safe disabled defaults
@@ -38,6 +38,4 @@ Add explicit control for `MOTOR_EN` (`GP27`, active-high) across boot, reset, fa
 
 ## Comments
 
-### 2026-12-20T15:36:51.176Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

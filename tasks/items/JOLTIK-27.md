@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.035Z
+updated_at: 2026-12-20T16:39:04.645Z
 ---
 
 # JOLTIK-27: Record PCB revision history and archive Rev 1 and Rev 2

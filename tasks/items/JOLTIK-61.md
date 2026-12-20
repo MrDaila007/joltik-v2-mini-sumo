@@ -6,7 +6,7 @@ priority: high
 due_date: 
 parent_key: 
 labels: 
-updated_at: 2026-12-20T16:34:55.105Z
+updated_at: 2026-12-20T16:39:08.600Z
 ---
 
 # JOLTIK-61: Sync the Paseo board across PCs with git CSV and task documents
@@ -38,25 +38,4 @@ Keep the local Paseo Tasks board in sync across PCs through the git snapshot in 
 
 ## Comments
 
-### 2026-12-20T16:33:17.630Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to In Progress by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-### 2026-12-20T16:33:17.631Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Priority changed to High by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-### 2026-12-20T16:34:55.010Z · agent · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Exported the local JOLTIK board to the git snapshot in `tasks/`.
-
-- `tasks/board.csv`, `tasks/labels.csv`, `tasks/project.json`, `tasks/BOARD.md`
-- `tasks/items/JOLTIK-1.md` through `JOLTIK-61.md`
-- `python3 tasks/scripts/export_board.py` and `python3 tasks/scripts/import_board.py`
-- Dry-run import on this PC reported no local card changes after export
-
-The second PC pulls git, reads the CSV and task documents, then imports into its local Tasks plugin. Do not copy `tasks.db`.
-
-### 2026-12-20T16:34:55.106Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Done by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

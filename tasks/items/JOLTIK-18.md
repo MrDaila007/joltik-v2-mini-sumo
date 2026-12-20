@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:29.205Z
+updated_at: 2026-12-20T16:39:03.599Z
 ---
 
 # JOLTIK-18: Add purchased hardware to the SolidCraft assembly

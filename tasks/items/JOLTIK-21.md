@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:29.452Z
+updated_at: 2026-12-20T16:39:03.939Z
 ---
 
 # JOLTIK-21: Review the native chassis geometry and depth parameter

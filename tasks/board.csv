@@ -1,62 +1,62 @@
 key,number,title,status,priority,due_date,parent_key,labels,doc,updated_at
-JOLTIK-1,1,Archive the original SolidWorks design and production exports,done,none,,,CAD,items/JOLTIK-1.md,2026-12-20T16:32:35.187Z
-JOLTIK-2,2,Set up the CAD workspace and review tools,done,none,,,CAD,items/JOLTIK-2.md,2026-12-20T14:33:27.782Z
-JOLTIK-3,3,Record material and process assignments for custom parts,done,none,,,CAD,items/JOLTIK-3.md,2026-12-20T14:33:27.869Z
-JOLTIK-4,4,Rebuild and verify Base plate in SolidCraft,done,none,,,CAD,items/JOLTIK-4.md,2026-12-20T14:33:27.958Z
-JOLTIK-5,5,Rebuild and verify Top plate in SolidCraft,done,none,,,CAD,items/JOLTIK-5.md,2026-12-20T14:33:28.055Z
-JOLTIK-6,6,Rebuild and verify Front plate in SolidCraft,done,none,,,CAD,items/JOLTIK-6.md,2026-12-20T14:33:28.142Z
-JOLTIK-7,7,Rebuild and verify Side panel (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-7.md,2026-12-20T14:33:28.257Z
-JOLTIK-8,8,Rebuild and verify Weight boost (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-8.md,2026-12-20T14:33:28.346Z
-JOLTIK-9,9,Rebuild and verify Motor bracket (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-9.md,2026-12-20T14:33:28.435Z
-JOLTIK-10,10,Rebuild and verify Wheel disc (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-10.md,2026-12-20T14:33:28.523Z
-JOLTIK-11,11,Rebuild and verify Tire (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-11.md,2026-12-20T14:33:28.608Z
-JOLTIK-12,12,Rebuild and verify Joltik logo in SolidCraft,done,none,,,CAD,items/JOLTIK-12.md,2026-12-20T14:33:28.687Z
-JOLTIK-13,13,Rebuild and verify Logo backing (`Part2`) in SolidCraft,done,none,,,CAD,items/JOLTIK-13.md,2026-12-20T14:33:28.769Z
-JOLTIK-14,14,Rebuild and verify Servo mount in SolidCraft,done,none,,,CAD,items/JOLTIK-14.md,2026-12-20T14:33:28.850Z
-JOLTIK-15,15,Rebuild and verify Charger port in SolidCraft,done,none,,,CAD,items/JOLTIK-15.md,2026-12-20T14:33:28.941Z
-JOLTIK-16,16,Rebuild and verify Main chassis (`Main_1`) in SolidCraft,done,none,,,CAD,items/JOLTIK-16.md,2026-12-20T14:33:29.029Z
-JOLTIK-17,17,Assemble the 13 rebuilt SolidCraft parts,done,none,,,CAD,items/JOLTIK-17.md,2026-12-20T14:33:29.115Z
-JOLTIK-18,18,Add purchased hardware to the SolidCraft assembly,todo,none,,,CAD,items/JOLTIK-18.md,2026-12-20T14:33:29.205Z
-JOLTIK-19,19,Define assembly joints and intended contacts,todo,none,,,CAD,items/JOLTIK-19.md,2026-12-20T14:33:29.288Z
-JOLTIK-20,20,Verify the main chassis to front plate interference,todo,none,,,CAD,items/JOLTIK-20.md,2026-12-20T14:33:29.371Z
-JOLTIK-21,21,Review the native chassis geometry and depth parameter,backlog,none,,,CAD,items/JOLTIK-21.md,2026-12-20T14:33:29.452Z
-JOLTIK-22,22,Review thin print features and servo mount fit,todo,none,,,CAD,items/JOLTIK-22.md,2026-12-20T14:33:29.541Z
-JOLTIK-23,23,Verify wheel-disc fastening and weight-boost cut data,todo,none,,,CAD,items/JOLTIK-23.md,2026-12-20T14:33:29.633Z
-JOLTIK-24,24,Resolve material grades and verify the assembled mass budget,backlog,none,,,CAD,items/JOLTIK-24.md,2026-12-20T14:33:29.739Z
-JOLTIK-25,25,Verify portable assembly links and repeat geometry checks,backlog,none,,,CAD,items/JOLTIK-25.md,2026-12-20T14:33:29.859Z
-JOLTIK-26,26,Set up the PCB toolchain and smoke-test workflow,done,none,,,PCB,items/JOLTIK-26.md,2026-12-20T14:33:29.948Z
-JOLTIK-27,27,Record PCB revision history and archive Rev 1 and Rev 2,done,none,,,PCB,items/JOLTIK-27.md,2026-12-20T14:33:30.035Z
-JOLTIK-28,28,Review the fabricated Rev 1 design and imported diagnostic DRC,done,none,,,PCB,items/JOLTIK-28.md,2026-12-20T14:33:30.124Z
-JOLTIK-29,29,Review the unbuilt Rev 2 electrical design,done,none,,,PCB,items/JOLTIK-29.md,2026-12-20T14:33:30.212Z
-JOLTIK-30,30,Compare TA6586 and DRV8874 and record draft BOM and cost,done,none,,,PCB,items/JOLTIK-30.md,2026-12-20T14:33:30.290Z
-JOLTIK-31,31,Prepare and verify the four-layer TA6586 placement baseline,done,none,,,PCB,items/JOLTIK-31.md,2026-12-20T14:33:30.379Z
-JOLTIK-32,32,Prepare and verify the four-layer DRV8874 placement baseline,done,none,,,PCB,items/JOLTIK-32.md,2026-12-20T14:33:30.459Z
-JOLTIK-33,33,Audit both sides of the Rev 2.1 placement,done,none,,,PCB,items/JOLTIK-33.md,2026-12-20T14:33:30.548Z
-JOLTIK-34,34,Restore the original Rev 2.1 silkscreen and pin labels,done,none,,,PCB,items/JOLTIK-34.md,2026-12-20T14:33:30.637Z
-JOLTIK-35,35,Decide the battery-only Rev 2.1 power architecture,done,none,,,PCB,items/JOLTIK-35.md,2026-12-20T14:33:30.718Z
-JOLTIK-36,36,Approve Rev 2.1 SMD buttons and solder jumper footprints,done,none,,,PCB,items/JOLTIK-36.md,2026-12-20T14:33:30.800Z
-JOLTIK-37,37,Evaluate the INA238 battery telemetry proposal,done,none,,,PCB,items/JOLTIK-37.md,2026-12-20T14:33:30.882Z
-JOLTIK-38,38,Review routing mode after the paused Freerouting trial,on_hold,none,,,PCB,items/JOLTIK-38.md,2026-12-20T14:33:30.968Z
-JOLTIK-39,39,"Qualify battery, motors, and bridges for direct pack power",in_progress,none,,,PCB,items/JOLTIK-39.md,2026-12-20T15:04:51.138Z
-JOLTIK-40,40,Select and verify the onboard 5 V regulator,in_progress,none,,,PCB,items/JOLTIK-40.md,2026-12-20T15:04:56.064Z
-JOLTIK-41,41,Update both Rev 2.1 power schematics,in_progress,none,,,PCB,items/JOLTIK-41.md,2026-12-20T15:27:09.790Z
-JOLTIK-42,42,Integrate battery telemetry in both Rev 2.1 variants,in_progress,none,,,PCB,items/JOLTIK-42.md,2026-12-20T15:05:02.317Z
-JOLTIK-43,43,"Verify Rev 2.1 sensor, USB and firmware interfaces",in_progress,none,,,PCB,items/JOLTIK-43.md,2026-12-20T15:05:08.731Z
-JOLTIK-44,44,Update placement on both Rev 2.1 variants,todo,none,,,PCB,items/JOLTIK-44.md,2026-12-20T14:33:31.480Z
-JOLTIK-45,45,"Cross-check revised Rev 2.1 schematics, pads and footprints",todo,none,,,PCB,items/JOLTIK-45.md,2026-12-20T14:33:31.564Z
-JOLTIK-46,46,Review power routing and four-layer stackup before adding copper,todo,none,,,PCB,items/JOLTIK-46.md,2026-12-20T14:33:31.649Z
-JOLTIK-47,47,Route and verify the Rev 2.1 TA6586 board,todo,none,,,PCB,items/JOLTIK-47.md,2026-12-20T14:33:31.734Z
-JOLTIK-48,48,Route and verify the Rev 2.1 DRV8874 board,todo,none,,,PCB,items/JOLTIK-48.md,2026-12-20T14:33:31.814Z
-JOLTIK-49,49,"Verify Rev 2.1 BOM, assembly and fabrication outputs",todo,none,,,PCB,items/JOLTIK-49.md,2026-12-20T14:33:31.901Z
-JOLTIK-50,50,Benchmark the fabricated Rev 1 on the bench,todo,none,,,PCB,items/JOLTIK-50.md,2026-12-20T14:33:31.989Z
-JOLTIK-51,51,Bring up both assembled Rev 2.1 variants,todo,none,,,PCB,items/JOLTIK-51.md,2026-12-20T14:33:32.073Z
-JOLTIK-52,52,Add GP27 MOTOR_EN sequencing and safe disabled defaults,todo,high,,,Firmware,items/JOLTIK-52.md,2026-12-20T15:36:51.176Z
-JOLTIK-53,53,"Fix H-bridge drive() truth table, reversal dwell, and PWM frequency",todo,high,,,Firmware,items/JOLTIK-53.md,2026-12-20T15:36:51.262Z
-JOLTIK-54,54,Remap opponent sensors GP10-GP13 and add center sensor FC (GP9),todo,high,,,Firmware,items/JOLTIK-54.md,2026-12-20T15:36:51.352Z
-JOLTIK-55,55,Remove GP9 servo PWM output conflict,todo,high,,,Firmware,items/JOLTIK-55.md,2026-12-20T15:36:51.436Z
-JOLTIK-56,56,"Fix KEY1 polarity, wire GP4 START, and make countdown abortable",todo,high,,,Firmware,items/JOLTIK-56.md,2026-12-20T15:36:51.518Z
-JOLTIK-57,57,Enable hardware I2C1 (GP2/GP3) for SSD1306 OLED and INA237 (0x40),todo,medium,,,Firmware,items/JOLTIK-57.md,2026-12-20T15:36:51.614Z
-JOLTIK-58,58,Add VBAT ADC0 (GP26) readout with 39k/10k divider scaling,todo,medium,,,Firmware,items/JOLTIK-58.md,2026-12-20T15:36:51.697Z
-JOLTIK-59,59,Align Zephyr v4.4 toolchain paths after the accepted RTOS decision,todo,medium,,,Firmware,items/JOLTIK-59.md,2026-12-20T15:41:43.739Z
-JOLTIK-60,60,Update firmware unit tests and run Rev 2.1 bring-up checks,todo,medium,,,Firmware,items/JOLTIK-60.md,2026-12-20T15:36:51.878Z
-JOLTIK-61,61,Sync the Paseo board across PCs with git CSV and task documents,done,high,,,,items/JOLTIK-61.md,2026-12-20T16:34:55.105Z
+JOLTIK-1,1,Archive the original SolidWorks design and production exports,done,none,,,CAD,items/JOLTIK-1.md,2026-12-20T16:39:01.626Z
+JOLTIK-2,2,Set up the CAD workspace and review tools,done,none,,,CAD,items/JOLTIK-2.md,2026-12-20T16:39:01.741Z
+JOLTIK-3,3,Record material and process assignments for custom parts,done,none,,,CAD,items/JOLTIK-3.md,2026-12-20T16:39:01.856Z
+JOLTIK-4,4,Rebuild and verify Base plate in SolidCraft,done,none,,,CAD,items/JOLTIK-4.md,2026-12-20T16:39:01.973Z
+JOLTIK-5,5,Rebuild and verify Top plate in SolidCraft,done,none,,,CAD,items/JOLTIK-5.md,2026-12-20T16:39:02.086Z
+JOLTIK-6,6,Rebuild and verify Front plate in SolidCraft,done,none,,,CAD,items/JOLTIK-6.md,2026-12-20T16:39:02.203Z
+JOLTIK-7,7,Rebuild and verify Side panel (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-7.md,2026-12-20T16:39:02.323Z
+JOLTIK-8,8,Rebuild and verify Weight boost (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-8.md,2026-12-20T16:39:02.440Z
+JOLTIK-9,9,Rebuild and verify Motor bracket (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-9.md,2026-12-20T16:39:02.561Z
+JOLTIK-10,10,Rebuild and verify Wheel disc (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-10.md,2026-12-20T16:39:02.683Z
+JOLTIK-11,11,Rebuild and verify Tire (×2) in SolidCraft,done,none,,,CAD,items/JOLTIK-11.md,2026-12-20T16:39:02.798Z
+JOLTIK-12,12,Rebuild and verify Joltik logo in SolidCraft,done,none,,,CAD,items/JOLTIK-12.md,2026-12-20T16:39:02.910Z
+JOLTIK-13,13,Rebuild and verify Logo backing (`Part2`) in SolidCraft,done,none,,,CAD,items/JOLTIK-13.md,2026-12-20T16:39:03.023Z
+JOLTIK-14,14,Rebuild and verify Servo mount in SolidCraft,done,none,,,CAD,items/JOLTIK-14.md,2026-12-20T16:39:03.138Z
+JOLTIK-15,15,Rebuild and verify Charger port in SolidCraft,done,none,,,CAD,items/JOLTIK-15.md,2026-12-20T16:39:03.254Z
+JOLTIK-16,16,Rebuild and verify Main chassis (`Main_1`) in SolidCraft,done,none,,,CAD,items/JOLTIK-16.md,2026-12-20T16:39:03.372Z
+JOLTIK-17,17,Assemble the 13 rebuilt SolidCraft parts,done,none,,,CAD,items/JOLTIK-17.md,2026-12-20T16:39:03.486Z
+JOLTIK-18,18,Add purchased hardware to the SolidCraft assembly,todo,none,,,CAD,items/JOLTIK-18.md,2026-12-20T16:39:03.599Z
+JOLTIK-19,19,Define assembly joints and intended contacts,todo,none,,,CAD,items/JOLTIK-19.md,2026-12-20T16:39:03.712Z
+JOLTIK-20,20,Verify the main chassis to front plate interference,todo,none,,,CAD,items/JOLTIK-20.md,2026-12-20T16:39:03.826Z
+JOLTIK-21,21,Review the native chassis geometry and depth parameter,backlog,none,,,CAD,items/JOLTIK-21.md,2026-12-20T16:39:03.939Z
+JOLTIK-22,22,Review thin print features and servo mount fit,todo,none,,,CAD,items/JOLTIK-22.md,2026-12-20T16:39:04.053Z
+JOLTIK-23,23,Verify wheel-disc fastening and weight-boost cut data,todo,none,,,CAD,items/JOLTIK-23.md,2026-12-20T16:39:04.170Z
+JOLTIK-24,24,Resolve material grades and verify the assembled mass budget,backlog,none,,,CAD,items/JOLTIK-24.md,2026-12-20T16:39:04.286Z
+JOLTIK-25,25,Verify portable assembly links and repeat geometry checks,backlog,none,,,CAD,items/JOLTIK-25.md,2026-12-20T16:39:04.401Z
+JOLTIK-26,26,Set up the PCB toolchain and smoke-test workflow,done,none,,,PCB,items/JOLTIK-26.md,2026-12-20T16:39:04.518Z
+JOLTIK-27,27,Record PCB revision history and archive Rev 1 and Rev 2,done,none,,,PCB,items/JOLTIK-27.md,2026-12-20T16:39:04.645Z
+JOLTIK-28,28,Review the fabricated Rev 1 design and imported diagnostic DRC,done,none,,,PCB,items/JOLTIK-28.md,2026-12-20T16:39:04.764Z
+JOLTIK-29,29,Review the unbuilt Rev 2 electrical design,done,none,,,PCB,items/JOLTIK-29.md,2026-12-20T16:39:04.879Z
+JOLTIK-30,30,Compare TA6586 and DRV8874 and record draft BOM and cost,done,none,,,PCB,items/JOLTIK-30.md,2026-12-20T16:39:04.992Z
+JOLTIK-31,31,Prepare and verify the four-layer TA6586 placement baseline,done,none,,,PCB,items/JOLTIK-31.md,2026-12-20T16:39:05.105Z
+JOLTIK-32,32,Prepare and verify the four-layer DRV8874 placement baseline,done,none,,,PCB,items/JOLTIK-32.md,2026-12-20T16:39:05.221Z
+JOLTIK-33,33,Audit both sides of the Rev 2.1 placement,done,none,,,PCB,items/JOLTIK-33.md,2026-12-20T16:39:05.335Z
+JOLTIK-34,34,Restore the original Rev 2.1 silkscreen and pin labels,done,none,,,PCB,items/JOLTIK-34.md,2026-12-20T16:39:05.450Z
+JOLTIK-35,35,Decide the battery-only Rev 2.1 power architecture,done,none,,,PCB,items/JOLTIK-35.md,2026-12-20T16:39:05.565Z
+JOLTIK-36,36,Approve Rev 2.1 SMD buttons and solder jumper footprints,done,none,,,PCB,items/JOLTIK-36.md,2026-12-20T16:39:05.676Z
+JOLTIK-37,37,Evaluate the INA238 battery telemetry proposal,done,none,,,PCB,items/JOLTIK-37.md,2026-12-20T16:39:05.787Z
+JOLTIK-38,38,Review routing mode after the paused Freerouting trial,on_hold,none,,,PCB,items/JOLTIK-38.md,2026-12-20T16:39:05.900Z
+JOLTIK-39,39,"Qualify battery, motors, and bridges for direct pack power",in_progress,none,,,PCB,items/JOLTIK-39.md,2026-12-20T16:39:06.015Z
+JOLTIK-40,40,Select and verify the onboard 5 V regulator,in_progress,none,,,PCB,items/JOLTIK-40.md,2026-12-20T16:39:06.126Z
+JOLTIK-41,41,Update both Rev 2.1 power schematics,in_progress,none,,,PCB,items/JOLTIK-41.md,2026-12-20T16:39:06.240Z
+JOLTIK-42,42,Integrate battery telemetry in both Rev 2.1 variants,in_progress,none,,,PCB,items/JOLTIK-42.md,2026-12-20T16:39:06.376Z
+JOLTIK-43,43,"Verify Rev 2.1 sensor, USB and firmware interfaces",in_progress,none,,,PCB,items/JOLTIK-43.md,2026-12-20T16:39:06.492Z
+JOLTIK-44,44,Update placement on both Rev 2.1 variants,done,none,,,PCB,items/JOLTIK-44.md,2026-12-20T22:51:31.890Z
+JOLTIK-45,45,"Cross-check revised Rev 2.1 schematics, pads and footprints",done,none,,,PCB,items/JOLTIK-45.md,2026-12-20T22:51:32.007Z
+JOLTIK-46,46,Review power routing and four-layer stackup before adding copper,todo,none,,,PCB,items/JOLTIK-46.md,2026-12-20T16:39:06.850Z
+JOLTIK-47,47,Route and verify the Rev 2.1 TA6586 board,in_progress,none,,,PCB,items/JOLTIK-47.md,2026-12-20T22:51:32.122Z
+JOLTIK-48,48,Route and verify the Rev 2.1 DRV8874 board,todo,none,,,PCB,items/JOLTIK-48.md,2026-12-20T16:39:07.073Z
+JOLTIK-49,49,"Verify Rev 2.1 BOM, assembly and fabrication outputs",todo,none,,,PCB,items/JOLTIK-49.md,2026-12-20T16:39:07.186Z
+JOLTIK-50,50,Benchmark the fabricated Rev 1 on the bench,todo,none,,,PCB,items/JOLTIK-50.md,2026-12-20T16:39:07.305Z
+JOLTIK-51,51,Bring up both assembled Rev 2.1 variants,todo,none,,,PCB,items/JOLTIK-51.md,2026-12-20T16:39:07.427Z
+JOLTIK-52,52,Add GP27 MOTOR_EN sequencing and safe disabled defaults,todo,high,,,Firmware,items/JOLTIK-52.md,2026-12-20T16:39:07.540Z
+JOLTIK-53,53,"Fix H-bridge drive() truth table, reversal dwell, and PWM frequency",todo,high,,,Firmware,items/JOLTIK-53.md,2026-12-20T16:39:07.652Z
+JOLTIK-54,54,Remap opponent sensors GP10-GP13 and add center sensor FC (GP9),todo,high,,,Firmware,items/JOLTIK-54.md,2026-12-20T16:39:07.770Z
+JOLTIK-55,55,Remove GP9 servo PWM output conflict,todo,high,,,Firmware,items/JOLTIK-55.md,2026-12-20T16:39:07.882Z
+JOLTIK-56,56,"Fix KEY1 polarity, wire GP4 START, and make countdown abortable",todo,high,,,Firmware,items/JOLTIK-56.md,2026-12-20T16:39:07.998Z
+JOLTIK-57,57,Enable hardware I2C1 (GP2/GP3) for SSD1306 OLED and INA237 (0x40),todo,medium,,,Firmware,items/JOLTIK-57.md,2026-12-20T16:39:08.111Z
+JOLTIK-58,58,Add VBAT ADC0 (GP26) readout with 39k/10k divider scaling,todo,medium,,,Firmware,items/JOLTIK-58.md,2026-12-20T16:39:08.224Z
+JOLTIK-59,59,Align Zephyr v4.4 toolchain paths after the accepted RTOS decision,todo,medium,,,Firmware,items/JOLTIK-59.md,2026-12-20T16:39:08.342Z
+JOLTIK-60,60,Update firmware unit tests and run Rev 2.1 bring-up checks,todo,medium,,,Firmware,items/JOLTIK-60.md,2026-12-20T16:39:08.459Z
+JOLTIK-61,61,Sync the Paseo board across PCs with git CSV and task documents,done,high,,,,items/JOLTIK-61.md,2026-12-20T16:39:08.600Z

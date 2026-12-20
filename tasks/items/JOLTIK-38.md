@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.968Z
+updated_at: 2026-12-20T16:39:05.900Z
 ---
 
 # JOLTIK-38: Review routing mode after the paused Freerouting trial

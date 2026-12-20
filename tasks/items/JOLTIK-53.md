@@ -6,7 +6,7 @@ priority: high
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.262Z
+updated_at: 2026-12-20T16:39:07.652Z
 ---
 
 # JOLTIK-53: Fix H-bridge drive() truth table, reversal dwell, and PWM frequency
@@ -39,6 +39,4 @@ Replace the incompatible `(dir, PWM)` logic in `motors.c` that outputs `(1, PWM)
 
 ## Comments
 
-### 2026-12-20T15:36:51.262Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)

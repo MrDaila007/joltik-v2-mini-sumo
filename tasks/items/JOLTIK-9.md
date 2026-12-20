@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.435Z
+updated_at: 2026-12-20T16:39:02.561Z
 ---
 
 # JOLTIK-9: Rebuild and verify Motor bracket (×2) in SolidCraft

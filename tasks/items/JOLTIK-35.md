@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:30.718Z
+updated_at: 2026-12-20T16:39:05.565Z
 ---
 
 # JOLTIK-35: Decide the battery-only Rev 2.1 power architecture

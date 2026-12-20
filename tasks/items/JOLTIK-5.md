@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.055Z
+updated_at: 2026-12-20T16:39:02.086Z
 ---
 
 # JOLTIK-5: Rebuild and verify Top plate in SolidCraft

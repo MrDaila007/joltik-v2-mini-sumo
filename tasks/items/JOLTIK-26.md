@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:29.948Z
+updated_at: 2026-12-20T16:39:04.518Z
 ---
 
 # JOLTIK-26: Set up the PCB toolchain and smoke-test workflow

@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: PCB
-updated_at: 2026-12-20T14:33:32.073Z
+updated_at: 2026-12-20T16:39:07.427Z
 ---
 
 # JOLTIK-51: Bring up both assembled Rev 2.1 variants

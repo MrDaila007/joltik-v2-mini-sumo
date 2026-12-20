@@ -6,7 +6,7 @@ priority: none
 due_date: 
 parent_key: 
 labels: CAD
-updated_at: 2026-12-20T14:33:28.257Z
+updated_at: 2026-12-20T16:39:02.323Z
 ---
 
 # JOLTIK-7: Rebuild and verify Side panel (×2) in SolidCraft

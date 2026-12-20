@@ -6,7 +6,7 @@ priority: high
 due_date: 
 parent_key: 
 labels: Firmware
-updated_at: 2026-12-20T15:36:51.436Z
+updated_at: 2026-12-20T16:39:07.882Z
 ---
 
 # JOLTIK-55: Remove GP9 servo PWM output conflict
@@ -37,6 +37,4 @@ Remove `servo_node` / `PWM_4B_P9` / `servo_init()` / `cmd_servo` from the Rev 2.
 
 ## Comments
 
-### 2026-12-20T15:36:51.436Z · system · agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
-
-Status changed to Todo by agent (793b17eb-d3a6-4e8d-9a2d-ad04915a6a9c)
+(none)
