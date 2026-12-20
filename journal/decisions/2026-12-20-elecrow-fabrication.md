@@ -60,3 +60,11 @@ Result: DRC parity 0 on both. New error on both boards: U13 pad 1 (TX) is 0.6585
 ## Colours
 
 Order white solder mask with black silkscreen (owner choice, 2026-12-20). Elecrow's regular service does not let the customer pick the silkscreen colour (PDF table: "Not allowed to specify"), so black silk on white mask is the factory result. Unverified: whether white mask changes the 0.25 mm dam or the narrowed 0.24 mm openings on U19 and U6/U7 (white mask is sometimes less precise). Include this in the question to Elecrow. Silkscreen contrast is good, but dark copper-free areas show the black logo only where it sits on mask.
+
+## Fabricators, panel and assembly scope (2026-12-20)
+
+- **Candidates:** Elecrow, JLCPCB, and PCBWay (PCBWay rules not yet read). Decide after the Elecrow mask answer and quotes.
+- **Panel:** both variants in one panel (`PCB/scripts/panelize.py`, output `PCB/panel/`), so each panel gives one TA6586 and one DRV8874. Draft size 90.02 × 88.10 mm, within the 100 × 100 mm price tier, 5 mm rails, 2 mm gap, mouse-bite tabs, tooling holes and fiducials. DRV8874 references are renumbered (+100) so the assembly BOM/CPL has unique designators. Regenerate after any board change.
+- **Assembly:** partial. The factory places the SMD parts that are cheaper to place by machine. The owner hand-solders DIP and other through-hole parts and anything cheaper by hand. One assembled copy of each board is needed.
+- **JLCPCB rules read from its capabilities page (not verified on the order form):** track/space 0.09 mm multilayer 1 oz, mask bridge 0.13 mm for white or black mask, silkscreen text height at least 1.0 mm and line at least 0.15 mm, copper to routed edge at least 0.2 mm, V-cut panel at least 70 × 70 mm, edge rails 5 mm recommended for SMT. Our 0.8 mm text would violate the JLCPCB 1.0 mm rule. Silkscreen colour is not listed there, so white mask with black silk is unconfirmed at JLCPCB.
+- **Open:** the panel DRC reports one `invalid_outline` (self-intersecting outline) from the tab geometry. Resolve before exporting Gerbers.
