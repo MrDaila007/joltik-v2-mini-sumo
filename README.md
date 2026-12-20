@@ -21,9 +21,9 @@ The KiCad boards, EasyEDA schematics, and hardware notes are in [PCB](PCB/README
 
 ```
 CAD/
-  ├── *.SLDASM / *.SLDPRT      SolidWorks assemblies & parts
+  ├── SolidWorks/               SolidWorks parts, assemblies, and drawings
   ├── CUT/                      DXF files for laser/CNC cutting
-  ├── STEP/                     STEP exports for cross-CAD use
+  ├── STEP/                     STEP export and KOMPAS-3D models
   └── STL/                      3D-printable models
 FIRMWARE/
   ├── JoltikV1_last_test_firmware/   Competition firmware (ATmega328)

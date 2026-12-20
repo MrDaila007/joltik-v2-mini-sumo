@@ -19,5 +19,13 @@ Thumbs.db
 *.swp
 .directory
 
-# SolidWorks lock files (CAD/)
+# SolidWorks temporary files, locks, and backups
 ~$*
+*.swbak
+*.sldprt.bak
+*.sldasm.bak
+*.slddrw.bak
+*.SLDPRT.bak
+*.SLDASM.bak
+*.SLDDRW.bak
+swxJRNL.swj
