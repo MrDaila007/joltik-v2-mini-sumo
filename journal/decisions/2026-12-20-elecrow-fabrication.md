@@ -1,0 +1,52 @@
+---
+date: 2026-12-20
+type: decision
+area: pcb
+status: accepted
+tags:
+  - decision
+  - pcb
+  - fabrication
+---
+
+# Fabricate Rev 2.1 at Elecrow
+
+## Context
+
+The owner will order the boards from [Elecrow](https://www.elecrow.com/). Source: Elecrow "Regular Custom PCB" specification, saved as [Elecrow-PCB-Specification-FAQ.pdf](../../PCB/docs/datasheets/Elecrow-PCB-Specification-FAQ.pdf). Values below are quoted from that PDF. Re-check them on the live order page before ordering.
+
+## Decision
+
+Use these as the design rules for the 4-layer Rev 2.1 boards (regular service, FR-4 TG130, 1 oz outer / 0.5 oz inner copper):
+
+| Rule | Elecrow minimum |
+| --- | --- |
+| Trace width and spacing | 0.15 mm (1 oz), 0.25 mm (2 oz) |
+| Pad spacing, trace to pad | 0.15 mm |
+| Via / through hole | 0.25 mm via, 0.3 mm through hole (as printed; unclear if drill or pad) |
+| Annular ring, 4 layers | 0.2 mm |
+| Hole to hole spacing | 0.35 mm |
+| Outline to trace | 0.7 mm (0.6–1.6 mm board) |
+| Silkscreen | height 0.8 mm, line width 0.15 mm, spacing 0.15 mm |
+| IC solder mask dam | 0.25 mm |
+| Outline tolerance | ±0.2 mm |
+| Finish | HASL, HASL lead free, immersion gold |
+| Stackup | 4-layer: 7628 prepreg 0.17–0.19 mm, 2116 0.10–0.12 mm; no custom stackup (premium only); no blind/buried vias |
+| Files | RS-274-X Gerber, zip/rar up to 30 MB; name inner layers Inner1/Inner2 and add a stackup comment |
+
+## Consequences
+
+- Set KiCad design rules and net classes to these minimums (plus margin) before routing.
+- INA237 `VSSOP-10` pads are 0.3 mm wide at 0.5 mm pitch, so the gap is 0.2 mm. That is below the 0.25 mm mask dam. Expect Elecrow to merge those mask openings. Solder bridge risk is unverified; check at CAM review or loosen with an owner-approved alternative.
+- The current DRC has 7 `text_height` warnings. Elecrow needs 0.8 mm text height, so fix silkscreen before ordering.
+- Assembly is separate: Elecrow PCBA takes a BOM in CSV/XLS/XLSX from their template plus a pick-and-place file, and sources parts itself or takes consigned parts. Not yet checked against our BOM.
+- No impedance control and no published via/pad table were found. None is needed for these boards.
+
+## Alternatives considered
+
+Premium service (3 mil, custom stackup) is possible by email quote but is not needed for these rules.
+
+## Links
+
+- [[decisions/2026-12-20-rev21-footprint-resolution]]
+- [Handoff](../../PCB/HANDOFF.md)
