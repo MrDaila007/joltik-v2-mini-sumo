@@ -136,4 +136,4 @@ cp PCB/scripts/local.env.example PCB/scripts/local.env   # then edit
 
 ## Brand font
 
-Silkscreen labels use `a_Simpler Bold` (file `a_Simpler Bold.ttf` in the repository root, family `a_Simpler`). Install it once per machine so KiCad can render it: `mkdir -p ~/.local/share/fonts && cp "a_Simpler Bold.ttf" ~/.local/share/fonts/ && fc-cache -f`. Without it KiCad falls back to another font and the labels change size.
+Silkscreen labels use `a_Simpler Bold` (family `a_Simpler`). The file is a dependency, not stored in git because its licence is unknown. Get `a_Simpler Bold.ttf` from the owner, keep it in the repository root (git ignores it) and install it once per machine so KiCad can render it: `mkdir -p ~/.local/share/fonts && cp "a_Simpler Bold.ttf" ~/.local/share/fonts/ && fc-cache -f`. Without it KiCad falls back to another font and the labels change size.
