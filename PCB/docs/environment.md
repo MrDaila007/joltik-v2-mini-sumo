@@ -133,3 +133,7 @@ cp PCB/scripts/local.env.example PCB/scripts/local.env   # then edit
 ```
 
 `pcb-env.sh` reads it. The MCP configs in `.codex/`, `.grok/`, and `PCB/` start `scripts/kicad-mcp.sh`, which uses the same file. Defaults: `KICAD_MCP_DIR=$HOME/KiCAD-MCP-Server`. Run Codex or Grok from the repository root or from `PCB/`, because the configs use paths relative to the working directory.
+
+## Brand font
+
+Silkscreen labels use `a_Simpler Bold` (file `a_Simpler Bold.ttf` in the repository root, family `a_Simpler`). Install it once per machine so KiCad can render it: `mkdir -p ~/.local/share/fonts && cp "a_Simpler Bold.ttf" ~/.local/share/fonts/ && fc-cache -f`. Without it KiCad falls back to another font and the labels change size.

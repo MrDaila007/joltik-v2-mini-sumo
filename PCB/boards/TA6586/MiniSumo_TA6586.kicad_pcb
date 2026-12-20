@@ -97,7 +97,7 @@
 		(descr "APV PNR4020 4.0x4.0x2.0 max mm alloy wire wound inductor (PNR4020-4R7M, LCSC C54620127). Land pattern per APV PNR series datasheet rev 2026-06-06 p.2: a=1.80 gap, b=1.20, c=3.50.")
 		(tags "inductor APV PNR4020 PNR4020-4R7M C54620127")
 		(property "Reference" "L1"
-			(at 0 -2.8 0)
+			(at -2.22228 3.325878 90)
 			(layer "F.SilkS")
 			(uuid "789415cd-3e5c-452e-86a8-904a67daa2cb")
 			(effects
@@ -180,7 +180,7 @@
 			(start -1 -2.12)
 			(end 1 -2.12)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -190,7 +190,7 @@
 			(start -1 2.12)
 			(end 1 2.12)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -409,7 +409,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -419,7 +419,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -809,7 +809,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C33"
-			(at 0 -1.43 0)
+			(at -3.5 0 90)
 			(layer "F.SilkS")
 			(uuid "3c5f113c-f7a7-448b-8f6b-ec112c7b6e1f")
 			(effects
@@ -904,7 +904,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -914,7 +914,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1084,7 +1084,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1094,7 +1094,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1264,7 +1264,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1274,7 +1274,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1349,7 +1349,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C38"
-			(at 0 -1.43 0)
+			(at 0 2 0)
 			(layer "F.SilkS")
 			(uuid "cd881cf4-983a-4c54-939e-4f90bc399832")
 			(effects
@@ -1444,7 +1444,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1454,7 +1454,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1632,26 +1632,6 @@
 		(path "/d9ca7028-2418-4abe-9d2c-6288e3b34e86")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 7.62 1.27)
-			(end 7.62 -1.27)
-			(stroke
-				(width 0.2032)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "849236ca-e617-4ba7-b1c6-a0885a7e09ac")
-		)
-		(fp_line
-			(start 7.62 -1.27)
-			(end -5.715 -1.27)
-			(stroke
-				(width 0.203)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "b50cc75f-0a17-4d0b-9baf-57c9d6388846")
-		)
-		(fp_line
 			(start -5.715 -1.27)
 			(end -7.62 -1.27)
 			(stroke
@@ -1660,16 +1640,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "026f45f4-e90e-49ff-95e5-e8bb833615ec")
-		)
-		(fp_line
-			(start -7.62 1.27)
-			(end 7.62 1.27)
-			(stroke
-				(width 0.2032)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "969ea3ab-1f12-4809-bb61-271264050c78")
 		)
 		(fp_line
 			(start -7.62 -1.27)
@@ -1969,7 +1939,7 @@
 			(start -2.85 -2.75)
 			(end -2.85 -1.5)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1979,7 +1949,7 @@
 			(start -2.55 -0.2)
 			(end -1.8 -0.2)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1989,7 +1959,7 @@
 			(start -1.8 -0.2)
 			(end -1.8 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -1999,7 +1969,7 @@
 			(start -1.8 2.75)
 			(end 1.25 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2009,7 +1979,7 @@
 			(start -1.6 -2.75)
 			(end -2.85 -2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2019,7 +1989,7 @@
 			(start 4.3 -0.2)
 			(end 4.3 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2029,7 +1999,7 @@
 			(start 4.3 2.75)
 			(end 1.25 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2039,7 +2009,7 @@
 			(start 5.05 -0.2)
 			(end 4.3 -0.2)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2049,7 +2019,7 @@
 			(start -2.56 -2.46)
 			(end 5.06 3.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -2060,7 +2030,7 @@
 			(start -2.55 -2.45)
 			(end -0.75 -1.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -2071,7 +2041,7 @@
 			(start 0.75 -2.45)
 			(end 1.75 -1.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -2082,7 +2052,7 @@
 			(start 3.25 -2.45)
 			(end 5.05 -1.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -2838,7 +2808,7 @@
 			(start -0.227064 -0.735)
 			(end 0.227064 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2848,7 +2818,7 @@
 			(start -0.227064 0.735)
 			(end 0.227064 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -2923,7 +2893,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U24"
-			(at 0 -2.4 0)
+			(at 0.776457 2.897777 0)
 			(layer "F.SilkS")
 			(uuid "0e72c7cb-c60c-47c1-9458-33b688fb9fc6")
 			(effects
@@ -3018,7 +2988,7 @@
 			(start -0.91 -1.56)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3028,7 +2998,7 @@
 			(start -0.91 -1.51)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3038,7 +3008,7 @@
 			(start -0.91 1.56)
 			(end -0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3048,7 +3018,7 @@
 			(start 0.91 -1.56)
 			(end 0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3058,7 +3028,7 @@
 			(start 0.91 -0.39)
 			(end 0.91 0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3068,7 +3038,7 @@
 			(start 0.91 1.51)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3078,7 +3048,7 @@
 			(start 0.91 1.56)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3089,7 +3059,7 @@
 				(xy -1.45 -1.51) (xy -1.69 -1.84) (xy -1.21 -1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -3339,7 +3309,7 @@
 		(descr "Tactile switch Hanxia HX 3x4x2-2P-1.6N (LCSC C49234124, EasyEDA KEY-SMD_L4.0-W3.0-LS4.9-1). Body 4.0x3.0, tab span 4.9, height 2.0+-0.1. Lands from the maker drawing mounting reference 3.4 inner gap / 5.5 outer span / 2.0 pad height.")
 		(tags "tactile switch SMD hanxia C49234124 KEY-SMD_L4.0-W3.0-LS4.9-1")
 		(property "Reference" "KEY3"
-			(at 0 -2.6 0)
+			(at 4 0 90)
 			(layer "F.SilkS")
 			(uuid "ef3ba16e-3735-42a5-ba2a-30915d159f10")
 			(effects
@@ -3422,7 +3392,7 @@
 			(start -1.6 -1.62)
 			(end 1.6 -1.62)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3432,7 +3402,7 @@
 			(start -1.6 1.62)
 			(end 1.6 1.62)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3625,7 +3595,7 @@
 		(descr "Tactile switch Hanxia HX 3x4x2-2P-1.6N (LCSC C49234124, EasyEDA KEY-SMD_L4.0-W3.0-LS4.9-1). Body 4.0x3.0, tab span 4.9, height 2.0+-0.1. Lands from the maker drawing mounting reference 3.4 inner gap / 5.5 outer span / 2.0 pad height.")
 		(tags "tactile switch SMD hanxia C49234124 KEY-SMD_L4.0-W3.0-LS4.9-1")
 		(property "Reference" "KEY1"
-			(at 0 -2.6 0)
+			(at 4 0 90)
 			(layer "F.SilkS")
 			(uuid "8f832ab0-0f5e-4f97-a8d1-0640a4110d2c")
 			(effects
@@ -3708,7 +3678,7 @@
 			(start -1.6 -1.62)
 			(end 1.6 -1.62)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3718,7 +3688,7 @@
 			(start -1.6 1.62)
 			(end 1.6 1.62)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -3911,7 +3881,7 @@
 		(descr "Resistor SMD 2512 (6332 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
-			(at 0 -2.63 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "c2e55a08-db61-4868-9e7b-6bda3fdac3d4")
 			(effects
@@ -4006,21 +3976,11 @@
 			(start -2.177064 -1.71)
 			(end 2.177064 -1.71)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "caf6a4bc-e244-43d3-858c-fddd0d85e2a8")
-		)
-		(fp_line
-			(start -2.177064 1.71)
-			(end 2.177064 1.71)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f562bf10-627a-4ce2-88d6-02658805b9a2")
 		)
 		(fp_rect
 			(start -3.83 -1.93)
@@ -4091,7 +4051,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
-			(at 0 -1.43 90)
+			(at 2.598076 1.5 0)
 			(layer "F.SilkS")
 			(uuid "6637582b-23d5-4d9a-8b5c-67cec85c3e55")
 			(effects
@@ -4186,7 +4146,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4196,7 +4156,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4366,7 +4326,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4376,7 +4336,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4451,7 +4411,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 -1.43 90)
+			(at 0.765366 1.847759 90)
 			(layer "F.SilkS")
 			(uuid "52ca74e3-7e2c-4366-829d-ef23d5c370da")
 			(effects
@@ -4546,7 +4506,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4556,7 +4516,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4726,7 +4686,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4736,7 +4696,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4908,7 +4868,7 @@
 			(start 6.46 -1.33)
 			(end 4.81 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4918,7 +4878,7 @@
 			(start 2.81 -1.33)
 			(end 1.16 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4928,7 +4888,7 @@
 			(start 1.16 -1.33)
 			(end 1.16 8.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4938,7 +4898,7 @@
 			(start 6.46 8.95)
 			(end 6.46 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4948,7 +4908,7 @@
 			(start 1.16 8.95)
 			(end 6.46 8.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -4959,7 +4919,7 @@
 			(mid 3.81 -0.33)
 			(end 2.81 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5233,7 +5193,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5243,7 +5203,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5318,7 +5278,7 @@
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C36"
-			(at 0 -1.85 0)
+			(at -2.345087 13.802194 0)
 			(layer "F.SilkS")
 			(uuid "21cbd566-ab07-4c5d-98cc-5267f3c20be0")
 			(effects
@@ -5413,7 +5373,7 @@
 			(start -0.711252 -0.91)
 			(end 0.711252 -0.91)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5423,7 +5383,7 @@
 			(start -0.711252 0.91)
 			(end 0.711252 0.91)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5498,7 +5458,7 @@
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C32"
-			(at 0 -1.85 180)
+			(at 3.153391 -1.518593 90)
 			(layer "F.SilkS")
 			(uuid "bc37fbec-8bc1-4643-9602-7945d3efa6c0")
 			(effects
@@ -5593,7 +5553,7 @@
 			(start -0.711252 0.91)
 			(end 0.711252 0.91)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5603,7 +5563,7 @@
 			(start -0.711252 -0.91)
 			(end 0.711252 -0.91)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5678,7 +5638,7 @@
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C35"
-			(at 0 -1.85 0)
+			(at 2.284782 -5.002975 90)
 			(layer "F.SilkS")
 			(uuid "6f94110a-cb19-4fa2-bb86-4674f4f978b0")
 			(effects
@@ -5773,7 +5733,7 @@
 			(start -0.711252 -0.91)
 			(end 0.711252 -0.91)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5783,7 +5743,7 @@
 			(start -0.711252 0.91)
 			(end 0.711252 0.91)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -5939,16 +5899,6 @@
 		(path "/62ed337e-3248-49a7-bf16-ae4043654df5")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.0001 -12)
-			(end 38.0001 -12)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "85177b42-90e7-4435-b404-689b2a6e2f21")
-		)
-		(fp_line
 			(start 0.0001 0)
 			(end 0.0001 -12)
 			(stroke
@@ -5999,16 +5949,6 @@
 			(uuid "6befe798-fa4e-4de9-b757-ee2252e6daf2")
 		)
 		(fp_line
-			(start 6.1101 -9.54)
-			(end 30.49 -9.54)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "eb6df833-b791-4d21-85bc-c6312679fa68")
-		)
-		(fp_line
 			(start 6.1101 -1.9599)
 			(end 6.1101 -9.54)
 			(stroke
@@ -6017,16 +5957,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "2c744698-f09e-49c3-b885-db0242c8f936")
-		)
-		(fp_line
-			(start 30.49 -9.54)
-			(end 30.49 -1.9599)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "fd041770-cc7c-42fe-a9ae-a377e5879f19")
 		)
 		(fp_line
 			(start 30.49 -1.9599)
@@ -6039,16 +5969,6 @@
 			(uuid "28683b21-a27d-4694-8425-b0ffa59c517f")
 		)
 		(fp_line
-			(start 31.6 -11.5001)
-			(end 31.6 0)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "29762090-2ed8-4ef2-bcb8-3b25bb3f432d")
-		)
-		(fp_line
 			(start 31.6 0)
 			(end 5.0001 0)
 			(stroke
@@ -6057,46 +5977,6 @@
 			)
 			(layer "F.SilkS")
 			(uuid "0037a55e-1640-488e-8786-15e622c51ab0")
-		)
-		(fp_line
-			(start 35.0001 -11.4999)
-			(end 35.0001 0.0003)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "3e2b0598-4544-4afa-aa0e-a9d4aa61c806")
-		)
-		(fp_line
-			(start 35.0001 0.0003)
-			(end 5.0001 0.0003)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "e30720eb-b8e7-4882-87f5-eb78212272f4")
-		)
-		(fp_line
-			(start 38.0001 -12)
-			(end 38.0001 0)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "b9fb227c-e5d5-47e0-a8f8-c05edadaa0af")
-		)
-		(fp_line
-			(start 38.0001 0)
-			(end 0.0001 0)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "06894524-3be7-4fe0-b8f3-fe8a3a3a92cb")
 		)
 		(fp_rect
 			(start 0.4001 -10.91)
@@ -6500,7 +6380,7 @@
 		(descr "TI DGS0010A VSSOP-10 (INA237AIDGSR). Land pattern example from TI INA237 datasheet p.43: 10x 1.45x0.3 pads, 0.5 pitch, 4.4 centre spacing; paste equal to pads (0.125 mm stencil).")
 		(tags "VSSOP MSOP SO DGS0010A INA237 JEDEC MO-187")
 		(property "Reference" "U19"
-			(at 0 -2.3 0)
+			(at -2.892544 3.447199 90)
 			(layer "F.SilkS")
 			(uuid "49eeb5c8-c24e-48a8-b3dc-8db943ec5054")
 			(effects
@@ -6583,7 +6463,7 @@
 			(start -3.3 -1.2)
 			(end -3.3 -0.8)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -6593,7 +6473,7 @@
 			(start -1.5 -1.62)
 			(end 1.5 -1.62)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -6603,7 +6483,7 @@
 			(start -1.5 1.62)
 			(end 1.5 1.62)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -6716,6 +6596,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "GND")
+			(solder_mask_margin -0.03)
 			(uuid "43db1ebc-218e-4b81-b7cd-def0afda2df3")
 		)
 		(pad "2" smd roundrect
@@ -6724,6 +6605,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "GND")
+			(solder_mask_margin -0.03)
 			(uuid "cf81d01a-3f45-4389-99de-e6acee6501fb")
 		)
 		(pad "3" smd roundrect
@@ -6732,6 +6614,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "unconnected-(U19-ALERT-Pad3)")
+			(solder_mask_margin -0.03)
 			(uuid "189a5880-7b4a-4c11-9a44-df12cbaf3fa1")
 		)
 		(pad "4" smd roundrect
@@ -6740,6 +6623,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "SDA")
+			(solder_mask_margin -0.03)
 			(uuid "fbca44e6-7bbd-4c06-b09b-f2cbfcdaa2c9")
 		)
 		(pad "5" smd roundrect
@@ -6748,6 +6632,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "SCL")
+			(solder_mask_margin -0.03)
 			(uuid "86d50ed6-0948-4b2b-bacf-b3a13de1bc29")
 		)
 		(pad "6" smd roundrect
@@ -6756,6 +6641,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "3.3V")
+			(solder_mask_margin -0.03)
 			(uuid "1465b0e2-8874-4eb3-a7e6-075a61647e94")
 		)
 		(pad "7" smd roundrect
@@ -6764,6 +6650,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "GND")
+			(solder_mask_margin -0.03)
 			(uuid "239db998-057b-4641-ba90-d4b516f8532f")
 		)
 		(pad "8" smd roundrect
@@ -6772,6 +6659,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "BAT_IN")
+			(solder_mask_margin -0.03)
 			(uuid "db4113e4-6a86-4eb7-b3d6-531da8b33d04")
 		)
 		(pad "9" smd roundrect
@@ -6780,6 +6668,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "INA_INN")
+			(solder_mask_margin -0.03)
 			(uuid "f8531ef2-3040-46f7-aea8-508a9e96e546")
 		)
 		(pad "10" smd roundrect
@@ -6788,6 +6677,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1667)
 			(net "INA_INP")
+			(solder_mask_margin -0.03)
 			(uuid "45dec367-96e5-499e-b0fd-879fb90c3a1b")
 		)
 		(embedded_fonts no)
@@ -6896,7 +6786,7 @@
 			(start -0.227064 -0.735)
 			(end 0.227064 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -6906,7 +6796,7 @@
 			(start -0.227064 0.735)
 			(end 0.227064 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7240,7 +7130,7 @@
 		(descr "TSOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant AA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U18"
-			(at 0 -2.4 0)
+			(at -4.865319 -4.310297 0)
 			(layer "F.SilkS")
 			(uuid "976f1167-3c15-434f-bea3-3c61c4245e64")
 			(effects
@@ -7335,7 +7225,7 @@
 			(start -0.91 -1.56)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7345,7 +7235,7 @@
 			(start -0.91 -1.51)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7355,7 +7245,7 @@
 			(start -0.91 1.56)
 			(end -0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7365,7 +7255,7 @@
 			(start 0.91 -1.56)
 			(end 0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7375,7 +7265,7 @@
 			(start 0.91 1.51)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7385,7 +7275,7 @@
 			(start 0.91 1.56)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7396,7 +7286,7 @@
 				(xy -1.45 -1.51) (xy -1.69 -1.84) (xy -1.21 -1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -7831,7 +7721,7 @@
 			(start -2.85 -2.75)
 			(end -2.85 -1.5)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7841,7 +7731,7 @@
 			(start -2.55 -0.2)
 			(end -1.8 -0.2)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7851,7 +7741,7 @@
 			(start -1.8 -0.2)
 			(end -1.8 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7861,7 +7751,7 @@
 			(start -1.8 2.75)
 			(end 1.25 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7871,7 +7761,7 @@
 			(start -1.6 -2.75)
 			(end -2.85 -2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7881,7 +7771,7 @@
 			(start 4.3 -0.2)
 			(end 4.3 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7891,7 +7781,7 @@
 			(start 4.3 2.75)
 			(end 1.25 2.75)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7901,7 +7791,7 @@
 			(start 5.05 -0.2)
 			(end 4.3 -0.2)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -7911,7 +7801,7 @@
 			(start -2.56 -2.46)
 			(end 5.06 3.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -7922,7 +7812,7 @@
 			(start -2.55 -2.45)
 			(end -0.75 -1.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -7933,7 +7823,7 @@
 			(start 0.75 -2.45)
 			(end 1.75 -1.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -7944,7 +7834,7 @@
 			(start 3.25 -2.45)
 			(end 5.05 -1.7)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -8200,7 +8090,7 @@
 			(start 6.46 -1.33)
 			(end 4.81 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -8210,7 +8100,7 @@
 			(start 2.81 -1.33)
 			(end 1.16 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -8220,7 +8110,7 @@
 			(start 1.16 -1.33)
 			(end 1.16 8.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -8230,7 +8120,7 @@
 			(start 6.46 8.95)
 			(end 6.46 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -8240,7 +8130,7 @@
 			(start 1.16 8.95)
 			(end 6.46 8.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -8251,7 +8141,7 @@
 			(mid 3.81 -0.33)
 			(end 2.81 -1.33)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -8509,16 +8399,6 @@
 		(path "/bb1fe825-2880-4940-9834-e7bbd37a729c")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -3.81 -3.81)
-			(end -3.81 2.54)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "ba74bf95-cf9c-4098-9d85-f0292de9c09a")
-		)
-		(fp_line
 			(start -11.43 -3.81)
 			(end -3.81 -3.81)
 			(stroke
@@ -8559,36 +8439,6 @@
 			(uuid "ff57d058-f17a-4520-b581-71246c869274")
 		)
 		(fp_line
-			(start -3.81 2.54)
-			(end -11.43 2.54)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "747041cb-43ab-4d2a-8960-5e63fe693a05")
-		)
-		(fp_line
-			(start -11.43 2.54)
-			(end -11.43 -3.81)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "52b3bdc5-3d82-44e4-aac6-59aecfefecec")
-		)
-		(fp_line
-			(start 2.54 22.86)
-			(end -17.78 22.86)
-			(stroke
-				(width 0.254)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "347de302-4219-460e-aaee-baa2e959fca9")
-		)
-		(fp_line
 			(start -17.78 22.86)
 			(end -17.78 -2.54)
 			(stroke
@@ -8617,7 +8467,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8630,7 +8480,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8643,7 +8493,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8656,7 +8506,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8669,7 +8519,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8682,7 +8532,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8695,7 +8545,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8708,7 +8558,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8721,7 +8571,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8734,7 +8584,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8747,7 +8597,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8760,7 +8610,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8773,7 +8623,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8786,7 +8636,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8799,7 +8649,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8812,7 +8662,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8825,7 +8675,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8838,7 +8688,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8851,7 +8701,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8864,7 +8714,20 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
+				)
+				(justify left top)
+			)
+		)
+		(fp_text user "13"
+			(at -13.335 21.76 90)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "9bf14711-b8ea-498e-a83a-2fd6b9d19583")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8877,7 +8740,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8890,7 +8753,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8903,7 +8766,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -8916,20 +8779,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-				(justify left top)
-			)
-		)
-		(fp_text user "13"
-			(at -13.335 22.06 90)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "9bf14711-b8ea-498e-a83a-2fd6b9d19583")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
+					(thickness 0.15)
 				)
 				(justify left top)
 			)
@@ -9327,7 +9177,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -9337,7 +9187,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
@@ -9468,7 +9318,7 @@
 	(footprint "BackupProjects_danilae007_personal_0_20261219-import-fps:HC-06 EASY"
 		(layer "F.Cu")
 		(uuid "fbfb788e-e0f6-4a77-ac50-7f0066037555")
-		(at 111.43 116.162 90)
+		(at 111.48 116.162 90)
 		(property "Reference" "U13"
 			(at 1.651 -6.3754 90)
 			(layer "F.SilkS")
@@ -9604,16 +9454,6 @@
 			(layer "F.SilkS")
 			(uuid "2972f143-1f4b-4d1b-b393-6bfc960f593f")
 		)
-		(fp_line
-			(start -1.27 5.334)
-			(end -1.27 -5.08)
-			(stroke
-				(width 0.2007)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "22f85361-d741-4ee0-a62b-4ebe4187e075")
-		)
 		(fp_rect
 			(start 1.15 -4.96)
 			(end -1.15 4.96)
@@ -9632,7 +9472,7 @@
 			(uuid "7640d567-ece7-4be9-9f73-8c46d184a056")
 			(effects
 				(font
-					(size 0.68 0.68)
+					(size 0.8 0.8)
 					(thickness 0.2032)
 				)
 				(justify left top)
@@ -9645,7 +9485,7 @@
 			(uuid "09235c33-49ee-4d25-8aab-1e5d649ca68a")
 			(effects
 				(font
-					(size 0.68 0.68)
+					(size 0.8 0.8)
 					(thickness 0.2032)
 				)
 				(justify left top)
@@ -9658,7 +9498,7 @@
 			(uuid "8a5fb316-e135-4372-a147-608cb7c0687c")
 			(effects
 				(font
-					(size 0.68 0.68)
+					(size 0.8 0.8)
 					(thickness 0.2032)
 				)
 				(justify left top)
@@ -9671,7 +9511,7 @@
 			(uuid "244200dd-26b4-4fbe-9f38-5dcfaf3a6eb1")
 			(effects
 				(font
-					(size 0.68 0.68)
+					(size 0.8 0.8)
 					(thickness 0.2032)
 				)
 				(justify left top)
@@ -9858,7 +9698,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -9868,7 +9708,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10036,7 +9876,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -10184,7 +10024,7 @@
 			(start 0.91 -1.56)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10194,7 +10034,7 @@
 			(start -0.91 -1.56)
 			(end -0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10204,7 +10044,7 @@
 			(start 0.91 -1.51)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10214,7 +10054,7 @@
 			(start 0.91 0.39)
 			(end 0.91 -0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10224,7 +10064,7 @@
 			(start -0.91 1.51)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10234,7 +10074,7 @@
 			(start 0.91 1.56)
 			(end 0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10244,7 +10084,7 @@
 			(start -0.91 1.56)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10255,7 +10095,7 @@
 				(xy -1.45 1.51) (xy -1.69 1.84) (xy -1.21 1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -10608,7 +10448,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10618,7 +10458,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10796,7 +10636,7 @@
 			(start 2.31 -2.61)
 			(end -2.31 -2.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10806,7 +10646,7 @@
 			(start -2.31 -2.61)
 			(end -2.31 -2.41)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10816,7 +10656,7 @@
 			(start 2.31 -2.41)
 			(end 2.31 -2.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10826,7 +10666,7 @@
 			(start -2.31 2.41)
 			(end -2.31 2.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10836,7 +10676,7 @@
 			(start 2.31 2.61)
 			(end 2.31 2.41)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10846,7 +10686,7 @@
 			(start -2.31 2.61)
 			(end 2.31 2.61)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -10857,7 +10697,7 @@
 				(xy -2.95 2.41) (xy -3.29 2.88) (xy -2.61 2.88)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -11014,6 +10854,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "MOTOR_OE_N")
+			(solder_mask_margin -0.02)
 			(uuid "f49cfc4d-93d1-4376-a254-7da5a78bf364")
 		)
 		(pad "2" smd roundrect
@@ -11022,6 +10863,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AIN_L")
+			(solder_mask_margin -0.02)
 			(uuid "b8d408ee-2315-4976-88d0-7413483ac2b8")
 		)
 		(pad "3" smd roundrect
@@ -11030,6 +10872,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AIN_L_5V")
+			(solder_mask_margin -0.02)
 			(uuid "561cef8a-2636-464c-a1b0-929d4eddb7fe")
 		)
 		(pad "4" smd roundrect
@@ -11038,6 +10881,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "MOTOR_OE_N")
+			(solder_mask_margin -0.02)
 			(uuid "e573e60f-39ac-4c91-912f-e1778dd085a2")
 		)
 		(pad "5" smd roundrect
@@ -11046,6 +10890,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "BIN_L")
+			(solder_mask_margin -0.02)
 			(uuid "ead95774-1079-440d-aac7-bbac471b6b1a")
 		)
 		(pad "6" smd roundrect
@@ -11054,6 +10899,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "BIN_L_5V")
+			(solder_mask_margin -0.02)
 			(uuid "d695d76e-6c7b-4398-a70a-96bc81f2a4f1")
 		)
 		(pad "7" smd roundrect
@@ -11062,6 +10908,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(solder_mask_margin -0.02)
 			(uuid "fe5cff53-0f4e-415b-ba3f-ddaded0d5999")
 		)
 		(pad "8" smd roundrect
@@ -11070,6 +10917,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AIN_R_5V")
+			(solder_mask_margin -0.02)
 			(uuid "a5a1e8b8-a75a-4ede-8cd0-58062cd717d2")
 		)
 		(pad "9" smd roundrect
@@ -11078,6 +10926,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AIN_R")
+			(solder_mask_margin -0.02)
 			(uuid "43c6578f-d936-483e-bdd4-7d8607dfce5d")
 		)
 		(pad "10" smd roundrect
@@ -11086,6 +10935,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "MOTOR_OE_N")
+			(solder_mask_margin -0.02)
 			(uuid "004c3aaa-741d-4f58-b309-ff2d0c5aa3dc")
 		)
 		(pad "11" smd roundrect
@@ -11094,6 +10944,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "BIN_R_5V")
+			(solder_mask_margin -0.02)
 			(uuid "b8f3388c-f2ce-41e8-98d3-9d232ef8a268")
 		)
 		(pad "12" smd roundrect
@@ -11102,6 +10953,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "BIN_R")
+			(solder_mask_margin -0.02)
 			(uuid "1ebd5670-b732-4369-ae82-eea847fd6a07")
 		)
 		(pad "13" smd roundrect
@@ -11110,6 +10962,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "MOTOR_OE_N")
+			(solder_mask_margin -0.02)
 			(uuid "e990c269-3076-40ba-afa0-523a1ee1424f")
 		)
 		(pad "14" smd roundrect
@@ -11118,6 +10971,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+5V")
+			(solder_mask_margin -0.02)
 			(uuid "3ec5c180-0bdc-408d-9ead-de7e58e9a048")
 		)
 		(embedded_fonts no)
@@ -11140,7 +10994,7 @@
 		(descr "Open 3-pad hand-solder jumper, 0805 overall scale: three 0.7x1.4 pads, 1.0 pitch, 0.3 gap. Bridge 1-2 or 2-3 by hand. No paste layer. Geometry not from a datasheet.")
 		(tags "solder jumper 0805 hand solder open 3-pole")
 		(property "Reference" "JP1"
-			(at 0 1.7 180)
+			(at -0.782172 4.938441 90)
 			(layer "B.SilkS")
 			(uuid "46ffcaeb-2633-41e3-81cd-ff33403bb2c3")
 			(effects
@@ -11227,7 +11081,7 @@
 			(start -1.3 -0.9)
 			(end 1.3 -0.9)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11237,7 +11091,7 @@
 			(start -1.3 0.9)
 			(end 1.3 0.9)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11470,7 +11324,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11480,7 +11334,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11658,7 +11512,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11668,7 +11522,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11849,7 +11703,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -11859,7 +11713,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12040,7 +11894,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12050,7 +11904,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12229,7 +12083,7 @@
 			(start -0.14058 -0.51)
 			(end 0.14058 -0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12239,7 +12093,7 @@
 			(start -0.14058 0.51)
 			(end 0.14058 0.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12417,7 +12271,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12427,7 +12281,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12605,7 +12459,7 @@
 			(start 0.76 -1.56)
 			(end -0.76 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12615,7 +12469,7 @@
 			(start -0.76 -1.56)
 			(end -0.76 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12625,7 +12479,7 @@
 			(start 0.76 -0.56)
 			(end 0.76 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12635,7 +12489,7 @@
 			(start -0.76 -0.39)
 			(end -0.76 0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12645,7 +12499,7 @@
 			(start -0.76 1.51)
 			(end -0.76 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12655,7 +12509,7 @@
 			(start 0.76 1.56)
 			(end 0.76 0.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12665,7 +12519,7 @@
 			(start -0.76 1.56)
 			(end 0.76 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -12676,7 +12530,7 @@
 				(xy -1.3 0.38) (xy -1.06 0.05) (xy -1.54 0.05)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -13013,7 +12867,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13023,7 +12877,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13191,7 +13045,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -13339,7 +13193,7 @@
 			(start -0.91 -1.56)
 			(end -0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13349,7 +13203,7 @@
 			(start -0.91 1.51)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13359,7 +13213,7 @@
 			(start -0.91 1.56)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13369,7 +13223,7 @@
 			(start 0.91 -1.56)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13379,7 +13233,7 @@
 			(start 0.91 -1.51)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13389,7 +13243,7 @@
 			(start 0.91 0.39)
 			(end 0.91 -0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13399,7 +13253,7 @@
 			(start 0.91 1.56)
 			(end 0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13410,7 +13264,7 @@
 				(xy -1.45 1.51) (xy -1.69 1.84) (xy -1.21 1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -13763,7 +13617,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13773,7 +13627,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13951,7 +13805,7 @@
 			(start 0.91 -1.56)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13961,7 +13815,7 @@
 			(start -0.91 -1.56)
 			(end -0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13971,7 +13825,7 @@
 			(start 0.91 -1.51)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13981,7 +13835,7 @@
 			(start 0.91 0.39)
 			(end 0.91 -0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -13991,7 +13845,7 @@
 			(start -0.91 1.51)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14001,7 +13855,7 @@
 			(start 0.91 1.56)
 			(end 0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14011,7 +13865,7 @@
 			(start -0.91 1.56)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14022,7 +13876,7 @@
 				(xy -1.45 1.51) (xy -1.69 1.84) (xy -1.21 1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -14375,7 +14229,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14385,7 +14239,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14563,7 +14417,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14573,7 +14427,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14751,7 +14605,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14761,7 +14615,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -14930,7 +14784,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -14976,7 +14830,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at 0 1.43 180)
+			(at -0.765366 -1.847759 0)
 			(layer "B.SilkS")
 			(uuid "f4ec6c88-c4eb-4f5d-8209-2f9969f3d8b1")
 			(effects
@@ -15079,7 +14933,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15089,7 +14943,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15268,7 +15122,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15278,7 +15132,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15456,7 +15310,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15466,7 +15320,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15644,7 +15498,7 @@
 			(start -0.91 -1.56)
 			(end -0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15654,7 +15508,7 @@
 			(start -0.91 1.51)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15664,7 +15518,7 @@
 			(start -0.91 1.56)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15674,7 +15528,7 @@
 			(start 0.91 -1.56)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15684,7 +15538,7 @@
 			(start 0.91 -1.51)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15694,7 +15548,7 @@
 			(start 0.91 0.39)
 			(end 0.91 -0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15704,7 +15558,7 @@
 			(start 0.91 1.56)
 			(end 0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -15715,7 +15569,7 @@
 				(xy -1.45 1.51) (xy -1.69 1.84) (xy -1.21 1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -16053,7 +15907,7 @@
 			(start -0.25 -0.9)
 			(end 0.25 -0.9)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16063,7 +15917,7 @@
 			(start -0.25 0.9)
 			(end 0.25 0.9)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16288,7 +16142,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16298,7 +16152,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16476,7 +16330,7 @@
 			(start 0.91 -1.56)
 			(end -0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16486,7 +16340,7 @@
 			(start -0.91 -1.56)
 			(end -0.91 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16496,7 +16350,7 @@
 			(start 0.91 -1.51)
 			(end 0.91 -1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16506,7 +16360,7 @@
 			(start 0.91 0.39)
 			(end 0.91 -0.39)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16516,7 +16370,7 @@
 			(start -0.91 1.51)
 			(end -0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16526,7 +16380,7 @@
 			(start 0.91 1.56)
 			(end 0.91 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16536,7 +16390,7 @@
 			(start -0.91 1.56)
 			(end 0.91 1.56)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16547,7 +16401,7 @@
 				(xy -1.45 1.51) (xy -1.69 1.84) (xy -1.21 1.84)
 			)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill yes)
@@ -16798,7 +16652,7 @@
 		(descr "SMD capacitor, aluminum electrolytic, Vishay 1010, 10.0x10.5mm, http://www.vishay.com/docs/28395/150crz.pdf")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C11"
-			(at 0 6.3 90)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(uuid "23089b74-96af-4679-a009-554d03e54424")
 			(effects
@@ -16898,7 +16752,7 @@
 			(start 5.36 -5.36)
 			(end 5.36 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16908,7 +16762,7 @@
 			(start -4.295563 -5.36)
 			(end 5.36 -5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16918,7 +16772,7 @@
 			(start -5.36 -4.295563)
 			(end -4.295563 -5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16928,7 +16782,7 @@
 			(start -5.36 -4.295563)
 			(end -5.36 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16938,7 +16792,7 @@
 			(start -6.85 2.76)
 			(end -5.6 2.76)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16948,7 +16802,7 @@
 			(start -6.225 3.385)
 			(end -6.225 2.135)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16958,7 +16812,7 @@
 			(start -5.36 4.295563)
 			(end -5.36 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16968,7 +16822,7 @@
 			(start -5.36 4.295563)
 			(end -4.295563 5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16978,7 +16832,7 @@
 			(start 5.36 5.36)
 			(end 5.36 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -16988,7 +16842,7 @@
 			(start -4.295563 5.36)
 			(end 5.36 5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17273,7 +17127,7 @@
 		(descr "SMD capacitor, aluminum electrolytic, Vishay 1010, 10.0x10.5mm, http://www.vishay.com/docs/28395/150crz.pdf")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C13"
-			(at 0 6.3 90)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(uuid "f453687e-c534-48c8-b920-718d66b836d5")
 			(effects
@@ -17373,7 +17227,7 @@
 			(start 5.36 -5.36)
 			(end 5.36 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17383,7 +17237,7 @@
 			(start -4.295563 -5.36)
 			(end 5.36 -5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17393,7 +17247,7 @@
 			(start -5.36 -4.295563)
 			(end -4.295563 -5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17403,7 +17257,7 @@
 			(start -5.36 -4.295563)
 			(end -5.36 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17413,7 +17267,7 @@
 			(start -6.85 2.76)
 			(end -5.6 2.76)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17423,7 +17277,7 @@
 			(start -6.225 3.385)
 			(end -6.225 2.135)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17433,7 +17287,7 @@
 			(start -5.36 4.295563)
 			(end -5.36 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17443,7 +17297,7 @@
 			(start -5.36 4.295563)
 			(end -4.295563 5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17453,7 +17307,7 @@
 			(start 5.36 5.36)
 			(end 5.36 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17463,7 +17317,7 @@
 			(start -4.295563 5.36)
 			(end 5.36 5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17850,7 +17704,7 @@
 			(start 5.36 -5.36)
 			(end 5.36 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17860,7 +17714,7 @@
 			(start -4.295563 -5.36)
 			(end 5.36 -5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17870,7 +17724,7 @@
 			(start -5.36 -4.295563)
 			(end -4.295563 -5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17880,7 +17734,7 @@
 			(start -5.36 -4.295563)
 			(end -5.36 -1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17890,7 +17744,7 @@
 			(start -6.85 2.76)
 			(end -5.6 2.76)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17900,7 +17754,7 @@
 			(start -6.225 3.385)
 			(end -6.225 2.135)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17910,7 +17764,7 @@
 			(start -5.36 4.295563)
 			(end -5.36 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17920,7 +17774,7 @@
 			(start -5.36 4.295563)
 			(end -4.295563 5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17930,7 +17784,7 @@
 			(start 5.36 5.36)
 			(end 5.36 1.51)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -17940,7 +17794,7 @@
 			(start -4.295563 5.36)
 			(end 5.36 5.36)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -18327,7 +18181,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -18337,7 +18191,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -18505,7 +18359,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -18643,7 +18497,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -18791,7 +18645,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -18801,7 +18655,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -18979,7 +18833,7 @@
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -18989,7 +18843,7 @@
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -19157,7 +19011,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -19295,7 +19149,7 @@
 			(center 0 0)
 			(end 0 -0.95)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -19443,7 +19297,7 @@
 			(start -0.261252 -0.735)
 			(end 0.261252 -0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -19453,7 +19307,7 @@
 			(start -0.261252 0.735)
 			(end 0.261252 0.735)
 			(stroke
-				(width 0.12)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "B.SilkS")
@@ -25100,36 +24954,101 @@
 		(layer "Edge.Cuts")
 		(uuid "ca81e59a-204d-40fc-b31b-4a8785a1949c")
 	)
-	(gr_text "M2"
-		(at 151 119.35 0)
-		(layer "F.SilkS")
-		(uuid "4b9bae5a-25cf-465f-abb2-c636c17cdb57")
-		(effects
-			(font
-				(size 0.65 0.65)
-				(thickness 0.13)
-			)
-		)
-	)
-	(gr_text "M1"
-		(at 163.1 119.35 0)
-		(layer "F.SilkS")
-		(uuid "6cb8fdfe-f169-4af2-a4a4-5736c2aa2340")
-		(effects
-			(font
-				(size 0.65 0.65)
-				(thickness 0.13)
-			)
-		)
-	)
 	(gr_text "BAT"
-		(at 176.45 113.6 0)
+		(at 179.347777 114.376457 0)
 		(layer "F.SilkS")
 		(uuid "7b3273a6-ef0a-4469-a657-c693d5956025")
 		(effects
 			(font
-				(size 0.65 0.65)
-				(thickness 0.13)
+				(face "a_Simpler")
+				(size 1 1)
+				(thickness 0.16)
+				(bold yes)
+			)
+		)
+		(render_cache "BAT" 0
+			(polygon
+				(pts
+					(xy 178.90069 114.160638) (xy 178.735338 114.261877) (xy 178.90069 114.372702) (xy 178.90069 114.791457)
+					(xy 178.136271 114.791457) (xy 178.136271 114.533536) (xy 178.451162 114.533536) (xy 178.585739 114.533536)
+					(xy 178.585739 114.349865) (xy 178.451162 114.349865) (xy 178.451162 114.533536) (xy 178.136271 114.533536)
+					(xy 178.136271 114.185734) (xy 178.451162 114.185734) (xy 178.585739 114.185734) (xy 178.585739 114.025511)
+					(xy 178.451162 114.025511) (xy 178.451162 114.185734) (xy 178.136271 114.185734) (xy 178.136271 113.775406)
+					(xy 178.90069 113.775406)
+				)
+			)
+			(polygon
+				(pts
+					(xy 179.793948 114.791457) (xy 179.481073 114.791457) (xy 179.481073 114.400668) (xy 179.346495 114.400668)
+					(xy 179.346495 114.791457) (xy 179.032948 114.791457) (xy 179.032948 114.163447) (xy 179.346495 114.163447)
+					(xy 179.346495 114.236537) (xy 179.481073 114.236537) (xy 179.481073 113.987226) (xy 179.346495 114.163447)
+					(xy 179.032948 114.163447) (xy 179.032948 114.113377) (xy 179.307538 113.775406) (xy 179.793948 113.775406)
+				)
+			)
+			(polygon
+				(pts
+					(xy 180.610329 113.775406) (xy 179.880104 113.775406) (xy 179.880104 114.025511) (xy 180.0871 114.025511)
+					(xy 180.0871 114.791457) (xy 180.403395 114.791457) (xy 180.403395 114.025511) (xy 180.610329 114.025511)
+				)
+			)
+		)
+	)
+	(gr_text "M2"
+		(at 154.897114 117.100001 90)
+		(layer "F.SilkS")
+		(uuid "4b9bae5a-25cf-465f-abb2-c636c17cdb57")
+		(effects
+			(font
+				(face "a_Simpler")
+				(size 1 1)
+				(thickness 0.16)
+				(bold yes)
+			)
+		)
+		(render_cache "M2" 90
+			(polygon
+				(pts
+					(xy 154.296063 117.07466) (xy 154.296063 117.354073) (xy 154.613701 117.551483) (xy 154.296063 117.747549)
+					(xy 154.296063 118.028977) (xy 155.312114 118.028977) (xy 155.312114 117.715431) (xy 154.659069 117.715431)
+					(xy 154.892687 117.551483) (xy 154.660413 117.388206) (xy 155.312114 117.388206) (xy 155.312114 117.07466)
+				)
+			)
+			(polygon
+				(pts
+					(xy 155.034654 116.167236) (xy 155.034654 116.615361) (xy 154.890062 116.615361) (xy 154.890062 116.357807)
+					(xy 154.679036 116.167236) (xy 154.296063 116.167236) (xy 154.296063 116.932999) (xy 154.546168 116.932999)
+					(xy 154.546168 116.486279) (xy 154.722023 116.486279) (xy 154.722023 116.738337) (xy 154.890062 116.932999)
+					(xy 155.312114 116.932999) (xy 155.312114 116.167236)
+				)
+			)
+		)
+	)
+	(gr_text "M1"
+		(at 166.997114 117.100001 90)
+		(layer "F.SilkS")
+		(uuid "6cb8fdfe-f169-4af2-a4a4-5736c2aa2340")
+		(effects
+			(font
+				(face "a_Simpler")
+				(size 1 1)
+				(thickness 0.16)
+				(bold yes)
+			)
+		)
+		(render_cache "M1" 90
+			(polygon
+				(pts
+					(xy 166.396063 117.07466) (xy 166.396063 117.354073) (xy 166.713701 117.551483) (xy 166.396063 117.747549)
+					(xy 166.396063 118.028977) (xy 167.412114 118.028977) (xy 167.412114 117.715431) (xy 166.759069 117.715431)
+					(xy 166.992687 117.551483) (xy 166.760413 117.388206) (xy 167.412114 117.388206) (xy 167.412114 117.07466)
+				)
+			)
+			(polygon
+				(pts
+					(xy 167.154193 116.195263) (xy 167.154193 116.371484) (xy 166.396063 116.371484) (xy 166.396063 116.693213)
+					(xy 166.534976 116.850384) (xy 166.647206 116.850384) (xy 166.647206 116.690527) (xy 167.154193 116.690527)
+					(xy 167.154193 116.885188) (xy 167.412114 116.885188) (xy 167.412114 116.195263)
+				)
 			)
 		)
 	)
@@ -25139,21 +25058,53 @@
 		(uuid "530e7fc3-448c-4baf-9c52-c61f22fe8e33")
 		(effects
 			(font
-				(size 0.95 0.8)
+				(face "a_Simpler")
+				(size 1.5 1.5)
 				(thickness 0.15)
+				(bold yes)
 			)
 		)
-	)
-	(gr_text "Design by: Danila Eliseev"
-		(at 153.3 118.6 0)
-		(layer "B.SilkS")
-		(uuid "a2cf4271-f1ea-41ed-8369-c9beffb46129")
-		(effects
-			(font
-				(size 0.8 0.64)
-				(thickness 0.15)
+		(render_cache "JOLTIK" 0
+			(polygon
+				(pts
+					(xy 178.765261 115.648424) (xy 177.951749 115.648424) (xy 177.951749 116.023581) (xy 178.29604 116.023581)
+					(xy 178.29604 116.614527) (xy 178.136122 116.804578) (xy 178.136122 116.495275) (xy 177.70372 116.495275)
+					(xy 177.70372 117.1725) (xy 178.448722 117.1725) (xy 178.765261 116.785619)
+				)
 			)
-			(justify mirror)
+			(polygon
+				(pts
+					(xy 180.10652 116.89333) (xy 179.777525 117.1725) (xy 178.965021 117.1725) (xy 178.965021 116.75631)
+					(xy 179.437356 116.75631) (xy 179.635101 116.75631) (xy 179.635101 116.035305) (xy 179.437356 116.035305)
+					(xy 179.437356 116.75631) (xy 178.965021 116.75631) (xy 178.965021 115.928601) (xy 179.294932 115.648424)
+					(xy 180.10652 115.648424)
+				)
+			)
+			(polygon
+				(pts
+					(xy 181.318453 116.785619) (xy 180.789698 116.785619) (xy 180.789698 115.648424) (xy 180.313242 115.648424)
+					(xy 180.313242 117.1725) (xy 181.318453 117.1725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 182.385947 115.648424) (xy 181.29061 115.648424) (xy 181.29061 116.023581) (xy 181.601104 116.023581)
+					(xy 181.601104 117.1725) (xy 182.075545 117.1725) (xy 182.075545 116.023581) (xy 182.385947 116.023581)
+				)
+			)
+			(polygon
+				(pts
+					(xy 182.899956 115.648424) (xy 182.4235 115.648424) (xy 182.4235 117.1725) (xy 182.899956 117.1725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 184.249368 116.659315) (xy 183.962413 116.382252) (xy 184.249368 116.117462) (xy 184.249368 115.648424)
+					(xy 183.777948 115.648424) (xy 183.777948 116.116638) (xy 183.580203 116.278571) (xy 183.580203 115.648424)
+					(xy 183.107868 115.648424) (xy 183.107868 117.1725) (xy 183.580203 117.1725) (xy 183.580203 116.483918)
+					(xy 183.777948 116.664261) (xy 183.777948 117.1725) (xy 184.249368 117.1725)
+				)
+			)
 		)
 	)
 	(gr_text "FC"
@@ -25162,10 +25113,28 @@
 		(uuid "1cab00b7-9bd8-4f87-9f32-201487609633")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "FC" 0
+			(polygon
+				(pts
+					(xy 114.56727 82.461949) (xy 115.243518 82.461949) (xy 115.243518 83.478) (xy 114.92588 83.478)
+					(xy 114.92588 83.048132) (xy 114.752345 83.048132) (xy 114.752345 82.880093) (xy 114.92588 82.880093)
+					(xy 114.92588 82.712054) (xy 114.56727 82.712054)
+				)
+			)
+			(polygon
+				(pts
+					(xy 113.708757 83.034821) (xy 114.023036 83.034821) (xy 114.023036 83.208355) (xy 114.152118 83.208355)
+					(xy 114.152118 82.712054) (xy 114.023036 82.712054) (xy 114.023036 82.876735) (xy 113.708757 82.766703)
+					(xy 113.708757 82.461949) (xy 114.469756 82.461949) (xy 114.469756 83.478) (xy 113.708757 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "SEL"
@@ -25174,10 +25143,35 @@
 		(uuid "7a8d69a2-04a0-4cc8-9aff-6dbb046626e5")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "SEL" 0
+			(polygon
+				(pts
+					(xy 117.436204 82.868369) (xy 117.839266 82.868369) (xy 117.839266 82.712054) (xy 117.436204 82.712054)
+					(xy 117.436204 82.461949) (xy 117.934215 82.461949) (xy 118.154156 82.659664) (xy 118.154156 83.032501)
+					(xy 117.749751 83.032501) (xy 117.749751 83.220079) (xy 118.154156 83.220079) (xy 118.154156 83.478)
+					(xy 117.654801 83.478) (xy 117.436204 83.245908)
+				)
+			)
+			(polygon
+				(pts
+					(xy 116.631485 83.220079) (xy 116.990094 83.220079) (xy 116.990094 83.048132) (xy 116.832985 83.048132)
+					(xy 116.832985 82.880093) (xy 116.990094 82.880093) (xy 116.990094 82.712054) (xy 116.631485 82.712054)
+					(xy 116.631485 82.461949) (xy 117.307732 82.461949) (xy 117.307732 83.478) (xy 116.631485 83.478)
+				)
+			)
+			(polygon
+				(pts
+					(xy 115.847221 83.220079) (xy 116.199724 83.220079) (xy 116.199724 82.461949) (xy 116.517362 82.461949)
+					(xy 116.517362 83.478) (xy 115.847221 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25186,10 +25180,22 @@
 		(uuid "c0d8e712-672c-4a22-a4b4-f017bfb4f7d8")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 119.164157 82.931995) (xy 119.531682 82.931995) (xy 119.531682 83.090936) (xy 119.475689 83.090936)
+					(xy 119.475689 83.219713) (xy 119.636889 83.219713) (xy 119.636889 82.712054) (xy 119.475689 82.712054)
+					(xy 119.475689 82.840526) (xy 119.164157 82.712054) (xy 119.164157 82.461949) (xy 119.95178 82.461949)
+					(xy 119.95178 83.478) (xy 119.675785 83.478) (xy 119.475689 83.399414) (xy 119.475689 83.478) (xy 119.164157 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "L"
@@ -25198,10 +25204,20 @@
 		(uuid "9c935949-0183-424e-9c26-66d1f4fcc20b")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "L" 0
+			(polygon
+				(pts
+					(xy 121.741526 83.220079) (xy 122.09403 83.220079) (xy 122.09403 82.461949) (xy 122.411668 82.461949)
+					(xy 122.411668 83.478) (xy 121.741526 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "+5"
@@ -25210,10 +25226,29 @@
 		(uuid "c033e37c-dac5-4765-b99b-2fa50d1d756b")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "+5" 0
+			(polygon
+				(pts
+					(xy 124.729163 82.915264) (xy 124.986717 82.915264) (xy 124.986717 82.657344) (xy 125.192308 82.657344)
+					(xy 125.192308 82.915264) (xy 125.451205 82.915264) (xy 125.451205 83.122382) (xy 125.192308 83.122382)
+					(xy 125.192308 83.380302) (xy 124.986717 83.380302) (xy 124.986717 83.122382) (xy 124.729163 83.122382)
+				)
+			)
+			(polygon
+				(pts
+					(xy 123.812763 82.868369) (xy 124.25753 82.868369) (xy 124.2466 82.712054) (xy 123.812763 82.712054)
+					(xy 123.812763 82.461949) (xy 124.515023 82.461949) (xy 124.569672 83.048132) (xy 124.131806 83.048132)
+					(xy 124.131806 83.220079) (xy 124.569672 83.220079) (xy 124.569672 83.478) (xy 124.019759 83.478)
+					(xy 123.812763 83.292314)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25222,10 +25257,22 @@
 		(uuid "f49ebb4c-0eeb-47e9-983b-0ea842a41165")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 126.784157 82.931995) (xy 127.151682 82.931995) (xy 127.151682 83.090936) (xy 127.095689 83.090936)
+					(xy 127.095689 83.219713) (xy 127.256889 83.219713) (xy 127.256889 82.712054) (xy 127.095689 82.712054)
+					(xy 127.095689 82.840526) (xy 126.784157 82.712054) (xy 126.784157 82.461949) (xy 127.57178 82.461949)
+					(xy 127.57178 83.478) (xy 127.295785 83.478) (xy 127.095689 83.399414) (xy 127.095689 83.478) (xy 126.784157 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "R"
@@ -25234,10 +25281,23 @@
 		(uuid "fb00057a-a3e4-4203-a8f2-c8946f0381a6")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "R" 0
+			(polygon
+				(pts
+					(xy 130.096636 83.478) (xy 129.781745 83.478) (xy 129.781745 83.065412) (xy 129.649915 83.165796)
+					(xy 129.649915 83.478) (xy 129.335636 83.478) (xy 129.335636 83.172818) (xy 129.567911 82.992872)
+					(xy 129.335636 82.936818) (xy 129.335636 82.837778) (xy 129.649915 82.837778) (xy 129.781745 82.872583)
+					(xy 129.781745 82.712054) (xy 129.649915 82.712054) (xy 129.649915 82.837778) (xy 129.335636 82.837778)
+					(xy 129.335636 82.461949) (xy 130.096636 82.461949)
+				)
+			)
 		)
 	)
 	(gr_text "+5"
@@ -25246,10 +25306,29 @@
 		(uuid "ee12fafc-c8cd-4f37-a171-bedae655341b")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "+5" 0
+			(polygon
+				(pts
+					(xy 132.349163 82.915264) (xy 132.606717 82.915264) (xy 132.606717 82.657344) (xy 132.812308 82.657344)
+					(xy 132.812308 82.915264) (xy 133.071205 82.915264) (xy 133.071205 83.122382) (xy 132.812308 83.122382)
+					(xy 132.812308 83.380302) (xy 132.606717 83.380302) (xy 132.606717 83.122382) (xy 132.349163 83.122382)
+				)
+			)
+			(polygon
+				(pts
+					(xy 131.432763 82.868369) (xy 131.87753 82.868369) (xy 131.8666 82.712054) (xy 131.432763 82.712054)
+					(xy 131.432763 82.461949) (xy 132.135023 82.461949) (xy 132.189672 83.048132) (xy 131.751806 83.048132)
+					(xy 131.751806 83.220079) (xy 132.189672 83.220079) (xy 132.189672 83.478) (xy 131.639759 83.478)
+					(xy 131.432763 83.292314)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25258,10 +25337,22 @@
 		(uuid "57ad657c-2340-47b1-8c41-bb3025ec2cfa")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 134.404157 82.931995) (xy 134.771682 82.931995) (xy 134.771682 83.090936) (xy 134.715689 83.090936)
+					(xy 134.715689 83.219713) (xy 134.876889 83.219713) (xy 134.876889 82.712054) (xy 134.715689 82.712054)
+					(xy 134.715689 82.840526) (xy 134.404157 82.712054) (xy 134.404157 82.461949) (xy 135.19178 82.461949)
+					(xy 135.19178 83.478) (xy 134.915785 83.478) (xy 134.715689 83.399414) (xy 134.715689 83.478) (xy 134.404157 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "FL"
@@ -25270,10 +25361,27 @@
 		(uuid "5661f3c4-b41e-493d-9f4f-6ce4b2c71f48")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "FL" 0
+			(polygon
+				(pts
+					(xy 137.362301 82.461949) (xy 138.038549 82.461949) (xy 138.038549 83.478) (xy 137.720911 83.478)
+					(xy 137.720911 83.048132) (xy 137.547376 83.048132) (xy 137.547376 82.880093) (xy 137.720911 82.880093)
+					(xy 137.720911 82.712054) (xy 137.362301 82.712054)
+				)
+			)
+			(polygon
+				(pts
+					(xy 136.594646 83.220079) (xy 136.947149 83.220079) (xy 136.947149 82.461949) (xy 137.264787 82.461949)
+					(xy 137.264787 83.478) (xy 136.594646 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "+5"
@@ -25282,10 +25390,29 @@
 		(uuid "ed551f0d-6b6a-437e-af16-410f15e7591b")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "+5" 0
+			(polygon
+				(pts
+					(xy 139.969163 82.915264) (xy 140.226717 82.915264) (xy 140.226717 82.657344) (xy 140.432308 82.657344)
+					(xy 140.432308 82.915264) (xy 140.691205 82.915264) (xy 140.691205 83.122382) (xy 140.432308 83.122382)
+					(xy 140.432308 83.380302) (xy 140.226717 83.380302) (xy 140.226717 83.122382) (xy 139.969163 83.122382)
+				)
+			)
+			(polygon
+				(pts
+					(xy 139.052763 82.868369) (xy 139.49753 82.868369) (xy 139.4866 82.712054) (xy 139.052763 82.712054)
+					(xy 139.052763 82.461949) (xy 139.755023 82.461949) (xy 139.809672 83.048132) (xy 139.371806 83.048132)
+					(xy 139.371806 83.220079) (xy 139.809672 83.220079) (xy 139.809672 83.478) (xy 139.259759 83.478)
+					(xy 139.052763 83.292314)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25294,10 +25421,22 @@
 		(uuid "1362750c-186c-4053-aab3-49ef10c76eee")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 142.024157 82.931995) (xy 142.391682 82.931995) (xy 142.391682 83.090936) (xy 142.335689 83.090936)
+					(xy 142.335689 83.219713) (xy 142.496889 83.219713) (xy 142.496889 82.712054) (xy 142.335689 82.712054)
+					(xy 142.335689 82.840526) (xy 142.024157 82.712054) (xy 142.024157 82.461949) (xy 142.81178 82.461949)
+					(xy 142.81178 83.478) (xy 142.535785 83.478) (xy 142.335689 83.399414) (xy 142.335689 83.478) (xy 142.024157 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "FR"
@@ -25306,10 +25445,30 @@
 		(uuid "c6fe815c-1f44-47ab-8be7-fe13cf962c44")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "FR" 0
+			(polygon
+				(pts
+					(xy 145.04727 82.461949) (xy 145.723518 82.461949) (xy 145.723518 83.478) (xy 145.40588 83.478)
+					(xy 145.40588 83.048132) (xy 145.232345 83.048132) (xy 145.232345 82.880093) (xy 145.40588 82.880093)
+					(xy 145.40588 82.712054) (xy 145.04727 82.712054)
+				)
+			)
+			(polygon
+				(pts
+					(xy 144.949756 83.478) (xy 144.634866 83.478) (xy 144.634866 83.065412) (xy 144.503036 83.165796)
+					(xy 144.503036 83.478) (xy 144.188757 83.478) (xy 144.188757 83.172818) (xy 144.421032 82.992872)
+					(xy 144.188757 82.936818) (xy 144.188757 82.837778) (xy 144.503036 82.837778) (xy 144.634866 82.872583)
+					(xy 144.634866 82.712054) (xy 144.503036 82.712054) (xy 144.503036 82.837778) (xy 144.188757 82.837778)
+					(xy 144.188757 82.461949) (xy 144.949756 82.461949)
+				)
+			)
 		)
 	)
 	(gr_text "+5"
@@ -25318,10 +25477,29 @@
 		(uuid "f9891629-db52-4486-abef-36dcb492b827")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "+5" 0
+			(polygon
+				(pts
+					(xy 147.589163 82.915264) (xy 147.846717 82.915264) (xy 147.846717 82.657344) (xy 148.052308 82.657344)
+					(xy 148.052308 82.915264) (xy 148.311205 82.915264) (xy 148.311205 83.122382) (xy 148.052308 83.122382)
+					(xy 148.052308 83.380302) (xy 147.846717 83.380302) (xy 147.846717 83.122382) (xy 147.589163 83.122382)
+				)
+			)
+			(polygon
+				(pts
+					(xy 146.672763 82.868369) (xy 147.11753 82.868369) (xy 147.1066 82.712054) (xy 146.672763 82.712054)
+					(xy 146.672763 82.461949) (xy 147.375023 82.461949) (xy 147.429672 83.048132) (xy 146.991806 83.048132)
+					(xy 146.991806 83.220079) (xy 147.429672 83.220079) (xy 147.429672 83.478) (xy 146.879759 83.478)
+					(xy 146.672763 83.292314)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25330,10 +25508,196 @@
 		(uuid "886a17e8-0df7-4ee8-bc3b-d2baa79bcf5d")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 149.644157 82.931995) (xy 150.011682 82.931995) (xy 150.011682 83.090936) (xy 149.955689 83.090936)
+					(xy 149.955689 83.219713) (xy 150.116889 83.219713) (xy 150.116889 82.712054) (xy 149.955689 82.712054)
+					(xy 149.955689 82.840526) (xy 149.644157 82.712054) (xy 149.644157 82.461949) (xy 150.43178 82.461949)
+					(xy 150.43178 83.478) (xy 150.155785 83.478) (xy 149.955689 83.399414) (xy 149.955689 83.478) (xy 149.644157 83.478)
+				)
+			)
+		)
+	)
+	(gr_text "Design by: Danila Eliseev"
+		(at 152.517828 113.661559 0)
+		(layer "B.SilkS")
+		(uuid "a2cf4271-f1ea-41ed-8369-c9beffb46129")
+		(effects
+			(font
+				(face "a_Simpler")
+				(size 1 1)
+				(thickness 0.15)
+				(bold yes)
+			)
+			(justify mirror)
+		)
+		(render_cache "Design by: Danila Eliseev" 0
+			(polygon
+				(pts
+					(xy 161.897302 114.076559) (xy 161.136302 114.076559) (xy 161.136302 113.419728) (xy 161.450581 113.419728)
+					(xy 161.450581 113.818638) (xy 161.582411 113.818638) (xy 161.582411 113.295409) (xy 161.450581 113.419728)
+					(xy 161.136302 113.419728) (xy 161.136302 113.319833) (xy 161.447834 113.060508) (xy 161.897302 113.060508)
+				)
+			)
+			(polygon
+				(pts
+					(xy 160.327125 113.818638) (xy 160.685735 113.818638) (xy 160.685735 113.646691) (xy 160.528626 113.646691)
+					(xy 160.528626 113.478652) (xy 160.685735 113.478652) (xy 160.685735 113.310613) (xy 160.327125 113.310613)
+					(xy 160.327125 113.060508) (xy 161.003373 113.060508) (xy 161.003373 114.076559) (xy 160.327125 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 159.503233 113.466928) (xy 159.906295 113.466928) (xy 159.906295 113.310613) (xy 159.503233 113.310613)
+					(xy 159.503233 113.060508) (xy 160.001244 113.060508) (xy 160.221185 113.258223) (xy 160.221185 113.63106)
+					(xy 159.81678 113.63106) (xy 159.81678 113.818638) (xy 160.221185 113.818638) (xy 160.221185 114.076559)
+					(xy 159.721831 114.076559) (xy 159.503233 113.844467)
+				)
+			)
+			(polygon
+				(pts
+					(xy 159.057124 113.060508) (xy 159.374761 113.060508) (xy 159.374761 114.076559) (xy 159.057124 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 158.130894 113.530554) (xy 158.498418 113.530554) (xy 158.498418 113.689495) (xy 158.442425 113.689495)
+					(xy 158.442425 113.818272) (xy 158.603626 113.818272) (xy 158.603626 113.310613) (xy 158.442425 113.310613)
+					(xy 158.442425 113.439085) (xy 158.130894 113.310613) (xy 158.130894 113.060508) (xy 158.918516 113.060508)
+					(xy 158.918516 114.076559) (xy 158.642521 114.076559) (xy 158.442425 113.997973) (xy 158.442425 114.076559)
+					(xy 158.130894 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 157.186895 113.060508) (xy 157.500442 113.060508) (xy 157.500442 113.507228) (xy 157.770269 113.060508)
+					(xy 157.994301 113.060508) (xy 157.994301 114.076559) (xy 157.679411 114.076559) (xy 157.679411 113.617504)
+					(xy 157.500442 113.869563) (xy 157.500442 114.076559) (xy 157.186895 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 156.489765 114.076559) (xy 155.725346 114.076559) (xy 155.725346 113.818638) (xy 156.040297 113.818638)
+					(xy 156.174875 113.818638) (xy 156.174875 113.634967) (xy 156.040297 113.634967) (xy 156.040297 113.818638)
+					(xy 155.725346 113.818638) (xy 155.725346 113.657804) (xy 155.890698 113.546979) (xy 155.766335 113.470836)
+					(xy 156.040297 113.470836) (xy 156.174875 113.470836) (xy 156.174875 113.310613) (xy 156.040297 113.310613)
+					(xy 156.040297 113.470836) (xy 155.766335 113.470836) (xy 155.725346 113.44574) (xy 155.725346 113.060508)
+					(xy 156.489765 113.060508)
+				)
+			)
+			(polygon
+				(pts
+					(xy 154.823235 113.060508) (xy 155.136782 113.060508) (xy 155.136782 113.481949) (xy 155.308912 113.481949)
+					(xy 155.308912 113.060508) (xy 155.623863 113.060508) (xy 155.623863 113.513457) (xy 155.383406 113.727597)
+					(xy 155.383406 114.076559) (xy 155.064364 114.076559) (xy 155.064364 113.727597) (xy 154.823235 113.513457)
+				)
+			)
+			(polygon
+				(pts
+					(xy 154.42634 113.314521) (xy 154.720103 113.314521) (xy 154.720103 113.588073) (xy 154.42634 113.588073)
+				)
+			)
+			(polygon
+				(pts
+					(xy 154.42634 113.806914) (xy 154.720103 113.806914) (xy 154.720103 114.076559) (xy 154.42634 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 153.731775 114.076559) (xy 152.970775 114.076559) (xy 152.970775 113.419728) (xy 153.285055 113.419728)
+					(xy 153.285055 113.818638) (xy 153.416885 113.818638) (xy 153.416885 113.295409) (xy 153.285055 113.419728)
+					(xy 152.970775 113.419728) (xy 152.970775 113.319833) (xy 153.282307 113.060508) (xy 153.731775 113.060508)
+				)
+			)
+			(polygon
+				(pts
+					(xy 152.841937 113.398479) (xy 152.841937 114.076559) (xy 152.52839 114.076559) (xy 152.52839 113.68577)
+					(xy 152.393812 113.68577) (xy 152.393812 114.076559) (xy 152.080937 114.076559) (xy 152.080937 113.521639)
+					(xy 152.393812 113.521639) (xy 152.52839 113.521639) (xy 152.52839 113.448549) (xy 152.393812 113.272328)
+					(xy 152.393812 113.521639) (xy 152.080937 113.521639) (xy 152.080937 113.060508) (xy 152.567347 113.060508)
+				)
+			)
+			(polygon
+				(pts
+					(xy 151.136511 113.060508) (xy 151.450058 113.060508) (xy 151.450058 113.507228) (xy 151.719885 113.060508)
+					(xy 151.943917 113.060508) (xy 151.943917 114.076559) (xy 151.629027 114.076559) (xy 151.629027 113.617504)
+					(xy 151.450058 113.869563) (xy 151.450058 114.076559) (xy 151.136511 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 150.679594 113.060508) (xy 150.997232 113.060508) (xy 150.997232 114.076559) (xy 150.679594 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 149.870845 113.818638) (xy 150.223348 113.818638) (xy 150.223348 113.060508) (xy 150.540986 113.060508)
+					(xy 150.540986 114.076559) (xy 149.870845 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 149.781086 113.398479) (xy 149.781086 114.076559) (xy 149.467539 114.076559) (xy 149.467539 113.68577)
+					(xy 149.332961 113.68577) (xy 149.332961 114.076559) (xy 149.020086 114.076559) (xy 149.020086 113.521639)
+					(xy 149.332961 113.521639) (xy 149.467539 113.521639) (xy 149.467539 113.448549) (xy 149.332961 113.272328)
+					(xy 149.332961 113.521639) (xy 149.020086 113.521639) (xy 149.020086 113.060508) (xy 149.506496 113.060508)
+				)
+			)
+			(polygon
+				(pts
+					(xy 147.648968 113.818638) (xy 148.007577 113.818638) (xy 148.007577 113.646691) (xy 147.850468 113.646691)
+					(xy 147.850468 113.478652) (xy 148.007577 113.478652) (xy 148.007577 113.310613) (xy 147.648968 113.310613)
+					(xy 147.648968 113.060508) (xy 148.325215 113.060508) (xy 148.325215 114.076559) (xy 147.648968 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 146.864704 113.818638) (xy 147.217207 113.818638) (xy 147.217207 113.060508) (xy 147.534845 113.060508)
+					(xy 147.534845 114.076559) (xy 146.864704 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 146.453216 113.060508) (xy 146.770854 113.060508) (xy 146.770854 114.076559) (xy 146.453216 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 145.604838 113.466928) (xy 146.0079 113.466928) (xy 146.0079 113.310613) (xy 145.604838 113.310613)
+					(xy 145.604838 113.060508) (xy 146.102849 113.060508) (xy 146.32279 113.258223) (xy 146.32279 113.63106)
+					(xy 145.918385 113.63106) (xy 145.918385 113.818638) (xy 146.32279 113.818638) (xy 146.32279 114.076559)
+					(xy 145.823436 114.076559) (xy 145.604838 113.844467)
+				)
+			)
+			(polygon
+				(pts
+					(xy 144.800119 113.818638) (xy 145.158729 113.818638) (xy 145.158729 113.646691) (xy 145.001619 113.646691)
+					(xy 145.001619 113.478652) (xy 145.158729 113.478652) (xy 145.158729 113.310613) (xy 144.800119 113.310613)
+					(xy 144.800119 113.060508) (xy 145.476366 113.060508) (xy 145.476366 114.076559) (xy 144.800119 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 144.009749 113.818638) (xy 144.368359 113.818638) (xy 144.368359 113.646691) (xy 144.21125 113.646691)
+					(xy 144.21125 113.478652) (xy 144.368359 113.478652) (xy 144.368359 113.310613) (xy 144.009749 113.310613)
+					(xy 144.009749 113.060508) (xy 144.685997 113.060508) (xy 144.685997 114.076559) (xy 144.009749 114.076559)
+				)
+			)
+			(polygon
+				(pts
+					(xy 143.134627 113.060508) (xy 143.448907 113.060508) (xy 143.448907 113.688945) (xy 143.580737 113.853565)
+					(xy 143.580737 113.060508) (xy 143.895627 113.060508) (xy 143.895627 114.076559) (xy 143.39902 114.076559)
+					(xy 143.134627 113.766614)
+				)
+			)
 		)
 	)
 	(gr_text "L"
@@ -25342,10 +25706,20 @@
 		(uuid "56c8a995-eb7c-434f-9c4e-0df71c6a41c1")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "L" 0
+			(polygon
+				(pts
+					(xy 152.348526 83.220079) (xy 152.70103 83.220079) (xy 152.70103 82.461949) (xy 153.018668 82.461949)
+					(xy 153.018668 83.478) (xy 152.348526 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "3V3"
@@ -25354,10 +25728,37 @@
 		(uuid "d0340f19-adab-49a5-96c4-4bb7d6acfe9b")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "3V3" 0
+			(polygon
+				(pts
+					(xy 155.785874 82.939505) (xy 155.97101 82.873071) (xy 155.785874 82.712054) (xy 155.785874 82.461949)
+					(xy 156.522266 82.461949) (xy 156.522266 82.712054) (xy 156.06596 82.712054) (xy 156.247676 82.873193)
+					(xy 156.247676 83.00136) (xy 156.104917 83.040438) (xy 156.104917 83.220079) (xy 156.553041 83.220079)
+					(xy 156.553041 83.478) (xy 155.785874 83.478)
+				)
+			)
+			(polygon
+				(pts
+					(xy 154.862636 82.461949) (xy 155.176916 82.461949) (xy 155.176916 83.090386) (xy 155.308746 83.255006)
+					(xy 155.308746 82.461949) (xy 155.623636 82.461949) (xy 155.623636 83.478) (xy 155.127029 83.478)
+					(xy 154.862636 83.168055)
+				)
+			)
+			(polygon
+				(pts
+					(xy 153.989224 82.939505) (xy 154.17436 82.873071) (xy 153.989224 82.712054) (xy 153.989224 82.461949)
+					(xy 154.725616 82.461949) (xy 154.725616 82.712054) (xy 154.269309 82.712054) (xy 154.451026 82.873193)
+					(xy 154.451026 83.00136) (xy 154.308266 83.040438) (xy 154.308266 83.220079) (xy 154.756391 83.220079)
+					(xy 154.756391 83.478) (xy 153.989224 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25366,10 +25767,22 @@
 		(uuid "f585ca22-af9e-4b15-b8cb-ba23eb5ea0cb")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 157.391157 82.931995) (xy 157.758682 82.931995) (xy 157.758682 83.090936) (xy 157.702689 83.090936)
+					(xy 157.702689 83.219713) (xy 157.863889 83.219713) (xy 157.863889 82.712054) (xy 157.702689 82.712054)
+					(xy 157.702689 82.840526) (xy 157.391157 82.712054) (xy 157.391157 82.461949) (xy 158.17878 82.461949)
+					(xy 158.17878 83.478) (xy 157.902785 83.478) (xy 157.702689 83.399414) (xy 157.702689 83.478) (xy 157.391157 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "R"
@@ -25378,10 +25791,23 @@
 		(uuid "c8cf6c44-0b78-4840-92e9-a2c43ef2811d")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "R" 0
+			(polygon
+				(pts
+					(xy 160.703637 83.478) (xy 160.388746 83.478) (xy 160.388746 83.065412) (xy 160.256916 83.165796)
+					(xy 160.256916 83.478) (xy 159.942637 83.478) (xy 159.942637 83.172818) (xy 160.174912 82.992872)
+					(xy 159.942637 82.936818) (xy 159.942637 82.837778) (xy 160.256916 82.837778) (xy 160.388746 82.872583)
+					(xy 160.388746 82.712054) (xy 160.256916 82.712054) (xy 160.256916 82.837778) (xy 159.942637 82.837778)
+					(xy 159.942637 82.461949) (xy 160.703637 82.461949)
+				)
+			)
 		)
 	)
 	(gr_text "3V3"
@@ -25390,10 +25816,37 @@
 		(uuid "2f3e6743-3e09-44ba-a996-0ceaeecb163a")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "3V3" 0
+			(polygon
+				(pts
+					(xy 163.405874 82.939505) (xy 163.59101 82.873071) (xy 163.405874 82.712054) (xy 163.405874 82.461949)
+					(xy 164.142266 82.461949) (xy 164.142266 82.712054) (xy 163.68596 82.712054) (xy 163.867676 82.873193)
+					(xy 163.867676 83.00136) (xy 163.724917 83.040438) (xy 163.724917 83.220079) (xy 164.173041 83.220079)
+					(xy 164.173041 83.478) (xy 163.405874 83.478)
+				)
+			)
+			(polygon
+				(pts
+					(xy 162.482636 82.461949) (xy 162.796916 82.461949) (xy 162.796916 83.090386) (xy 162.928746 83.255006)
+					(xy 162.928746 82.461949) (xy 163.243636 82.461949) (xy 163.243636 83.478) (xy 162.747029 83.478)
+					(xy 162.482636 83.168055)
+				)
+			)
+			(polygon
+				(pts
+					(xy 161.609224 82.939505) (xy 161.79436 82.873071) (xy 161.609224 82.712054) (xy 161.609224 82.461949)
+					(xy 162.345616 82.461949) (xy 162.345616 82.712054) (xy 161.889309 82.712054) (xy 162.071026 82.873193)
+					(xy 162.071026 83.00136) (xy 161.928266 83.040438) (xy 161.928266 83.220079) (xy 162.376391 83.220079)
+					(xy 162.376391 83.478) (xy 161.609224 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25402,10 +25855,22 @@
 		(uuid "71dffddc-cfa2-443d-bcb9-f21831d0418a")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 165.011157 82.931995) (xy 165.378682 82.931995) (xy 165.378682 83.090936) (xy 165.322689 83.090936)
+					(xy 165.322689 83.219713) (xy 165.483889 83.219713) (xy 165.483889 82.712054) (xy 165.322689 82.712054)
+					(xy 165.322689 82.840526) (xy 165.011157 82.712054) (xy 165.011157 82.461949) (xy 165.79878 82.461949)
+					(xy 165.79878 83.478) (xy 165.522785 83.478) (xy 165.322689 83.399414) (xy 165.322689 83.478) (xy 165.011157 83.478)
+				)
+			)
 		)
 	)
 	(gr_text "NC"
@@ -25414,10 +25879,28 @@
 		(uuid "3b90f263-7d63-45e7-8551-9c606c11829f")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "NC" 0
+			(polygon
+				(pts
+					(xy 169.767574 82.334949) (xy 170.081121 82.334949) (xy 170.081121 82.781669) (xy 170.350948 82.334949)
+					(xy 170.57498 82.334949) (xy 170.57498 83.351) (xy 170.260089 83.351) (xy 170.260089 82.891945)
+					(xy 170.081121 83.144004) (xy 170.081121 83.351) (xy 169.767574 83.351)
+				)
+			)
+			(polygon
+				(pts
+					(xy 168.867295 82.907821) (xy 169.181574 82.907821) (xy 169.181574 83.081355) (xy 169.310656 83.081355)
+					(xy 169.310656 82.585054) (xy 169.181574 82.585054) (xy 169.181574 82.749735) (xy 168.867295 82.639703)
+					(xy 168.867295 82.334949) (xy 169.628294 82.334949) (xy 169.628294 83.351) (xy 168.867295 83.351)
+				)
+			)
 		)
 	)
 	(gr_text "ST"
@@ -25426,10 +25909,28 @@
 		(uuid "1ce231c9-d2d6-4b6f-a452-20284c80a6f3")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "ST" 0
+			(polygon
+				(pts
+					(xy 172.306047 82.741369) (xy 172.709109 82.741369) (xy 172.709109 82.585054) (xy 172.306047 82.585054)
+					(xy 172.306047 82.334949) (xy 172.804058 82.334949) (xy 173.023999 82.532664) (xy 173.023999 82.905501)
+					(xy 172.619594 82.905501) (xy 172.619594 83.093079) (xy 173.023999 83.093079) (xy 173.023999 83.351)
+					(xy 172.524644 83.351) (xy 172.306047 83.118908)
+				)
+			)
+			(polygon
+				(pts
+					(xy 171.478674 82.334949) (xy 172.208899 82.334949) (xy 172.208899 82.585054) (xy 172.001903 82.585054)
+					(xy 172.001903 83.351) (xy 171.685609 83.351) (xy 171.685609 82.585054) (xy 171.478674 82.585054)
+				)
+			)
 		)
 	)
 	(gr_text "G"
@@ -25438,10 +25939,22 @@
 		(uuid "4c295473-3a0c-4265-889e-c2d9087669e3")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "G" 0
+			(polygon
+				(pts
+					(xy 174.409157 82.804995) (xy 174.776682 82.804995) (xy 174.776682 82.963936) (xy 174.720689 82.963936)
+					(xy 174.720689 83.092713) (xy 174.881889 83.092713) (xy 174.881889 82.585054) (xy 174.720689 82.585054)
+					(xy 174.720689 82.713526) (xy 174.409157 82.585054) (xy 174.409157 82.334949) (xy 175.19678 82.334949)
+					(xy 175.19678 83.351) (xy 174.920785 83.351) (xy 174.720689 83.272414) (xy 174.720689 83.351) (xy 174.409157 83.351)
+				)
+			)
 		)
 	)
 	(gr_text "3V3"
@@ -25450,10 +25963,37 @@
 		(uuid "27752469-7a8e-42e6-900f-5c05eb08890b")
 		(effects
 			(font
-				(size 0.8 0.68)
+				(face "a_Simpler")
+				(size 1 1)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "3V3" 0
+			(polygon
+				(pts
+					(xy 177.883874 82.812505) (xy 178.06901 82.746071) (xy 177.883874 82.585054) (xy 177.883874 82.334949)
+					(xy 178.620266 82.334949) (xy 178.620266 82.585054) (xy 178.16396 82.585054) (xy 178.345676 82.746193)
+					(xy 178.345676 82.87436) (xy 178.202917 82.913438) (xy 178.202917 83.093079) (xy 178.651041 83.093079)
+					(xy 178.651041 83.351) (xy 177.883874 83.351)
+				)
+			)
+			(polygon
+				(pts
+					(xy 176.960636 82.334949) (xy 177.274916 82.334949) (xy 177.274916 82.963386) (xy 177.406746 83.128006)
+					(xy 177.406746 82.334949) (xy 177.721636 82.334949) (xy 177.721636 83.351) (xy 177.225029 83.351)
+					(xy 176.960636 83.041055)
+				)
+			)
+			(polygon
+				(pts
+					(xy 176.087224 82.812505) (xy 176.27236 82.746071) (xy 176.087224 82.585054) (xy 176.087224 82.334949)
+					(xy 176.823616 82.334949) (xy 176.823616 82.585054) (xy 176.367309 82.585054) (xy 176.549026 82.746193)
+					(xy 176.549026 82.87436) (xy 176.406266 82.913438) (xy 176.406266 83.093079) (xy 176.854391 83.093079)
+					(xy 176.854391 83.351) (xy 176.087224 83.351)
+				)
+			)
 		)
 	)
 	(gr_text "JOLTIK HEART"
@@ -25462,10 +26002,91 @@
 		(uuid "1e874647-36dc-4e2d-b91d-395f29c9d215")
 		(effects
 			(font
-				(size 0.85 0.72)
+				(face "a_Simpler")
+				(size 1.5 1.5)
 				(thickness 0.15)
+				(bold yes)
 			)
 			(justify mirror)
+		)
+		(render_cache "JOLTIK HEART" 0
+			(polygon
+				(pts
+					(xy 128.047622 117.448424) (xy 128.861134 117.448424) (xy 128.861134 117.823581) (xy 128.516843 117.823581)
+					(xy 128.516843 118.414527) (xy 128.676761 118.604578) (xy 128.676761 118.295275) (xy 129.109163 118.295275)
+					(xy 129.109163 118.9725) (xy 128.364161 118.9725) (xy 128.047622 118.585619)
+				)
+			)
+			(polygon
+				(pts
+					(xy 127.847862 117.728601) (xy 127.847862 118.9725) (xy 127.035358 118.9725) (xy 126.706363 118.69333)
+					(xy 126.706363 118.55631) (xy 127.177782 118.55631) (xy 127.375527 118.55631) (xy 127.375527 117.835305)
+					(xy 127.177782 117.835305) (xy 127.177782 118.55631) (xy 126.706363 118.55631) (xy 126.706363 117.448424)
+					(xy 127.517951 117.448424)
+				)
+			)
+			(polygon
+				(pts
+					(xy 125.49443 118.585619) (xy 126.023185 118.585619) (xy 126.023185 117.448424) (xy 126.499641 117.448424)
+					(xy 126.499641 118.9725) (xy 125.49443 118.9725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 124.426936 117.448424) (xy 125.522273 117.448424) (xy 125.522273 117.823581) (xy 125.211779 117.823581)
+					(xy 125.211779 118.9725) (xy 124.737338 118.9725) (xy 124.737338 117.823581) (xy 124.426936 117.823581)
+				)
+			)
+			(polygon
+				(pts
+					(xy 123.912927 117.448424) (xy 124.389383 117.448424) (xy 124.389383 118.9725) (xy 123.912927 118.9725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 122.563515 118.459315) (xy 122.85047 118.182252) (xy 122.563515 117.917462) (xy 122.563515 117.448424)
+					(xy 123.034935 117.448424) (xy 123.034935 117.916638) (xy 123.23268 118.078571) (xy 123.23268 117.448424)
+					(xy 123.705015 117.448424) (xy 123.705015 118.9725) (xy 123.23268 118.9725) (xy 123.23268 118.283918)
+					(xy 123.034935 118.464261) (xy 123.034935 118.9725) (xy 122.563515 118.9725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 120.380717 117.448424) (xy 120.857265 117.448424) (xy 120.857265 118.046331) (xy 121.050889 118.046331)
+					(xy 121.050889 117.448424) (xy 121.527346 117.448424) (xy 121.527346 118.9725) (xy 121.050889 118.9725)
+					(xy 121.050889 118.292527) (xy 120.857265 118.292527) (xy 120.857265 118.9725) (xy 120.380717 118.9725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 119.161823 118.585619) (xy 119.699737 118.585619) (xy 119.699737 118.327698) (xy 119.464074 118.327698)
+					(xy 119.464074 118.07564) (xy 119.699737 118.07564) (xy 119.699737 117.823581) (xy 119.161823 117.823581)
+					(xy 119.161823 117.448424) (xy 120.176194 117.448424) (xy 120.176194 118.9725) (xy 119.161823 118.9725)
+				)
+			)
+			(polygon
+				(pts
+					(xy 118.996776 117.955381) (xy 118.996776 118.9725) (xy 118.526456 118.9725) (xy 118.526456 118.386317)
+					(xy 118.324589 118.386317) (xy 118.324589 118.9725) (xy 117.855277 118.9725) (xy 117.855277 118.14012)
+					(xy 118.324589 118.14012) (xy 118.526456 118.14012) (xy 118.526456 118.030485) (xy 118.324589 117.766154)
+					(xy 118.324589 118.14012) (xy 117.855277 118.14012) (xy 117.855277 117.448424) (xy 118.584891 117.448424)
+				)
+			)
+			(polygon
+				(pts
+					(xy 117.649746 118.9725) (xy 117.177411 118.9725) (xy 117.177411 118.353619) (xy 116.979666 118.504194)
+					(xy 116.979666 118.9725) (xy 116.508247 118.9725) (xy 116.508247 118.514727) (xy 116.856659 118.244808)
+					(xy 116.508247 118.160728) (xy 116.508247 118.012167) (xy 116.979666 118.012167) (xy 117.177411 118.064374)
+					(xy 117.177411 117.823581) (xy 116.979666 117.823581) (xy 116.979666 118.012167) (xy 116.508247 118.012167)
+					(xy 116.508247 117.448424) (xy 117.649746 117.448424)
+				)
+			)
+			(polygon
+				(pts
+					(xy 115.278087 117.448424) (xy 116.373425 117.448424) (xy 116.373425 117.823581) (xy 116.062931 117.823581)
+					(xy 116.062931 118.9725) (xy 115.588489 118.9725) (xy 115.588489 117.823581) (xy 115.278087 117.823581)
+				)
+			)
 		)
 	)
 	(embedded_fonts no)
