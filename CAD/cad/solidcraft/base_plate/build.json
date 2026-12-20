@@ -1,0 +1,555 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "L",
+        "expression": "98 mm",
+        "comment": "Overall width, 90 to 110 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "W",
+        "expression": "87.328218 mm",
+        "comment": "Overall depth, 80 to 100 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "T",
+        "expression": "3 mm",
+        "comment": "Sheet thickness, 1 to 6 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "2.5 mm",
+        "comment": "Mounting hole diameter, 2 to 4 mm"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "L"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "W"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "T"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "BaseSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -49.0,
+            -43.664109199
+          ],
+          [
+            49.0,
+            -43.664109199
+          ]
+        ],
+        "ids": "ol1"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            49.0,
+            -43.664109199
+          ],
+          [
+            49.0,
+            13.630448801
+          ]
+        ],
+        "ids": "ol2"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            48.0,
+            14.630448801
+          ],
+          [
+            27.5,
+            14.630448801
+          ]
+        ],
+        "ids": "ol3"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            26.5,
+            15.630448801
+          ],
+          [
+            26.5,
+            39.664108801
+          ]
+        ],
+        "ids": "ol4"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            22.5,
+            43.664108801
+          ],
+          [
+            -22.5,
+            43.664108801
+          ]
+        ],
+        "ids": "ol5"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -26.5,
+            39.664108801
+          ],
+          [
+            -26.5,
+            15.630448801
+          ]
+        ],
+        "ids": "ol6"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -27.5,
+            14.630448801
+          ],
+          [
+            -48.0,
+            14.630448801
+          ]
+        ],
+        "ids": "ol7"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -49.0,
+            13.630448801
+          ],
+          [
+            -49.0,
+            -43.664109199
+          ]
+        ],
+        "ids": "ol8"
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          48.0,
+          13.630448801
+        ],
+        "start": [
+          49.0,
+          13.630448801
+        ],
+        "end": [
+          48.0,
+          14.630448801
+        ],
+        "clockwise": false,
+        "id": "oa1"
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          27.5,
+          15.630448801
+        ],
+        "start": [
+          27.5,
+          14.630448801
+        ],
+        "end": [
+          26.5,
+          15.630448801
+        ],
+        "clockwise": true,
+        "id": "oa2"
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          22.5,
+          39.664108801
+        ],
+        "start": [
+          26.5,
+          39.664108801
+        ],
+        "end": [
+          22.5,
+          43.664108801
+        ],
+        "clockwise": false,
+        "id": "oa3"
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -22.5,
+          39.664108801
+        ],
+        "start": [
+          -22.5,
+          43.664108801
+        ],
+        "end": [
+          -26.5,
+          39.664108801
+        ],
+        "clockwise": false,
+        "id": "oa4"
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -27.5,
+          15.630448801
+        ],
+        "start": [
+          -26.5,
+          15.630448801
+        ],
+        "end": [
+          -27.5,
+          14.630448801
+        ],
+        "clockwise": true,
+        "id": "oa5"
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -48.0,
+          13.630448801
+        ],
+        "start": [
+          -48.0,
+          14.630448801
+        ],
+        "end": [
+          -49.0,
+          13.630448801
+        ],
+        "clockwise": false,
+        "id": "oa6"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -47.1,
+          -41.768255199
+        ],
+        "p1": [
+          -38.9,
+          -28.568255199
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          38.9,
+          -41.768255199
+        ],
+        "p1": [
+          47.1,
+          -28.568255199
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -4.2,
+          28.464108801
+        ],
+        "p1": [
+          4.2,
+          41.864108801
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -16.0,
+            -41.768255199
+          ],
+          [
+            16.0,
+            -41.768255199
+          ],
+          [
+            18.0,
+            -39.768255199
+          ],
+          [
+            18.0,
+            -23.768255199
+          ],
+          [
+            16.0,
+            -21.768255199
+          ],
+          [
+            -16.0,
+            -21.768255199
+          ],
+          [
+            -18.0,
+            -23.768255199
+          ],
+          [
+            -18.0,
+            -39.768255199
+          ]
+        ],
+        "closed": true,
+        "ids": [
+          "ct1",
+          "ct2",
+          "ct3",
+          "ct4",
+          "ct5",
+          "ct6",
+          "ct7",
+          "ct8"
+        ]
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -35.0,
+          7.630448801
+        ],
+        "diameter": "hole_d",
+        "id": "h1"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -19.224879199
+        ],
+        "diameter": "hole_d",
+        "id": "h2"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -21.75,
+          15.472419801
+        ],
+        "diameter": "hole_d",
+        "id": "h3"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -21.75,
+          41.288476801
+        ],
+        "diameter": "hole_d",
+        "id": "h4"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -8.25,
+          15.472419801
+        ],
+        "diameter": "hole_d",
+        "id": "h5"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -8.25,
+          41.288476801
+        ],
+        "diameter": "hole_d",
+        "id": "h6"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          8.25,
+          15.472419801
+        ],
+        "diameter": "hole_d",
+        "id": "h7"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          8.25,
+          41.288476801
+        ],
+        "diameter": "hole_d",
+        "id": "h8"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          21.75,
+          15.472419801
+        ],
+        "diameter": "hole_d",
+        "id": "h9"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          21.75,
+          41.288476801
+        ],
+        "diameter": "hole_d",
+        "id": "h10"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          28.0,
+          -19.224879199
+        ],
+        "diameter": "hole_d",
+        "id": "h11"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          35.0,
+          7.630448801
+        ],
+        "diameter": "hole_d",
+        "id": "h12"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BaseSketch",
+        "distance": "T",
+        "name": "BasePlate",
+        "body_name": "base_plate"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "measure": true
+      }
+    },
+    {
+      "command": "inspect.holes",
+      "params": {
+        "body": "base_plate"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {
+        "sketch": "BaseSketch"
+      }
+    }
+  ]
+}

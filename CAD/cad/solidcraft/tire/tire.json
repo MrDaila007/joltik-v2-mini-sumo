@@ -1,0 +1,68 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tire_od",
+        "expression": "27 mm",
+        "comment": "Outer diameter. Measured 27.000 mm. Keep above tire_id + 2 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tire_id",
+        "expression": "19 mm",
+        "comment": "Inner diameter (stretch fit on 20 mm wheel barrel). Measured 19.000 mm. Keep below tire_od - 2 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tire_width",
+        "expression": "19 mm",
+        "comment": "Tire axial width, matching wheel barrel width. Measured 19.000 mm. Keep above 1 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "TireProfile"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [0, 0],
+        "diameter": "tire_od"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [0, 0],
+        "diameter": "tire_id"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "tire_width",
+        "name": "TireExtrude",
+        "body_name": "tire"
+      }
+    }
+  ]
+}

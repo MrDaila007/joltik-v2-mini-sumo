@@ -1,0 +1,179 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "13.5 mm",
+        "comment": "Overall X size of the measured body. Keep above 2*corner_r + notch_depth.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "35.072226115 mm",
+        "comment": "Overall Y size of the measured body. Keep above notch_y_high.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "10 mm",
+        "comment": "Measured solid thickness. The related DXF name says 2 mm; the solid is 10 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "corner_r",
+        "expression": "1 mm",
+        "comment": "Outer corner radius. Keep below half of width and of the end lands."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_r",
+        "expression": "2.5 mm",
+        "comment": "Inner notch corner radius. Keep below notch_depth and half the notch span."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_depth",
+        "expression": "4.2213158917 mm",
+        "comment": "Notch depth from the +X outer face."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_y_low",
+        "expression": "4.546226115 mm",
+        "comment": "Lower notch step, measured from the bottom edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_y_high",
+        "expression": "25.102226115 mm",
+        "comment": "Upper notch step, measured from the bottom edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "2.5 mm",
+        "comment": "Through-hole diameter. Two holes."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole1_x",
+        "expression": "2.5 mm",
+        "comment": "Lower hole centre from the left edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole1_y",
+        "expression": "4.216898177 mm",
+        "comment": "Lower hole centre from the bottom edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole2_from_right",
+        "expression": "4 mm",
+        "comment": "Upper hole centre from the right edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole2_from_top",
+        "expression": "4 mm",
+        "comment": "Upper hole centre from the top edge."
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "Profile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "closed": true,
+        "infer": true,
+        "points": [
+          ["-width/2", "-length/2"],
+          ["width/2", "-length/2"],
+          ["width/2", "-length/2+notch_y_low"],
+          ["width/2-notch_depth", "-length/2+notch_y_low"],
+          ["width/2-notch_depth", "-length/2+notch_y_high"],
+          ["width/2", "-length/2+notch_y_high"],
+          ["width/2", "length/2"],
+          ["-width/2", "length/2"]
+        ]
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": ["p1", "p2", "p7", "p8"],
+        "radius": "corner_r"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": ["p4", "p5"],
+        "radius": "notch_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": ["-width/2+hole1_x", "-length/2+hole1_y"],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": ["width/2-hole2_from_right", "length/2-hole2_from_top"],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "thickness",
+        "name": "WeightBoost",
+        "body_name": "weight_boost"
+      }
+    }
+  ]
+}

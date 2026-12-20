@@ -1,0 +1,166 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lip_d",
+        "expression": "22 mm",
+        "comment": "Outer retention lip diameter. Measured 22.000 mm. Keep above barrel_d.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "barrel_d",
+        "expression": "20 mm",
+        "comment": "Tire seat barrel diameter. Measured 20.000 mm. Keep above pocket_d + 1 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "22 mm",
+        "comment": "Total axial wheel width. Measured 22.000 mm. Keep above pocket_depth + 2*lip_w + 1 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lip_w",
+        "expression": "1.5 mm",
+        "comment": "Lip axial width including the 0.5 mm chamfer (1.0 mm flat + 0.5 mm bevel). Measured 1.500 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lip_chamfer",
+        "expression": "0.5 mm",
+        "comment": "45 deg outer bevel on both lips. Measured 0.500 mm. Keep below lip_w.",
+        "favorite": false
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pocket_d",
+        "expression": "17 mm",
+        "comment": "Inner motor pocket counterbore diameter. Measured 17.000 mm. Keep above bore_d + 2 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pocket_depth",
+        "expression": "10 mm",
+        "comment": "Inner motor pocket depth from inner end face. Measured 10.000 mm. Keep below width - set_screw_z - set_screw_d.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "3 mm",
+        "comment": "Motor shaft bore diameter. Measured 3.000 mm. Keep above 0.5 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "set_screw_d",
+        "expression": "2 mm",
+        "comment": "Radial set-screw hole diameter. Measured 2.000 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "set_screw_z",
+        "expression": "4.5298703253 mm",
+        "comment": "Radial set-screw hole centre from outer face (z = 0). Measured 4.529870 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "x_dir": [1, 0, 0],
+          "y_dir": [0, 0, 1]
+        },
+        "name": "WheelProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "closed": true,
+        "infer": true,
+        "points": [
+          ["bore_d/2", "0"],
+          ["lip_d/2", "0"],
+          ["lip_d/2", "lip_w"],
+          ["barrel_d/2", "lip_w"],
+          ["barrel_d/2", "width - lip_w"],
+          ["lip_d/2", "width - lip_w"],
+          ["lip_d/2", "width"],
+          ["pocket_d/2", "width"],
+          ["pocket_d/2", "width - pocket_depth"],
+          ["bore_d/2", "width - pocket_depth"]
+        ]
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "WheelProfile",
+        "axis": {"type": "world", "axis": "Z"},
+        "angle": "360 deg",
+        "name": "WheelBody",
+        "body_name": "wheel_disc"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": ["barrel_d/2 + 2", "0", "set_screw_z"],
+        "axis": [-1, 0, 0],
+        "diameter": "set_screw_d",
+        "height": "barrel_d/2 + 2",
+        "operation": "cut",
+        "targets": ["wheel_disc"],
+        "name": "SetScrewHole"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "wheel_disc",
+        "edges": [
+          [11, 0, 0],
+          [11, 0, 22]
+        ],
+        "distance": "lip_chamfer",
+        "tangent_chain": true,
+        "name": "LipChamfers"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2282 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overall_width",
+        "expression": "57.0 mm",
+        "comment": "Overall X span of the charger port bracket"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_back",
+        "expression": "31.044133 mm",
+        "comment": "Back face Y coordinate of the rear bar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bar_depth",
+        "expression": "6.135544 mm",
+        "comment": "Front-to-back depth of the rear bar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "total_height",
+        "expression": "9.0 mm",
+        "comment": "Overall Z height of the part"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "arm_thickness",
+        "expression": "5.0 mm",
+        "comment": "Z thickness of the side arms and upper bar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lower_bar_inset",
+        "expression": "1.5 mm",
+        "comment": "X inset of lower rear bar from each side"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fillet_r",
+        "expression": "1.5 mm",
+        "comment": "Main blend fillet radius (Fillet5)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_hole_x",
+        "expression": "2.0 mm",
+        "comment": "Left ear hole X offset from left side"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_hole_y",
+        "expression": "3.0 mm",
+        "comment": "Ear hole Y coordinate from front edge"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_hole_d",
+        "expression": "3.0 mm",
+        "comment": "Ear mounting hole diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_outer_r",
+        "expression": "3.0 mm",
+        "comment": "Ear inner-side outer arc radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "arm_inner_x",
+        "expression": "5.0 mm",
+        "comment": "Left arm straight inner wall X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "waist_outer_x",
+        "expression": "2.0 mm",
+        "comment": "Left arm waist outer straight wall X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "waist_r_conc",
+        "expression": "10.0 mm",
+        "comment": "Arm outer concave waist arc radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "inner_blend_r",
+        "expression": "2.0 mm",
+        "comment": "Inner corner blend radius to rear bar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "waist_y1",
+        "expression": "11.993888 mm",
+        "comment": "Lower waist arc center Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "waist_y2",
+        "expression": "17.527549 mm",
+        "comment": "Upper waist arc center Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "h1_x",
+        "expression": "7.102865 mm",
+        "comment": "Rear bar hole 1 X coordinate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "h2_x",
+        "expression": "20.0 mm",
+        "comment": "Rear bar hole 2 X coordinate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "h3_x",
+        "expression": "37.0 mm",
+        "comment": "Rear bar hole 3 X coordinate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "h4_x",
+        "expression": "50.998414 mm",
+        "comment": "Rear bar hole 4 X coordinate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bar_hole_y",
+        "expression": "28.544133 mm",
+        "comment": "Rear bar holes 1-3 Y coordinate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "h4_y",
+        "expression": "28.527549 mm",
+        "comment": "Rear bar hole 4 Y coordinate (shifted in source)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bar_hole_d",
+        "expression": "3.0 mm",
+        "comment": "Rear bar holes 1-3 diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "h4_d",
+        "expression": "3.033169 mm",
+        "comment": "Rear bar hole 4 diameter (oversize in source)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_h",
+        "expression": "3.0 mm",
+        "comment": "Nominal height of rear hex-nut bosses before fillet"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut1_x1",
+        "expression": "22.0 mm",
+        "comment": "Cutout 1 left wall X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut1_x2",
+        "expression": "35.0 mm",
+        "comment": "Cutout 1 right wall X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut1_z",
+        "expression": "3.0 mm",
+        "comment": "Cutout 1 floor Z"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut2_x1",
+        "expression": "38.6 mm",
+        "comment": "Cutout 2 left wall X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut2_x2",
+        "expression": "49.38183 mm",
+        "comment": "Cutout 2 right wall X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut2_z",
+        "expression": "3.5 mm",
+        "comment": "Cutout 2 floor Z"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_chamfer",
+        "expression": "0.5 mm",
+        "comment": "Bottom inner 45 deg chamfer on cutouts"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hex_af",
+        "expression": "5.5 mm",
+        "comment": "M3 hex nut pocket flat-to-flat distance"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hex_depth",
+        "expression": "2.0 mm",
+        "comment": "Hex nut pocket depth from bottom face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lower_bar_height",
+        "expression": "total_height - arm_thickness",
+        "comment": "Height of lower rear bar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_bar_front",
+        "expression": "y_back - bar_depth",
+        "comment": "Front face Y of the rear bar"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_r_x",
+        "expression": "overall_width - ear_hole_x",
+        "comment": "Right ear hole X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_r",
+        "expression": "bar_hole_y - y_bar_front",
+        "comment": "Outer radius of bosses 1-3 (tangent to bar front)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss4_r",
+        "expression": "h4_y - y_bar_front",
+        "comment": "Outer radius of boss 4 (tangent to bar front)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cx_waist_l",
+        "expression": "waist_outer_x - waist_r_conc",
+        "comment": "Left waist arc center X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "waist_dy",
+        "expression": "sqrt((waist_r_conc + fillet_r)^2 - (fillet_r - cx_waist_l)^2)",
+        "comment": "Y delta between waist and fillet centers"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tx_w_l",
+        "expression": "cx_waist_l + waist_r_conc / (waist_r_conc + fillet_r) * (fillet_r - cx_waist_l)",
+        "comment": "Left waist tangent point X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ty_w1",
+        "expression": "waist_y1 - waist_r_conc / (waist_r_conc + fillet_r) * waist_dy",
+        "comment": "Lower waist tangent point Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ty_w2",
+        "expression": "waist_y2 + waist_r_conc / (waist_r_conc + fillet_r) * waist_dy",
+        "comment": "Upper waist tangent point Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_f128",
+        "expression": "waist_y1 - waist_dy",
+        "comment": "Lower waist R1.5 center Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_f127",
+        "expression": "waist_y2 + waist_dy",
+        "comment": "Upper waist R1.5 center Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "r_inner_curve",
+        "expression": "waist_r_conc + arm_inner_x - waist_outer_x",
+        "comment": "Inner rear arc radius (concentric with waist)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cy_blend",
+        "expression": "y_bar_front - inner_blend_r",
+        "comment": "Inner R2 blend center Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "blend_dx",
+        "expression": "sqrt((r_inner_curve + inner_blend_r)^2 - (cy_blend - waist_y2)^2)",
+        "comment": "X delta to inner blend center"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cx_blend_l",
+        "expression": "cx_waist_l + blend_dx",
+        "comment": "Left inner blend center X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tx_b_l",
+        "expression": "cx_waist_l + r_inner_curve / (r_inner_curve + inner_blend_r) * blend_dx",
+        "comment": "Left inner blend tangent X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ty_b",
+        "expression": "waist_y2 + r_inner_curve / (r_inner_curve + inner_blend_r) * (cy_blend - waist_y2)",
+        "comment": "Inner blend tangent Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_fillet_dx",
+        "expression": "sqrt((boss_r + fillet_r)^2 - (bar_hole_y - y_back - fillet_r)^2)",
+        "comment": "X offset from hole 1-3 center to rear fillet tangent"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss4_fillet_dx",
+        "expression": "sqrt((boss4_r + fillet_r)^2 - (h4_y - y_back - fillet_r)^2)",
+        "comment": "X offset from hole 4 center to rear fillet tangent"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": "lower_bar_height",
+        "name": "upper_body_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "fillet_r",
+            0
+          ],
+          [
+            "ear_hole_x",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "ear_hole_x",
+          "ear_hole_y"
+        ],
+        "start": [
+          "ear_hole_x",
+          0
+        ],
+        "end": [
+          "arm_inner_x",
+          "ear_hole_y"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "arm_inner_x",
+            "ear_hole_y"
+          ],
+          [
+            "arm_inner_x",
+            "waist_y2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "cx_waist_l",
+          "waist_y2"
+        ],
+        "start": [
+          "arm_inner_x",
+          "waist_y2"
+        ],
+        "end": [
+          "tx_b_l",
+          "ty_b"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "cx_blend_l",
+          "cy_blend"
+        ],
+        "start": [
+          "tx_b_l",
+          "ty_b"
+        ],
+        "end": [
+          "cx_blend_l",
+          "y_bar_front"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cx_blend_l",
+            "y_bar_front"
+          ],
+          [
+            "overall_width - cx_blend_l",
+            "y_bar_front"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - cx_blend_l",
+          "cy_blend"
+        ],
+        "start": [
+          "overall_width - cx_blend_l",
+          "y_bar_front"
+        ],
+        "end": [
+          "overall_width - tx_b_l",
+          "ty_b"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - cx_waist_l",
+          "waist_y2"
+        ],
+        "start": [
+          "overall_width - tx_b_l",
+          "ty_b"
+        ],
+        "end": [
+          "overall_width - arm_inner_x",
+          "waist_y2"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - arm_inner_x",
+            "waist_y2"
+          ],
+          [
+            "overall_width - arm_inner_x",
+            "ear_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "ear_r_x",
+          "ear_hole_y"
+        ],
+        "start": [
+          "overall_width - arm_inner_x",
+          "ear_hole_y"
+        ],
+        "end": [
+          "ear_r_x",
+          0
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "ear_r_x",
+            0
+          ],
+          [
+            "overall_width - fillet_r",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - fillet_r",
+          "fillet_r"
+        ],
+        "start": [
+          "overall_width - fillet_r",
+          0
+        ],
+        "end": [
+          "overall_width",
+          "fillet_r"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width",
+            "fillet_r"
+          ],
+          [
+            "overall_width",
+            "y_f128"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - fillet_r",
+          "y_f128"
+        ],
+        "start": [
+          "overall_width",
+          "y_f128"
+        ],
+        "end": [
+          "overall_width - tx_w_l",
+          "ty_w1"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - cx_waist_l",
+          "waist_y1"
+        ],
+        "start": [
+          "overall_width - tx_w_l",
+          "ty_w1"
+        ],
+        "end": [
+          "overall_width - waist_outer_x",
+          "waist_y1"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - waist_outer_x",
+            "waist_y1"
+          ],
+          [
+            "overall_width - waist_outer_x",
+            "waist_y2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - cx_waist_l",
+          "waist_y2"
+        ],
+        "start": [
+          "overall_width - waist_outer_x",
+          "waist_y2"
+        ],
+        "end": [
+          "overall_width - tx_w_l",
+          "ty_w2"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - fillet_r",
+          "y_f127"
+        ],
+        "start": [
+          "overall_width - tx_w_l",
+          "ty_w2"
+        ],
+        "end": [
+          "overall_width",
+          "y_f127"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width",
+            "y_f127"
+          ],
+          [
+            "overall_width",
+            "y_back - fillet_r"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - fillet_r",
+          "y_back - fillet_r"
+        ],
+        "start": [
+          "overall_width",
+          "y_back - fillet_r"
+        ],
+        "end": [
+          "overall_width - fillet_r",
+          "y_back"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - fillet_r",
+            "y_back"
+          ],
+          [
+            "fillet_r",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "fillet_r",
+          "y_back - fillet_r"
+        ],
+        "start": [
+          "fillet_r",
+          "y_back"
+        ],
+        "end": [
+          0,
+          "y_back - fillet_r"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "y_back - fillet_r"
+          ],
+          [
+            0,
+            "y_f127"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "fillet_r",
+          "y_f127"
+        ],
+        "start": [
+          0,
+          "y_f127"
+        ],
+        "end": [
+          "tx_w_l",
+          "ty_w2"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "cx_waist_l",
+          "waist_y2"
+        ],
+        "start": [
+          "tx_w_l",
+          "ty_w2"
+        ],
+        "end": [
+          "waist_outer_x",
+          "waist_y2"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "waist_outer_x",
+            "waist_y2"
+          ],
+          [
+            "waist_outer_x",
+            "waist_y1"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "cx_waist_l",
+          "waist_y1"
+        ],
+        "start": [
+          "waist_outer_x",
+          "waist_y1"
+        ],
+        "end": [
+          "tx_w_l",
+          "ty_w1"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "fillet_r",
+          "y_f128"
+        ],
+        "start": [
+          "tx_w_l",
+          "ty_w1"
+        ],
+        "end": [
+          0,
+          "y_f128"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "y_f128"
+          ],
+          [
+            0,
+            "fillet_r"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "fillet_r",
+          "fillet_r"
+        ],
+        "start": [
+          0,
+          "fillet_r"
+        ],
+        "end": [
+          "fillet_r",
+          0
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "upper_body_sketch",
+        "distance": "arm_thickness",
+        "operation": "new",
+        "body_name": "charger_port",
+        "name": "upper_body"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 0,
+        "name": "lower_bar_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "lower_bar_inset",
+            "y_bar_front"
+          ],
+          [
+            "overall_width - lower_bar_inset",
+            "y_bar_front"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - lower_bar_inset",
+            "y_bar_front"
+          ],
+          [
+            "overall_width - lower_bar_inset",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - lower_bar_inset",
+            "y_back"
+          ],
+          [
+            "lower_bar_inset",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "lower_bar_inset",
+            "y_back"
+          ],
+          [
+            "lower_bar_inset",
+            "y_bar_front"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "lower_bar_sketch",
+        "distance": "lower_bar_height",
+        "operation": "join",
+        "name": "lower_rear_bar"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 0,
+        "name": "bosses_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x + boss_fillet_dx",
+            "y_back"
+          ],
+          [
+            "h1_x - boss_fillet_dx",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h1_x - boss_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h1_x - boss_fillet_dx",
+          "y_back"
+        ],
+        "end": [
+          "h1_x - boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h1_x",
+          "bar_hole_y"
+        ],
+        "start": [
+          "h1_x - boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "end": [
+          "h1_x + boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h1_x + boss_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h1_x + boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "end": [
+          "h1_x + boss_fillet_dx",
+          "y_back"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x + boss_fillet_dx",
+            "y_back"
+          ],
+          [
+            "h2_x - boss_fillet_dx",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h2_x - boss_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h2_x - boss_fillet_dx",
+          "y_back"
+        ],
+        "end": [
+          "h2_x - boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h2_x",
+          "bar_hole_y"
+        ],
+        "start": [
+          "h2_x - boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "end": [
+          "h2_x + boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h2_x + boss_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h2_x + boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "end": [
+          "h2_x + boss_fillet_dx",
+          "y_back"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x + boss_fillet_dx",
+            "y_back"
+          ],
+          [
+            "h3_x - boss_fillet_dx",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h3_x - boss_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h3_x - boss_fillet_dx",
+          "y_back"
+        ],
+        "end": [
+          "h3_x - boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h3_x",
+          "bar_hole_y"
+        ],
+        "start": [
+          "h3_x - boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "end": [
+          "h3_x + boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h3_x + boss_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h3_x + boss_r / (boss_r + fillet_r) * boss_fillet_dx",
+          "bar_hole_y + boss_r / (boss_r + fillet_r) * (y_back + fillet_r - bar_hole_y)"
+        ],
+        "end": [
+          "h3_x + boss_fillet_dx",
+          "y_back"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x + boss4_fillet_dx",
+            "y_back"
+          ],
+          [
+            "h4_x - boss4_fillet_dx",
+            "y_back"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h4_x - boss4_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h4_x - boss4_fillet_dx",
+          "y_back"
+        ],
+        "end": [
+          "h4_x - boss4_r / (boss4_r + fillet_r) * boss4_fillet_dx",
+          "h4_y + boss4_r / (boss4_r + fillet_r) * (y_back + fillet_r - h4_y)"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h4_x",
+          "h4_y"
+        ],
+        "start": [
+          "h4_x - boss4_r / (boss4_r + fillet_r) * boss4_fillet_dx",
+          "h4_y + boss4_r / (boss4_r + fillet_r) * (y_back + fillet_r - h4_y)"
+        ],
+        "end": [
+          "h4_x + boss4_r / (boss4_r + fillet_r) * boss4_fillet_dx",
+          "h4_y + boss4_r / (boss4_r + fillet_r) * (y_back + fillet_r - h4_y)"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "h4_x + boss4_fillet_dx",
+          "y_back + fillet_r"
+        ],
+        "start": [
+          "h4_x + boss4_r / (boss4_r + fillet_r) * boss4_fillet_dx",
+          "h4_y + boss4_r / (boss4_r + fillet_r) * (y_back + fillet_r - h4_y)"
+        ],
+        "end": [
+          "h4_x + boss4_fillet_dx",
+          "y_back"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "bosses_sketch",
+        "distance": "boss_h + fillet_r",
+        "operation": "join",
+        "name": "rear_bosses"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "offset": 0,
+        "name": "boss_top_fillet_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "y_back",
+            "boss_h + fillet_r"
+          ],
+          [
+            "y_back + boss_r",
+            "boss_h + fillet_r"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "y_back + boss_r",
+            "boss_h + fillet_r"
+          ],
+          [
+            "y_back + boss_r",
+            "boss_h"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "y_back + boss_r",
+            "boss_h"
+          ],
+          [
+            "y_back + fillet_r",
+            "boss_h"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "y_back + fillet_r",
+          "boss_h + fillet_r"
+        ],
+        "start": [
+          "y_back + fillet_r",
+          "boss_h"
+        ],
+        "end": [
+          "y_back",
+          "boss_h + fillet_r"
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "boss_top_fillet_sketch",
+        "distance": "overall_width",
+        "operation": "cut",
+        "name": "boss_top_fillet_cut"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "edges": [
+          [
+            1.5,
+            27.976360999999997,
+            4.0
+          ],
+          [
+            55.5,
+            27.976360999999997,
+            4.0
+          ]
+        ],
+        "radius": "fillet_r",
+        "tangent_chain": false,
+        "body": "charger_port",
+        "name": "under_arm_fillets"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "edges": [
+          [
+            28.5,
+            31.044133,
+            0.0
+          ]
+        ],
+        "radius": "fillet_r",
+        "tangent_chain": true,
+        "body": "charger_port",
+        "name": "bottom_back_fillet"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": "y_bar_front",
+        "name": "bot_side_fillets_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "lower_bar_inset",
+            0
+          ],
+          [
+            "lower_bar_inset + fillet_r",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "lower_bar_inset + fillet_r",
+          "-fillet_r"
+        ],
+        "start": [
+          "lower_bar_inset + fillet_r",
+          0
+        ],
+        "end": [
+          "lower_bar_inset",
+          "-fillet_r"
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "lower_bar_inset",
+            "-fillet_r"
+          ],
+          [
+            "lower_bar_inset",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - lower_bar_inset - fillet_r",
+            0
+          ],
+          [
+            "overall_width - lower_bar_inset",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "overall_width - lower_bar_inset",
+            0
+          ],
+          [
+            "overall_width - lower_bar_inset",
+            "-fillet_r"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "overall_width - lower_bar_inset - fillet_r",
+          "-fillet_r"
+        ],
+        "start": [
+          "overall_width - lower_bar_inset",
+          "-fillet_r"
+        ],
+        "end": [
+          "overall_width - lower_bar_inset - fillet_r",
+          0
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "bot_side_fillets_sketch",
+        "distance": "bar_depth",
+        "operation": "cut",
+        "name": "bottom_side_fillets"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": "y_bar_front",
+        "name": "cutouts_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut1_x1",
+            "-(total_height + 0.5)"
+          ],
+          [
+            "cut1_x2",
+            "-(total_height + 0.5)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut1_x2",
+            "-(total_height + 0.5)"
+          ],
+          [
+            "cut1_x2",
+            "-(cut1_z + cut_chamfer)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut1_x2",
+            "-(cut1_z + cut_chamfer)"
+          ],
+          [
+            "cut1_x2 - cut_chamfer",
+            "-cut1_z"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut1_x2 - cut_chamfer",
+            "-cut1_z"
+          ],
+          [
+            "cut1_x1 + cut_chamfer",
+            "-cut1_z"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut1_x1 + cut_chamfer",
+            "-cut1_z"
+          ],
+          [
+            "cut1_x1",
+            "-(cut1_z + cut_chamfer)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut1_x1",
+            "-(cut1_z + cut_chamfer)"
+          ],
+          [
+            "cut1_x1",
+            "-(total_height + 0.5)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut2_x1",
+            "-(total_height + 0.5)"
+          ],
+          [
+            "cut2_x2",
+            "-(total_height + 0.5)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut2_x2",
+            "-(total_height + 0.5)"
+          ],
+          [
+            "cut2_x2",
+            "-(cut2_z + cut_chamfer)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut2_x2",
+            "-(cut2_z + cut_chamfer)"
+          ],
+          [
+            "cut2_x2 - cut_chamfer",
+            "-cut2_z"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut2_x2 - cut_chamfer",
+            "-cut2_z"
+          ],
+          [
+            "cut2_x1 + cut_chamfer",
+            "-cut2_z"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut2_x1 + cut_chamfer",
+            "-cut2_z"
+          ],
+          [
+            "cut2_x1",
+            "-(cut2_z + cut_chamfer)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "cut2_x1",
+            "-(cut2_z + cut_chamfer)"
+          ],
+          [
+            "cut2_x1",
+            "-(total_height + 0.5)"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "cutouts_sketch",
+        "distance": "bar_depth + boss_r + 1",
+        "operation": "cut",
+        "name": "top_cutouts"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": "total_height",
+        "name": "holes_sketch"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "ear_hole_x",
+          "ear_hole_y"
+        ],
+        "radius": "(ear_hole_d) / 2"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "h1_x",
+          "bar_hole_y"
+        ],
+        "radius": "(bar_hole_d) / 2"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "h2_x",
+          "bar_hole_y"
+        ],
+        "radius": "(bar_hole_d) / 2"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "h3_x",
+          "bar_hole_y"
+        ],
+        "radius": "(bar_hole_d) / 2"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "h4_x",
+          "h4_y"
+        ],
+        "radius": "(h4_d) / 2"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "ear_r_x",
+          "ear_hole_y"
+        ],
+        "radius": "(ear_hole_d) / 2"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "holes_sketch",
+        "distance": "total_height",
+        "direction": "negative",
+        "operation": "cut",
+        "name": "mounting_holes"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 0,
+        "name": "hex_pockets_sketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x + hex_af / sqrt(3)",
+            "bar_hole_y"
+          ],
+          [
+            "h1_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ],
+          [
+            "h1_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ],
+          [
+            "h1_x - hex_af / sqrt(3)",
+            "bar_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x - hex_af / sqrt(3)",
+            "bar_hole_y"
+          ],
+          [
+            "h1_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ],
+          [
+            "h1_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h1_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ],
+          [
+            "h1_x + hex_af / sqrt(3)",
+            "bar_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x + hex_af / sqrt(3)",
+            "bar_hole_y"
+          ],
+          [
+            "h2_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ],
+          [
+            "h2_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ],
+          [
+            "h2_x - hex_af / sqrt(3)",
+            "bar_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x - hex_af / sqrt(3)",
+            "bar_hole_y"
+          ],
+          [
+            "h2_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ],
+          [
+            "h2_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h2_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ],
+          [
+            "h2_x + hex_af / sqrt(3)",
+            "bar_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x + hex_af / sqrt(3)",
+            "bar_hole_y"
+          ],
+          [
+            "h3_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ],
+          [
+            "h3_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y + hex_af / 2"
+          ],
+          [
+            "h3_x - hex_af / sqrt(3)",
+            "bar_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x - hex_af / sqrt(3)",
+            "bar_hole_y"
+          ],
+          [
+            "h3_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x - hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ],
+          [
+            "h3_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h3_x + hex_af / (2 * sqrt(3))",
+            "bar_hole_y - hex_af / 2"
+          ],
+          [
+            "h3_x + hex_af / sqrt(3)",
+            "bar_hole_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x + hex_af / sqrt(3)",
+            "h4_y"
+          ],
+          [
+            "h4_x + hex_af / (2 * sqrt(3))",
+            "h4_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x + hex_af / (2 * sqrt(3))",
+            "h4_y + hex_af / 2"
+          ],
+          [
+            "h4_x - hex_af / (2 * sqrt(3))",
+            "h4_y + hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x - hex_af / (2 * sqrt(3))",
+            "h4_y + hex_af / 2"
+          ],
+          [
+            "h4_x - hex_af / sqrt(3)",
+            "h4_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x - hex_af / sqrt(3)",
+            "h4_y"
+          ],
+          [
+            "h4_x - hex_af / (2 * sqrt(3))",
+            "h4_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x - hex_af / (2 * sqrt(3))",
+            "h4_y - hex_af / 2"
+          ],
+          [
+            "h4_x + hex_af / (2 * sqrt(3))",
+            "h4_y - hex_af / 2"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "h4_x + hex_af / (2 * sqrt(3))",
+            "h4_y - hex_af / 2"
+          ],
+          [
+            "h4_x + hex_af / sqrt(3)",
+            "h4_y"
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "hex_pockets_sketch",
+        "distance": "hex_depth",
+        "operation": "cut",
+        "name": "hex_nut_pockets"
+      }
+    }
+  ]
+}

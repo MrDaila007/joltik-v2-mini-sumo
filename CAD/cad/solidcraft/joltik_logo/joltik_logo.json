@@ -1,0 +1,750 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "plate_width",
+      "expression": "98.0 mm",
+      "comment": "Overall width matching front plate"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "plate_height",
+      "expression": "15.0 mm",
+      "comment": "Overall nameplate height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "thickness",
+      "expression": "1.0 mm",
+      "comment": "Total plate thickness along Z"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pocket_depth",
+      "expression": "0.5 mm",
+      "comment": "Recessed depth of JOLTIK 2.0 lettering"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "text_scale",
+      "expression": "1.0",
+      "unit": "",
+      "comment": "Logo scale multiplier about plate centre"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "plate_outline"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          98.0,
+          0
+        ],
+        [
+          98.0,
+          15.0
+        ],
+        [
+          0,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "connect": true,
+      "infer": true,
+      "ids": [
+        "edge_bottom",
+        "edge_right",
+        "edge_top",
+        "edge_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.dimension",
+    "params": {
+      "entities": [
+        "edge_bottom"
+      ],
+      "type": "length",
+      "value": "plate_width"
+    }
+  },
+  {
+    "command": "sketch.dimension",
+    "params": {
+      "entities": [
+        "edge_right"
+      ],
+      "type": "length",
+      "value": "plate_height"
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "name": "plate_base",
+      "sketch": "plate_outline",
+      "distance": "thickness",
+      "direction": "positive",
+      "operation": "new",
+      "body_name": "joltik_logo"
+    }
+  },
+  {
+    "command": "construct.plane.offset",
+    "params": {
+      "base": "XY",
+      "offset": "thickness",
+      "name": "front_face"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "front_face",
+      "name": "letter_pockets"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 - text_scale * 23.3157894737 mm",
+          "plate_height / 2 - text_scale * 1.9769736842 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 23.3157894737 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 27.6726973684 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 27.6726973684 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 25.8421052632 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 25.8421052632 mm",
+          "plate_height / 2 - text_scale * 1.0460526316 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 26.5789473684 mm",
+          "plate_height / 2 - text_scale * 2.0460526316 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 26.5789473684 mm",
+          "plate_height / 2 - text_scale * 0.4210526316 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 28.8947368421 mm",
+          "plate_height / 2 - text_scale * 0.4210526316 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 28.8947368421 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 24.9868421053 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "J_0",
+        "J_1",
+        "J_2",
+        "J_3",
+        "J_4",
+        "J_5",
+        "J_6",
+        "J_7",
+        "J_8",
+        "J_9",
+        "J_10"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 - text_scale * 18.6842105263 mm",
+          "plate_height / 2 - text_scale * 1.7894736842 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 19.7368421053 mm",
+          "plate_height / 2 - text_scale * 1.7894736842 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 19.7368421053 mm",
+          "plate_height / 2 - text_scale * 0.1447368421 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 22.2631578947 mm",
+          "plate_height / 2 - text_scale * 0.1447368421 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 22.2631578947 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 17.9177631579 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 16.1578947368 mm",
+          "plate_height / 2 - text_scale * 2.5312500000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 16.1578947368 mm",
+          "plate_height / 2 - text_scale * 0.1447368421 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 18.6842105263 mm",
+          "plate_height / 2 - text_scale * 0.1447368421 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "O_bottom_0",
+        "O_bottom_1",
+        "O_bottom_2",
+        "O_bottom_3",
+        "O_bottom_4",
+        "O_bottom_5",
+        "O_bottom_6",
+        "O_bottom_7",
+        "O_bottom_8"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 - text_scale * 18.6842105263 mm",
+          "plate_height / 2 + text_scale * 0.3552631579 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 16.1578947368 mm",
+          "plate_height / 2 + text_scale * 0.3552631579 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 16.1578947368 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 20.5032894737 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 22.2631578947 mm",
+          "plate_height / 2 + text_scale * 2.5312500000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 22.2631578947 mm",
+          "plate_height / 2 + text_scale * 0.3552631579 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 19.7368421053 mm",
+          "plate_height / 2 + text_scale * 0.3552631579 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 19.7368421053 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 18.6842105263 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "O_top_0",
+        "O_top_1",
+        "O_top_2",
+        "O_top_3",
+        "O_top_4",
+        "O_top_5",
+        "O_top_6",
+        "O_top_7",
+        "O_top_8"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 - text_scale * 9.7927631579 mm",
+          "plate_height / 2 - text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 12.5789473684 mm",
+          "plate_height / 2 - text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 12.5789473684 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 15.1052631579 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 15.1052631579 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 9.7927631579 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "L_0",
+        "L_1",
+        "L_2",
+        "L_3",
+        "L_4",
+        "L_5"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 - text_scale * 5.2105263158 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 3.5723684211 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 3.5723684211 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 9.3750000000 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 9.3750000000 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 7.7368421053 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 7.7368421053 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 5.2105263158 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "T_0",
+        "T_1",
+        "T_2",
+        "T_3",
+        "T_4",
+        "T_5",
+        "T_6",
+        "T_7"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 - text_scale * 0.2631578947 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 2.7894736842 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 2.7894736842 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 - text_scale * 0.2631578947 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "I_0",
+        "I_1",
+        "I_2",
+        "I_3"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 + text_scale * 3.3157894737 mm",
+          "plate_height / 2 + text_scale * 0.6677631579 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 3.3157894737 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 0.7894736842 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 0.7894736842 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 3.3157894737 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 3.3157894737 mm",
+          "plate_height / 2 - text_scale * 0.3618421053 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 4.3684210526 mm",
+          "plate_height / 2 - text_scale * 1.3174342105 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 4.3684210526 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 6.8947368421 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 6.8947368421 mm",
+          "plate_height / 2 - text_scale * 1.2993421053 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 5.3717105263 mm",
+          "plate_height / 2 + text_scale * 0.1463815789 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 6.8947368421 mm",
+          "plate_height / 2 + text_scale * 1.5361842105 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 6.8947368421 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 4.3684210526 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 4.3684210526 mm",
+          "plate_height / 2 + text_scale * 1.5213815789 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "K_0",
+        "K_1",
+        "K_2",
+        "K_3",
+        "K_4",
+        "K_5",
+        "K_6",
+        "K_7",
+        "K_8",
+        "K_9",
+        "K_10",
+        "K_11",
+        "K_12",
+        "K_13",
+        "K_14"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 + text_scale * 14.4736842105 mm",
+          "plate_height / 2 - text_scale * 1.7894736842 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 14.4736842105 mm",
+          "plate_height / 2 - text_scale * 0.6315789474 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 16.5263157895 mm",
+          "plate_height / 2 - text_scale * 0.6315789474 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 18.0526315789 mm",
+          "plate_height / 2 + text_scale * 1.0164473684 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 18.0526315789 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 11.9473684211 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 11.9473684211 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 15.5263157895 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 15.5263157895 mm",
+          "plate_height / 2 + text_scale * 0.7368421053 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 13.4967105263 mm",
+          "plate_height / 2 + text_scale * 0.7368421053 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 11.9473684211 mm",
+          "plate_height / 2 - text_scale * 0.6315789474 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 11.9473684211 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 18.0526315789 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 18.0526315789 mm",
+          "plate_height / 2 - text_scale * 1.7894736842 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "digit_2_0",
+        "digit_2_1",
+        "digit_2_2",
+        "digit_2_3",
+        "digit_2_4",
+        "digit_2_5",
+        "digit_2_6",
+        "digit_2_7",
+        "digit_2_8",
+        "digit_2_9",
+        "digit_2_10",
+        "digit_2_11",
+        "digit_2_12",
+        "digit_2_13"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 + text_scale * 21.4210526316 mm",
+          "plate_height / 2 - text_scale * 1.7894736842 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 19.1052631579 mm",
+          "plate_height / 2 - text_scale * 1.7894736842 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 19.1052631579 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 21.4210526316 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "dot_0",
+        "dot_1",
+        "dot_2",
+        "dot_3"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 + text_scale * 26.1578947368 mm",
+          "plate_height / 2 - text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 25.1052631579 mm",
+          "plate_height / 2 - text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 25.1052631579 mm",
+          "plate_height / 2 - text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 22.5789473684 mm",
+          "plate_height / 2 - text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 22.5789473684 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 28.6842105263 mm",
+          "plate_height / 2 - text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 28.6842105263 mm",
+          "plate_height / 2 - text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 26.1578947368 mm",
+          "plate_height / 2 - text_scale * 0.2500000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "digit_0_bottom_0",
+        "digit_0_bottom_1",
+        "digit_0_bottom_2",
+        "digit_0_bottom_3",
+        "digit_0_bottom_4",
+        "digit_0_bottom_5",
+        "digit_0_bottom_6",
+        "digit_0_bottom_7"
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "plate_width / 2 + text_scale * 26.1578947368 mm",
+          "plate_height / 2 + text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 28.6842105263 mm",
+          "plate_height / 2 + text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 28.6842105263 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 22.5789473684 mm",
+          "plate_height / 2 + text_scale * 4.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 22.5789473684 mm",
+          "plate_height / 2 + text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 25.1052631579 mm",
+          "plate_height / 2 + text_scale * 0.2500000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 25.1052631579 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ],
+        [
+          "plate_width / 2 + text_scale * 26.1578947368 mm",
+          "plate_height / 2 + text_scale * 2.0000000000 mm"
+        ]
+      ],
+      "closed": true,
+      "connect": false,
+      "ids": [
+        "digit_0_top_0",
+        "digit_0_top_1",
+        "digit_0_top_2",
+        "digit_0_top_3",
+        "digit_0_top_4",
+        "digit_0_top_5",
+        "digit_0_top_6",
+        "digit_0_top_7"
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "name": "pocket_cut",
+      "sketch": "letter_pockets",
+      "distance": "pocket_depth",
+      "direction": "negative",
+      "operation": "cut",
+      "targets": [
+        "joltik_logo"
+      ]
+    }
+  }
+]

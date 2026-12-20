@@ -1,0 +1,784 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "20.0 mm",
+        "comment": "Extrusion width along the motor axis"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth",
+        "expression": "30.567321792812436 mm",
+        "comment": "Overall span across the flanges"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "15.0 mm",
+        "comment": "Overall height"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_t",
+        "expression": "3.0 mm",
+        "comment": "Mounting flange thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "axis_z",
+        "expression": "6.0 mm",
+        "comment": "Cradle axis height above the mounting face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_r",
+        "expression": "8.066666666666666 mm",
+        "comment": "Motor bore radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall",
+        "expression": "2.95 mm",
+        "comment": "Cradle wall thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "center_gap",
+        "expression": "0.633333333333333 mm",
+        "comment": "Distance between the two cradle centres"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ceiling_z",
+        "expression": "12.05 mm",
+        "comment": "Inner ceiling height"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "2.5 mm",
+        "comment": "Mounting hole diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_inset_x",
+        "expression": "3.25 mm",
+        "comment": "Hole inset from each X side"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_inset_y",
+        "expression": "2.375633043443 mm",
+        "comment": "Hole inset from each Y end"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fillet_r",
+        "expression": "1.0 mm",
+        "comment": "Profile and edge fillet radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_fillet_r",
+        "expression": "0.2 mm",
+        "comment": "Top hole-edge fillet radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_r",
+        "expression": "bore_r + wall",
+        "comment": "Outer cradle radius"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "BracketProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            10.208564297580685,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          15.600327563072884,
+          6.0
+        ],
+        "start": [
+          10.208564297580685,
+          0.0
+        ],
+        "end": [
+          10.264729085759294,
+          12.05
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            10.264729085759294,
+            12.05
+          ],
+          [
+            20.302592707053144,
+            12.05
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          14.966994229739552,
+          6.0
+        ],
+        "start": [
+          20.302592707053144,
+          12.05
+        ],
+        "end": [
+          20.35875749523175,
+          0.0
+        ],
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            20.35875749523175,
+            0.0
+          ],
+          [
+            30.567321792812436,
+            0.0
+          ],
+          [
+            30.567321792812436,
+            3.0
+          ],
+          [
+            25.567321792812514,
+            3.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          14.966994229739552,
+          6.0
+        ],
+        "start": [
+          25.567321792812514,
+          3.0
+        ],
+        "end": [
+          21.320492828499482,
+          15.0
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            21.320492828499482,
+            15.0
+          ],
+          [
+            9.246828964312952,
+            15.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          15.600327563072884,
+          6.0
+        ],
+        "start": [
+          9.246828964312952,
+          15.0
+        ],
+        "end": [
+          4.99999999999992,
+          3.0
+        ],
+        "clockwise": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            4.99999999999992,
+            3.0
+          ],
+          [
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l1"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l2"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l3"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l5"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l6"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l7"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l4"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l8"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l1.start",
+        "b": "origin"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l8.end",
+        "b": "origin"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "a2.end",
+        "b": "x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "a1"
+        ],
+        "type": "radius",
+        "value": "bore_r"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "a2"
+        ],
+        "type": "radius",
+        "value": "bore_r"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "a3"
+        ],
+        "type": "radius",
+        "value": "outer_r"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "a4"
+        ],
+        "type": "radius",
+        "value": "outer_r"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "a1.center"
+        ],
+        "type": "horizontal",
+        "value": "depth/2 + center_gap/2"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "a1.center"
+        ],
+        "type": "vertical",
+        "value": "axis_z"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "a2.center"
+        ],
+        "type": "horizontal",
+        "value": "depth/2 - center_gap/2"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "a2.center"
+        ],
+        "type": "vertical",
+        "value": "axis_z"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l8"
+        ],
+        "type": "length",
+        "value": "flange_t"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l4"
+        ],
+        "type": "length",
+        "value": "flange_t"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l3.end"
+        ],
+        "type": "horizontal",
+        "value": "depth"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l2.start"
+        ],
+        "type": "vertical",
+        "value": "ceiling_z"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l6.start"
+        ],
+        "type": "vertical",
+        "value": "height"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "width",
+        "name": "BracketExtrude",
+        "body_name": "motor_bracket"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "HolePoints",
+        "offset": "flange_t"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "hole_inset_x",
+          "hole_inset_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "hole_inset_x",
+          "depth - hole_inset_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "width - hole_inset_x",
+          "hole_inset_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "width - hole_inset_x",
+          "depth - hole_inset_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "HolePoints",
+        "diameter": "hole_d",
+        "name": "MountHoles"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "SideOutlineRounds",
+        "radius": "fillet_r",
+        "body": "motor_bracket",
+        "edges": [
+          [
+            0.0,
+            5.104282148790342,
+            0.0
+          ],
+          [
+            0.0,
+            7.533748518009647,
+            6.0375981496590825
+          ],
+          [
+            0.0,
+            15.283660896406218,
+            12.05
+          ],
+          [
+            0.0,
+            23.03357327480279,
+            6.037598149659085
+          ],
+          [
+            0.0,
+            25.463039644022093,
+            0.0
+          ],
+          [
+            0.0,
+            30.567321792812436,
+            1.5
+          ],
+          [
+            0.0,
+            28.067321792812475,
+            3.0
+          ],
+          [
+            0.0,
+            25.352467516085838,
+            9.675444063379556
+          ],
+          [
+            0.0,
+            15.283660896406218,
+            15.0
+          ],
+          [
+            0.0,
+            5.214854276726594,
+            9.675444063379558
+          ],
+          [
+            0.0,
+            2.49999999999996,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.5
+          ],
+          [
+            20.0,
+            5.104282148790342,
+            0.0
+          ],
+          [
+            20.0,
+            7.533748518009647,
+            6.0375981496590825
+          ],
+          [
+            20.0,
+            15.283660896406218,
+            12.05
+          ],
+          [
+            20.0,
+            23.03357327480279,
+            6.037598149659085
+          ],
+          [
+            20.0,
+            25.463039644022093,
+            0.0
+          ],
+          [
+            20.0,
+            30.567321792812436,
+            1.5
+          ],
+          [
+            20.0,
+            28.067321792812475,
+            3.0
+          ],
+          [
+            20.0,
+            25.352467516085838,
+            9.675444063379556
+          ],
+          [
+            20.0,
+            15.283660896406218,
+            15.0
+          ],
+          [
+            20.0,
+            5.214854276726594,
+            9.675444063379558
+          ],
+          [
+            20.0,
+            2.49999999999996,
+            3.0
+          ],
+          [
+            20.0,
+            0.0,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "ProfileRounds",
+        "radius": "fillet_r",
+        "body": "motor_bracket",
+        "edges": [
+          [
+            10.0,
+            4.99999999999992,
+            3.0
+          ],
+          [
+            10.0,
+            25.567321792812514,
+            3.0
+          ],
+          [
+            10.0,
+            21.320492828499482,
+            15.0
+          ],
+          [
+            10.0,
+            9.246828964312952,
+            15.0
+          ],
+          [
+            10.0,
+            10.208564297580685,
+            0.0
+          ],
+          [
+            10.0,
+            20.35875749523175,
+            0.0
+          ],
+          [
+            10.0,
+            0.0,
+            3.0
+          ],
+          [
+            10.0,
+            30.567321792812436,
+            3.0
+          ],
+          [
+            10.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            30.567321792812436,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "HoleRounds",
+        "radius": "hole_fillet_r",
+        "body": "motor_bracket",
+        "edges": [
+          [
+            2.0,
+            2.375633043443,
+            3.0
+          ],
+          [
+            2.0,
+            28.191688749369437,
+            3.0
+          ],
+          [
+            15.5,
+            2.375633043443,
+            3.0
+          ],
+          [
+            15.5,
+            28.191688749369437,
+            3.0
+          ]
+        ]
+      }
+    }
+  ]
+}

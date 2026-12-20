@@ -1,0 +1,746 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "56.432678207193 mm",
+        "comment": "Overall X size of the measured body. Keep above cut_right.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "24.007181272748 mm",
+        "comment": "Overall Y size of the measured body. Keep above cut_top.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "top_length",
+        "expression": "42.572125636888 mm",
+        "comment": "Top straight edge. Keep below length so the left diagonal remains."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "1 mm",
+        "comment": "Sheet thickness of the measured body. Keep above 0.2 mm.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "3 mm",
+        "comment": "Through-hole diameter. Two holes.",
+        "favorite": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole1_x",
+        "expression": "28.603874545934 mm",
+        "comment": "Left hole centre from the left bbox edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole2_x",
+        "expression": "40.432678207193 mm",
+        "comment": "Right hole centre from the left bbox edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_y",
+        "expression": "17.5 mm",
+        "comment": "Hole centres from the bottom bbox edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_left",
+        "expression": "24.906678207193 mm",
+        "comment": "Inner cutout left wall."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_right",
+        "expression": "43.462678207193 mm",
+        "comment": "Inner cutout right wall."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_top",
+        "expression": "14.714 mm",
+        "comment": "Inner cutout top edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_bottom",
+        "expression": "2 mm",
+        "comment": "Inner cutout bottom straight edge."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_floor",
+        "expression": "1.8 mm",
+        "comment": "Bottom notch floor."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_left",
+        "expression": "29.432678207193 mm",
+        "comment": "Bottom notch left wall / arc centre X."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_right",
+        "expression": "39.432678207193 mm",
+        "comment": "Bottom notch right wall / arc centre X."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "corner_r",
+        "expression": "1.2 mm",
+        "comment": "Measured inner corner radius. Source arcs are R1.2 and are not all exact 90 degree fillets."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_cy",
+        "expression": "3 mm",
+        "comment": "Bottom notch arc centre Y, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bl_bot_x",
+        "expression": "26.090944780278 mm",
+        "comment": "Bottom-left cutout arc joint on the bottom straight, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "left_low_y",
+        "expression": "3.345777018347 mm",
+        "comment": "Bottom-left cutout arc joint on the left wall, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "left_high_y",
+        "expression": "13.371087269875 mm",
+        "comment": "Top-left cutout arc joint on the left wall, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tl_top_x",
+        "expression": "26.091291885868 mm",
+        "comment": "Top-left cutout arc joint on the top edge, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tr_top_x",
+        "expression": "42.274988076199 mm",
+        "comment": "Top-right cutout arc joint on the top edge, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "right_high_y",
+        "expression": "13.368222834280 mm",
+        "comment": "Top-right cutout arc joint on the right wall, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "right_low_y",
+        "expression": "3.342912582752 mm",
+        "comment": "Bottom-right cutout arc joint on the right wall, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "br_bot_x",
+        "expression": "42.274640970610 mm",
+        "comment": "Bottom-right cutout arc joint on the bottom straight, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_l_join_x",
+        "expression": "28.769353249122 mm",
+        "comment": "Left notch arc joint on the bottom straight, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_r_join_x",
+        "expression": "40.096003165264 mm",
+        "comment": "Right notch arc joint on the bottom straight, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bl_cx",
+        "expression": "26.097788349458 mm",
+        "comment": "Bottom-left cutout arc centre X, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bl_cy",
+        "expression": "3.199980485492 mm",
+        "comment": "Bottom-left cutout arc centre Y, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tl_cx",
+        "expression": "26.098135455038 mm",
+        "comment": "Top-left cutout arc centre X, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tl_cy",
+        "expression": "13.514019514508 mm",
+        "comment": "Top-left cutout arc centre Y, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "br_cx",
+        "expression": "42.271219185975 mm",
+        "comment": "Bottom-right cutout arc centre X, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "br_cy",
+        "expression": "3.199995121403 mm",
+        "comment": "Bottom-right cutout arc centre Y, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tr_cx",
+        "expression": "42.271566291563 mm",
+        "comment": "Top-right cutout arc centre X, measured."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tr_cy",
+        "expression": "13.514004878597 mm",
+        "comment": "Top-right cutout arc centre Y, measured."
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "SidePanelProfile"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "o_br",
+        "point": [
+          "length",
+          "0"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "o_tr",
+        "point": [
+          "length",
+          "height"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "o_tl",
+        "point": [
+          "length-top_length",
+          "height"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "origin",
+          "o_br"
+        ],
+        "ids": "ob",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "o_br",
+          "o_tr"
+        ],
+        "ids": "or",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "o_tr",
+          "o_tl"
+        ],
+        "ids": "ot",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "o_tl",
+          "origin"
+        ],
+        "ids": "od",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "br_bot",
+        "point": [
+          "br_bot_x",
+          "cut_bottom"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "nr_join",
+        "point": [
+          "notch_r_join_x",
+          "cut_bottom"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "nr_bot",
+        "point": [
+          "notch_right",
+          "notch_floor"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "nl_bot",
+        "point": [
+          "notch_left",
+          "notch_floor"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "nl_join",
+        "point": [
+          "notch_l_join_x",
+          "cut_bottom"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "bl_bot",
+        "point": [
+          "bl_bot_x",
+          "cut_bottom"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "bl_left",
+        "point": [
+          "cut_left",
+          "left_low_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "tl_left",
+        "point": [
+          "cut_left",
+          "left_high_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "tl_top",
+        "point": [
+          "tl_top_x",
+          "cut_top"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "tr_top",
+        "point": [
+          "tr_top_x",
+          "cut_top"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "tr_wall",
+        "point": [
+          "cut_right",
+          "right_high_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "br_wall",
+        "point": [
+          "cut_right",
+          "right_low_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "c_nr",
+        "point": [
+          "notch_right",
+          "notch_cy"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "c_nl",
+        "point": [
+          "notch_left",
+          "notch_cy"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "c_bl",
+        "point": [
+          "bl_cx",
+          "bl_cy"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "c_tl",
+        "point": [
+          "tl_cx",
+          "tl_cy"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "c_tr",
+        "point": [
+          "tr_cx",
+          "tr_cy"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "c_br",
+        "point": [
+          "br_cx",
+          "br_cy"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "br_bot",
+          "nr_join"
+        ],
+        "ids": "ib_r",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "id": "a_nr",
+        "center": "c_nr",
+        "start": "nr_join",
+        "end": "nr_bot",
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "nr_bot",
+          "nl_bot"
+        ],
+        "ids": "inotch",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "id": "a_nl",
+        "center": "c_nl",
+        "start": "nl_bot",
+        "end": "nl_join",
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "nl_join",
+          "bl_bot"
+        ],
+        "ids": "ib_l",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "id": "a_bl",
+        "center": "c_bl",
+        "start": "bl_bot",
+        "end": "bl_left",
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "bl_left",
+          "tl_left"
+        ],
+        "ids": "il",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "id": "a_tl",
+        "center": "c_tl",
+        "start": "tl_left",
+        "end": "tl_top",
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "tl_top",
+          "tr_top"
+        ],
+        "ids": "it",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "id": "a_tr",
+        "center": "c_tr",
+        "start": "tr_top",
+        "end": "tr_wall",
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "tr_wall",
+          "br_wall"
+        ],
+        "ids": "ir",
+        "infer": true
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "id": "a_br",
+        "center": "c_br",
+        "start": "br_wall",
+        "end": "br_bot",
+        "clockwise": true
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "h1",
+        "point": [
+          "hole1_x",
+          "hole_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "id": "h2",
+        "point": [
+          "hole2_x",
+          "hole_y"
+        ]
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": "h1",
+        "diameter": "hole_d",
+        "id": "hole1"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": "h2",
+        "diameter": "hole_d",
+        "id": "hole2"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {}
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "SidePanelProfile",
+        "distance": "thickness",
+        "name": "SidePanel",
+        "body_name": "side_panel"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "measure": true
+      }
+    },
+    {
+      "command": "inspect.holes",
+      "params": {
+        "body": "side_panel"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {
+        "sketch": "SidePanelProfile"
+      }
+    }
+  ]
+}

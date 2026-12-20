@@ -1,0 +1,165 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "88 mm",
+        "comment": "Overall span along X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth",
+        "expression": "3.8822861413913 mm",
+        "comment": "Base depth along Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slope_deg",
+        "expression": "60 deg",
+        "comment": "Front ramp angle from XY"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_d",
+        "expression": "3 mm",
+        "comment": "End vertical notch diameter (R1.5)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_y",
+        "expression": "1.9226497308123 mm",
+        "comment": "Notch center Y from front edge"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "wedge_profile",
+        "plane": {
+          "origin": [0, 0, 0],
+          "x_dir": [0, 1, 0],
+          "y_dir": [0, 0, 1]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[0, 0], [3.8822861413913, 0]]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[3.8822861413913, 0], [3.8822861413913, 6.7243168464085]]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[3.8822861413913, 6.7243168464085], [0, 0]]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entity": "l1.start"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l1"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l2"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l1.end",
+        "b": "l2.start"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l2.end",
+        "b": "l3.start"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l3.end",
+        "b": "l1.start"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": ["l1"],
+        "type": "length",
+        "value": "depth"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": ["l1", "l3"],
+        "type": "angle",
+        "value": "slope_deg"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "logo_backing_wedge",
+        "sketch": "wedge_profile",
+        "distance": "length",
+        "body_name": "logo_backing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "left_end_notch",
+        "base": [0, "notch_y", -1],
+        "diameter": "notch_d",
+        "height": "depth * tan(slope_deg) + 2 mm",
+        "axis": "Z",
+        "operation": "cut",
+        "targets": ["logo_backing"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "right_end_notch",
+        "base": ["length", "notch_y", -1],
+        "diameter": "notch_d",
+        "height": "depth * tan(slope_deg) + 2 mm",
+        "axis": "Z",
+        "operation": "cut",
+        "targets": ["logo_backing"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2588 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "96 mm",
+        "comment": "Measured overall X, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth",
+        "expression": "72.609933 mm",
+        "comment": "Measured overall Y, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "1 mm",
+        "comment": "Measured sheet thickness, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "3 mm",
+        "comment": "Measured through-hole diameter, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x0",
+        "expression": "0 mm",
+        "comment": "Local origin X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y0",
+        "expression": "0 mm",
+        "comment": "Local origin Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_42_559687",
+        "expression": "42.559687 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_21_279844",
+        "expression": "21.279844 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_48",
+        "expression": "48 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_95",
+        "expression": "95 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_43_559687",
+        "expression": "43.559687 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_95_707107",
+        "expression": "95.707107 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_43_266794",
+        "expression": "43.266794 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_84_5",
+        "expression": "84.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_89_75",
+        "expression": "89.75 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_74_5",
+        "expression": "74.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_53_559687",
+        "expression": "53.559687 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_77_428932",
+        "expression": "77.428932 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_46_488619",
+        "expression": "46.488619 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_59_093348",
+        "expression": "59.093348 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_56_326518",
+        "expression": "56.326518 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_69_093348",
+        "expression": "69.093348 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_66_164416",
+        "expression": "66.164416 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_70_093348",
+        "expression": "70.093348 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_69_386241",
+        "expression": "69.386241 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_71_609933",
+        "expression": "71.609933 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_70_85164",
+        "expression": "70.85164 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_72_317039",
+        "expression": "72.317039 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_1",
+        "expression": "1 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_0_292893",
+        "expression": "0.292893 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_11_5",
+        "expression": "11.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_6_25",
+        "expression": "6.25 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_21_5",
+        "expression": "21.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_18_571068",
+        "expression": "18.571068 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_43_065799",
+        "expression": "43.065799 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_74_38638",
+        "expression": "74.38638 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_43_070109",
+        "expression": "43.070109 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_74_443149",
+        "expression": "74.443149 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_43_066877",
+        "expression": "43.066877 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_80_206912",
+        "expression": "80.206912 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_35_517755",
+        "expression": "35.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_77_296646",
+        "expression": "77.296646 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_39_293932",
+        "expression": "39.293932 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_85",
+        "expression": "85 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_82_603456",
+        "expression": "82.603456 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_88",
+        "expression": "88 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_32_517755",
+        "expression": "32.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_87_12132",
+        "expression": "87.12132 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_34_639075",
+        "expression": "34.639075 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_28_017755",
+        "expression": "28.017755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_30_267755",
+        "expression": "30.267755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_86",
+        "expression": "86 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_25_517755",
+        "expression": "25.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_87",
+        "expression": "87 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_26_767755",
+        "expression": "26.767755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_15_517755",
+        "expression": "15.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_20_517755",
+        "expression": "20.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_13_017755",
+        "expression": "13.017755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_14_267755",
+        "expression": "14.267755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_8_517755",
+        "expression": "8.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_10_767755",
+        "expression": "10.767755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_5_517755",
+        "expression": "5.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_6_396435",
+        "expression": "6.396435 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_67_5",
+        "expression": "67.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_76_25",
+        "expression": "76.25 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_66",
+        "expression": "66 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_6_517755",
+        "expression": "6.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_66_75",
+        "expression": "66.75 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_6_017755",
+        "expression": "6.017755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_30",
+        "expression": "30 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_28_5",
+        "expression": "28.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_29_25",
+        "expression": "29.25 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_11",
+        "expression": "11 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_19_75",
+        "expression": "19.75 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_8",
+        "expression": "8 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_8_87868",
+        "expression": "8.87868 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_10",
+        "expression": "10 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_9",
+        "expression": "9 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_15_793088",
+        "expression": "15.793088 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_13_396544",
+        "expression": "13.396544 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_21_61362",
+        "expression": "21.61362 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_18_703354",
+        "expression": "18.703354 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_21_556851",
+        "expression": "21.556851 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_46_065799",
+        "expression": "46.065799 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_20",
+        "expression": "20 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_44_565799",
+        "expression": "44.565799 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_22_986857",
+        "expression": "22.986857 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_44_763933",
+        "expression": "44.763933 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_22_48813",
+        "expression": "22.48813 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_45_694338",
+        "expression": "45.694338 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_24_975496",
+        "expression": "24.975496 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_45_517755",
+        "expression": "45.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_23_912137",
+        "expression": "23.912137 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_45_322976",
+        "expression": "45.322976 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_25_5",
+        "expression": "25.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_25_237748",
+        "expression": "25.237748 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_42_517755",
+        "expression": "42.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_27_62132",
+        "expression": "27.62132 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_44_639075",
+        "expression": "44.639075 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_39_017755",
+        "expression": "39.017755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_34_517755",
+        "expression": "34.517755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_35_017755",
+        "expression": "35.017755 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_70_5",
+        "expression": "70.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_68_37868",
+        "expression": "68.37868 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_71_024504",
+        "expression": "71.024504 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_70_762252",
+        "expression": "70.762252 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_73_013143",
+        "expression": "73.013143 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_72_087863",
+        "expression": "72.087863 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_73_51187",
+        "expression": "73.51187 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_76",
+        "expression": "76 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_32_752688",
+        "expression": "32.752688 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_53_550547",
+        "expression": "53.550547 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_52_550547",
+        "expression": "52.550547 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_53_050547",
+        "expression": "53.050547 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_33_752688",
+        "expression": "33.752688 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_51_550547",
+        "expression": "51.550547 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_33_045581",
+        "expression": "33.045581 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_51_843441",
+        "expression": "51.843441 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_39_752688",
+        "expression": "39.752688 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_36_752688",
+        "expression": "36.752688 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_40_752688",
+        "expression": "40.752688 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_40_459795",
+        "expression": "40.459795 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_54_550547",
+        "expression": "54.550547 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_54_257654",
+        "expression": "54.257654 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_4",
+        "expression": "4 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_2_483416",
+        "expression": "2.483416 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_35_538721",
+        "expression": "35.538721 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_92",
+        "expression": "92 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_26_602865",
+        "expression": "26.602865 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_49_709933",
+        "expression": "49.709933 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_70_109933",
+        "expression": "70.109933 mm",
+        "comment": "Measured Y station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_70_502865",
+        "expression": "70.502865 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_39_5",
+        "expression": "39.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_56_5",
+        "expression": "56.5 mm",
+        "comment": "Measured X station, mm"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "width"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "depth"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "thickness"
+      }
+    },
+    {
+      "command": "parameters.favorite",
+      "params": {
+        "name": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "TopPlateSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x0",
+            "y_42_559687"
+          ],
+          [
+            "x0",
+            "y0"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x0",
+            "y0"
+          ],
+          [
+            "width",
+            "y0"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "width",
+            "y0"
+          ],
+          [
+            "width",
+            "y_42_559687"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "width",
+          "y_42_559687"
+        ],
+        "end": [
+          "x_95",
+          "y_43_559687"
+        ],
+        "through": [
+          "x_95_707107",
+          "y_43_266794"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_95",
+            "y_43_559687"
+          ],
+          [
+            "x_84_5",
+            "y_43_559687"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_84_5",
+          "y_43_559687"
+        ],
+        "end": [
+          "x_74_5",
+          "y_53_559687"
+        ],
+        "through": [
+          "x_77_428932",
+          "y_46_488619"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_74_5",
+            "y_53_559687"
+          ],
+          [
+            "x_74_5",
+            "y_59_093348"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_74_5",
+          "y_59_093348"
+        ],
+        "end": [
+          "x_84_5",
+          "y_69_093348"
+        ],
+        "through": [
+          "x_77_428932",
+          "y_66_164416"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_84_5",
+            "y_69_093348"
+          ],
+          [
+            "x_95",
+            "y_69_093348"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_95",
+          "y_69_093348"
+        ],
+        "end": [
+          "width",
+          "y_70_093348"
+        ],
+        "through": [
+          "x_95_707107",
+          "y_69_386241"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "width",
+            "y_70_093348"
+          ],
+          [
+            "width",
+            "y_71_609933"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "width",
+          "y_71_609933"
+        ],
+        "end": [
+          "x_95",
+          "depth"
+        ],
+        "through": [
+          "x_95_707107",
+          "y_72_317039"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_95",
+            "depth"
+          ],
+          [
+            "x_1",
+            "depth"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_1",
+          "depth"
+        ],
+        "end": [
+          "x0",
+          "y_71_609933"
+        ],
+        "through": [
+          "x_0_292893",
+          "y_72_317039"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x0",
+            "y_71_609933"
+          ],
+          [
+            "x0",
+            "y_70_093348"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x0",
+          "y_70_093348"
+        ],
+        "end": [
+          "x_1",
+          "y_69_093348"
+        ],
+        "through": [
+          "x_0_292893",
+          "y_69_386241"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_1",
+            "y_69_093348"
+          ],
+          [
+            "x_11_5",
+            "y_69_093348"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_11_5",
+          "y_69_093348"
+        ],
+        "end": [
+          "x_21_5",
+          "y_59_093348"
+        ],
+        "through": [
+          "x_18_571068",
+          "y_66_164416"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_21_5",
+            "y_59_093348"
+          ],
+          [
+            "x_21_5",
+            "y_53_559687"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_21_5",
+          "y_53_559687"
+        ],
+        "end": [
+          "x_11_5",
+          "y_43_559687"
+        ],
+        "through": [
+          "x_18_571068",
+          "y_46_488619"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_11_5",
+            "y_43_559687"
+          ],
+          [
+            "x_1",
+            "y_43_559687"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_1",
+          "y_43_559687"
+        ],
+        "end": [
+          "x0",
+          "y_42_559687"
+        ],
+        "through": [
+          "x_0_292893",
+          "y_43_266794"
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_74_5",
+          "y_43_065799"
+        ],
+        "end": [
+          "x_74_38638",
+          "y_43_070109"
+        ],
+        "through": [
+          "x_74_443149",
+          "y_43_066877"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_74_38638",
+            "y_43_070109"
+          ],
+          [
+            "x_80_206912",
+            "y_35_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_80_206912",
+            "y_35_517755"
+          ],
+          [
+            "x_85",
+            "y_35_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_85",
+          "y_35_517755"
+        ],
+        "end": [
+          "x_88",
+          "y_32_517755"
+        ],
+        "through": [
+          "x_87_12132",
+          "y_34_639075"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_88",
+            "y_32_517755"
+          ],
+          [
+            "x_88",
+            "y_28_017755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_88",
+            "y_28_017755"
+          ],
+          [
+            "x_86",
+            "y_25_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_86",
+            "y_25_517755"
+          ],
+          [
+            "x_86",
+            "y_15_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_86",
+            "y_15_517755"
+          ],
+          [
+            "x_88",
+            "y_13_017755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_88",
+            "y_13_017755"
+          ],
+          [
+            "x_88",
+            "y_8_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_88",
+          "y_8_517755"
+        ],
+        "end": [
+          "x_85",
+          "y_5_517755"
+        ],
+        "through": [
+          "x_87_12132",
+          "y_6_396435"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_85",
+            "y_5_517755"
+          ],
+          [
+            "x_67_5",
+            "y_5_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_67_5",
+            "y_5_517755"
+          ],
+          [
+            "x_66",
+            "y_6_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_66",
+            "y_6_517755"
+          ],
+          [
+            "x_30",
+            "y_6_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_30",
+            "y_6_517755"
+          ],
+          [
+            "x_28_5",
+            "y_5_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_28_5",
+            "y_5_517755"
+          ],
+          [
+            "x_11",
+            "y_5_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_11",
+          "y_5_517755"
+        ],
+        "end": [
+          "x_8",
+          "y_8_517755"
+        ],
+        "through": [
+          "x_8_87868",
+          "y_6_396435"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_8",
+            "y_8_517755"
+          ],
+          [
+            "x_8",
+            "y_13_017755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_8",
+            "y_13_017755"
+          ],
+          [
+            "x_10",
+            "y_15_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_10",
+            "y_15_517755"
+          ],
+          [
+            "x_10",
+            "y_25_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_10",
+            "y_25_517755"
+          ],
+          [
+            "x_8",
+            "y_28_017755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_8",
+            "y_28_017755"
+          ],
+          [
+            "x_8",
+            "y_32_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_8",
+          "y_32_517755"
+        ],
+        "end": [
+          "x_11",
+          "y_35_517755"
+        ],
+        "through": [
+          "x_8_87868",
+          "y_34_639075"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_11",
+            "y_35_517755"
+          ],
+          [
+            "x_15_793088",
+            "y_35_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_15_793088",
+            "y_35_517755"
+          ],
+          [
+            "x_21_61362",
+            "y_43_070109"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_21_61362",
+          "y_43_070109"
+        ],
+        "end": [
+          "x_21_5",
+          "y_43_065799"
+        ],
+        "through": [
+          "x_21_556851",
+          "y_43_066877"
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_21_5",
+          "y_43_065799"
+        ],
+        "end": [
+          "x_21_5",
+          "y_46_065799"
+        ],
+        "through": [
+          "x_20",
+          "y_44_565799"
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_21_5",
+          "y_46_065799"
+        ],
+        "end": [
+          "x_22_986857",
+          "y_44_763933"
+        ],
+        "through": [
+          "x_22_48813",
+          "y_45_694338"
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_22_986857",
+          "y_44_763933"
+        ],
+        "end": [
+          "x_24_975496",
+          "y_45_517755"
+        ],
+        "through": [
+          "x_23_912137",
+          "y_45_322976"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_24_975496",
+            "y_45_517755"
+          ],
+          [
+            "x_25_5",
+            "y_45_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_25_5",
+          "y_45_517755"
+        ],
+        "end": [
+          "x_28_5",
+          "y_42_517755"
+        ],
+        "through": [
+          "x_27_62132",
+          "y_44_639075"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_28_5",
+            "y_42_517755"
+          ],
+          [
+            "x_28_5",
+            "y_35_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_28_5",
+            "y_35_517755"
+          ],
+          [
+            "x_30",
+            "y_34_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_30",
+            "y_34_517755"
+          ],
+          [
+            "x_66",
+            "y_34_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_66",
+            "y_34_517755"
+          ],
+          [
+            "x_67_5",
+            "y_35_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_67_5",
+            "y_35_517755"
+          ],
+          [
+            "x_67_5",
+            "y_42_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_67_5",
+          "y_42_517755"
+        ],
+        "end": [
+          "x_70_5",
+          "y_45_517755"
+        ],
+        "through": [
+          "x_68_37868",
+          "y_44_639075"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_70_5",
+            "y_45_517755"
+          ],
+          [
+            "x_71_024504",
+            "y_45_517755"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_71_024504",
+          "y_45_517755"
+        ],
+        "end": [
+          "x_73_013143",
+          "y_44_763933"
+        ],
+        "through": [
+          "x_72_087863",
+          "y_45_322976"
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_73_013143",
+          "y_44_763933"
+        ],
+        "end": [
+          "x_74_5",
+          "y_46_065799"
+        ],
+        "through": [
+          "x_73_51187",
+          "y_45_694338"
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_74_5",
+          "y_46_065799"
+        ],
+        "end": [
+          "x_74_5",
+          "y_43_065799"
+        ],
+        "through": [
+          "x_76",
+          "y_44_565799"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_32_752688",
+            "y_53_550547"
+          ],
+          [
+            "x_32_752688",
+            "y_52_550547"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_32_752688",
+          "y_52_550547"
+        ],
+        "end": [
+          "x_33_752688",
+          "y_51_550547"
+        ],
+        "through": [
+          "x_33_045581",
+          "y_51_843441"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_33_752688",
+            "y_51_550547"
+          ],
+          [
+            "x_39_752688",
+            "y_51_550547"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_39_752688",
+          "y_51_550547"
+        ],
+        "end": [
+          "x_40_752688",
+          "y_52_550547"
+        ],
+        "through": [
+          "x_40_459795",
+          "y_51_843441"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_40_752688",
+            "y_52_550547"
+          ],
+          [
+            "x_40_752688",
+            "y_53_550547"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_40_752688",
+          "y_53_550547"
+        ],
+        "end": [
+          "x_39_752688",
+          "y_54_550547"
+        ],
+        "through": [
+          "x_40_459795",
+          "y_54_257654"
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "x_39_752688",
+            "y_54_550547"
+          ],
+          [
+            "x_33_752688",
+            "y_54_550547"
+          ]
+        ],
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "x_33_752688",
+          "y_54_550547"
+        ],
+        "end": [
+          "x_32_752688",
+          "y_53_550547"
+        ],
+        "through": [
+          "x_33_045581",
+          "y_54_257654"
+        ]
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_4",
+          "y_2_483416"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_4",
+          "y_35_538721"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_92",
+          "y_2_483416"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_92",
+          "y_35_538721"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_26_602865",
+          "y_49_709933"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_26_602865",
+          "y_70_109933"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_70_502865",
+          "y_49_709933"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_70_502865",
+          "y_70_109933"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_39_5",
+          "y_70_109933"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "x_56_5",
+          "y_70_109933"
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l1"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l2"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l3"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l4"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l5"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l6"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l7"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l8"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l9"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l10"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l11"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l12"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l14"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l15"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l17"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l19"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l20"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l22"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l24"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l25"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l27"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l29"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l30"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l32"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l33"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l35"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l37"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l38"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l39"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l40"
+      }
+    },
+    {
+      "command": "sketch.constraint.vertical",
+      "params": {
+        "line": "l41"
+      }
+    },
+    {
+      "command": "sketch.constraint.horizontal",
+      "params": {
+        "line": "l42"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "value": "width",
+        "driven": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "thickness",
+        "name": "TopPlate",
+        "body_name": "top_plate"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "top_plate",
+        "name": "top_plate"
+      }
+    },
+    {
+      "command": "sketch.solve",
+      "params": {
+        "sketch": "TopPlateSketch"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "measure": true
+      }
+    }
+  ]
+}

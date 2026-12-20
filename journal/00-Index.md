@@ -16,7 +16,9 @@ Open this vault from `journal/`. Start with the latest daily note.
 - Daily: [[daily/2026-12-20]]
 - Decision: [[decisions/2026-12-20-project-docs-and-journal]]
 - Decision: [[decisions/2026-12-20-english-commit-messages]]
+- Decision: [[decisions/2026-12-20-part-materials]]
 - Plan: [[plans/2026-12-20-docs-english-and-journal]]
+- Plan: [[plans/2026-12-20-solidcraft-redraw]]
 - Change: [[changes/2026-12-20-project-rules-journal-english]]
 
 ## Folders

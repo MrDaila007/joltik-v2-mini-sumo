@@ -1,0 +1,1549 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "48.9 mm",
+        "comment": "Overall width including mounting tabs"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth",
+        "expression": "25.4 mm",
+        "comment": "Overall depth from front opening to outer back face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "18.0 mm",
+        "comment": "Overall height from mounting face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tab_len",
+        "expression": "5.0 mm",
+        "comment": "Mounting tab overhang in X on each side"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tab_depth",
+        "expression": "5.0 mm",
+        "comment": "Mounting tab span in Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tab_t",
+        "expression": "2.0 mm",
+        "comment": "Mounting tab thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_x",
+        "expression": "3.0 mm",
+        "comment": "Side wall thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "floor_t",
+        "expression": "2.0 mm",
+        "comment": "Floor thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "roof_t",
+        "expression": "2.0 mm",
+        "comment": "Roof thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "back_wall_thick",
+        "expression": "7.0 mm",
+        "comment": "Thick outer back wall section"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mid_wall_thick",
+        "expression": "5.0 mm",
+        "comment": "Middle stepped back wall section"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "min_wall_thick",
+        "expression": "3.0 mm",
+        "comment": "Thinnest center back wall section"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pocket_x1",
+        "expression": "12.960391387231 mm",
+        "comment": "Left X boundary of deep center pocket"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pocket_x2",
+        "expression": "29.157080790962 mm",
+        "comment": "Step X boundary between deep and shallow pockets"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pocket_x3",
+        "expression": "35.9 mm",
+        "comment": "Right X boundary of shallow pocket"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_top_r",
+        "expression": "5.0 mm",
+        "comment": "Outer top longitudinal corner fillet radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fillet_r",
+        "expression": "1.0 mm",
+        "comment": "Tabs, inner cavity, and floor slot corner fillet radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tab_hole_d",
+        "expression": "3.0 mm",
+        "comment": "Mounting tab through-hole diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tab_hole_inset_x",
+        "expression": "2.5 mm",
+        "comment": "Mounting tab hole inset from X edges"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tab_hole_inset_y",
+        "expression": "2.5 mm",
+        "comment": "Mounting tab hole inset from Y edges"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_x_min",
+        "expression": "8.64982284944 mm",
+        "comment": "Floor slot left edge X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_y_min",
+        "expression": "4.34061468602 mm",
+        "comment": "Floor slot front edge Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_w",
+        "expression": "8.0 mm",
+        "comment": "Floor slot width in X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_h",
+        "expression": "3.0 mm",
+        "comment": "Floor slot span in Y"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cs_hole_d",
+        "expression": "2.5 mm",
+        "comment": "Countersunk mounting hole through diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cs_d",
+        "expression": "5.5 mm",
+        "comment": "Countersink outer diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cs_angle",
+        "expression": "90.0 deg",
+        "comment": "Countersink included angle"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cs1_x",
+        "expression": "10.151948870878 mm",
+        "comment": "Left countersunk hole X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cs2_x",
+        "expression": "38.652170155198 mm",
+        "comment": "Right countersunk hole X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cs_z",
+        "expression": "8.978962975524 mm",
+        "comment": "Countersunk holes Z height"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "servo_bore_x",
+        "expression": "18.852059513039 mm",
+        "comment": "Servo bore center X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "servo_bore_z",
+        "expression": "9.0 mm",
+        "comment": "Servo bore center Z"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "servo_bore_r",
+        "expression": "6.079217225539 mm",
+        "comment": "Servo bore radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "big_bore_x",
+        "expression": "24.852059513039 mm",
+        "comment": "Adjacent 5.6 mm bore center X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "big_bore_z",
+        "expression": "9.0 mm",
+        "comment": "Adjacent 5.6 mm bore center Z"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "big_bore_d",
+        "expression": "5.6 mm",
+        "comment": "Adjacent bore diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cb_hole_d",
+        "expression": "3.0 mm",
+        "comment": "Counterbored hole through diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cb_d",
+        "expression": "6.0 mm",
+        "comment": "Counterbore diameter"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cb_depth",
+        "expression": "2.0 mm",
+        "comment": "Counterbore depth from inner face Y=20.4"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cb_x",
+        "expression": "32.527080790962 mm",
+        "comment": "Counterbored hole X"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cb_z",
+        "expression": "8.978962975524 mm",
+        "comment": "Counterbored hole Z height"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "name": "MainBodyProfile"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          5.0,
+          -18.0
+        ],
+        "p1": [
+          43.9,
+          -0.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "horizontal",
+        "value": "tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "vertical",
+        "value": "height"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": "width - 2 * tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": "height"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "MainBodyProfile",
+        "distance": "depth",
+        "name": "MainBodyExtrude",
+        "body_name": "servo_mount"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "MountingTabsProfile"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          0.0,
+          0.0
+        ],
+        "p1": [
+          5.0,
+          5.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": "tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": "tab_depth"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          0.0,
+          20.4
+        ],
+        "p1": [
+          5.0,
+          25.4
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l5.start"
+        ],
+        "type": "vertical",
+        "value": "depth - tab_depth"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l5"
+        ],
+        "type": "length",
+        "value": "tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l6"
+        ],
+        "type": "length",
+        "value": "tab_depth"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          43.9,
+          0.0
+        ],
+        "p1": [
+          48.9,
+          5.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l9.start"
+        ],
+        "type": "horizontal",
+        "value": "width - tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l9"
+        ],
+        "type": "length",
+        "value": "tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l10"
+        ],
+        "type": "length",
+        "value": "tab_depth"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          43.9,
+          20.4
+        ],
+        "p1": [
+          48.9,
+          25.4
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l13.start"
+        ],
+        "type": "horizontal",
+        "value": "width - tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l13.start"
+        ],
+        "type": "vertical",
+        "value": "depth - tab_depth"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l13"
+        ],
+        "type": "length",
+        "value": "tab_len"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l14"
+        ],
+        "type": "length",
+        "value": "tab_depth"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l5.start",
+        "b": "y"
+      }
+    },
+    {
+      "command": "sketch.constraint.coincident",
+      "params": {
+        "a": "l9.start",
+        "b": "x"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "MountingTabsProfile",
+        "distance": "tab_t",
+        "operation": "join",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "MountingTabsExtrude"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "name": "MainCavityProfile"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          8.0,
+          -16.0
+        ],
+        "p1": [
+          40.9,
+          -2.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "horizontal",
+        "value": "tab_len + wall_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "vertical",
+        "value": "height - roof_t"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": "width - 2 * (tab_len + wall_x)"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": "height - floor_t - roof_t"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "MainCavityProfile",
+        "distance": "depth - back_wall_thick",
+        "operation": "cut",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "MainCavityCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "name": "DeepPocketProfile"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          12.960391387231,
+          -16.0
+        ],
+        "p1": [
+          29.157080790962,
+          -2.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "horizontal",
+        "value": "pocket_x1"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "vertical",
+        "value": "height - roof_t"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": "pocket_x2 - pocket_x1"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": "height - floor_t - roof_t"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "DeepPocketProfile",
+        "distance": "depth - min_wall_thick",
+        "operation": "cut",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "DeepPocketCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "name": "ShallowPocketProfile"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          29.157080790962,
+          -16.0
+        ],
+        "p1": [
+          35.9,
+          -2.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "horizontal",
+        "value": "pocket_x2"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "vertical",
+        "value": "height - roof_t"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": "pocket_x3 - pocket_x2"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": "height - floor_t - roof_t"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ShallowPocketProfile",
+        "distance": "depth - mid_wall_thick",
+        "operation": "cut",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "ShallowPocketCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "FloorSlotProfile"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          8.64982284944,
+          4.34061468602
+        ],
+        "p1": [
+          16.64982284944,
+          7.34061468602
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "horizontal",
+        "value": "slot_x_min"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "l1.start"
+        ],
+        "type": "vertical",
+        "value": "slot_y_min"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": "slot_w"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": "slot_h"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "FloorSlotProfile",
+        "distance": "floor_t",
+        "operation": "cut",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "FloorSlotCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": "depth",
+        "name": "ServoBoreProfile"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          18.852059513039,
+          -9.0
+        ],
+        "radius": 6.079217225539
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "radius",
+        "value": "servo_bore_r"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "c1.center"
+        ],
+        "type": "horizontal",
+        "value": "servo_bore_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "c1.center"
+        ],
+        "type": "vertical",
+        "value": "servo_bore_z"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ServoBoreProfile",
+        "distance": "-back_wall_thick",
+        "operation": "cut",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "ServoBoreCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": "depth",
+        "name": "AdjacentBoreProfile"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          24.852059513039,
+          -9.0
+        ],
+        "radius": 2.8
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "big_bore_d"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "c1.center"
+        ],
+        "type": "horizontal",
+        "value": "big_bore_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "c1.center"
+        ],
+        "type": "vertical",
+        "value": "big_bore_z"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "AdjacentBoreProfile",
+        "distance": "-min_wall_thick",
+        "operation": "cut",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "AdjacentBoreCut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": "tab_t",
+        "name": "TabHolePoints"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          2.5,
+          2.5
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p1"
+        ],
+        "type": "horizontal",
+        "value": "tab_hole_inset_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p1"
+        ],
+        "type": "vertical",
+        "value": "tab_hole_inset_y"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          2.5,
+          22.9
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p2"
+        ],
+        "type": "horizontal",
+        "value": "tab_hole_inset_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p2"
+        ],
+        "type": "vertical",
+        "value": "depth - tab_hole_inset_y"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          46.4,
+          2.5
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p3"
+        ],
+        "type": "horizontal",
+        "value": "width - tab_hole_inset_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p3"
+        ],
+        "type": "vertical",
+        "value": "tab_hole_inset_y"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          46.4,
+          22.9
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p4"
+        ],
+        "type": "horizontal",
+        "value": "width - tab_hole_inset_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p4"
+        ],
+        "type": "vertical",
+        "value": "depth - tab_hole_inset_y"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "TabHolePoints",
+        "diameter": "tab_hole_d",
+        "depth": "tab_t",
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "TabMountHoles"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": "depth",
+        "name": "CountersunkHolePoints"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          10.151948870878,
+          -8.978962975524
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p1"
+        ],
+        "type": "horizontal",
+        "value": "cs1_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p1"
+        ],
+        "type": "vertical",
+        "value": "cs_z"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          38.652170155198,
+          -8.978962975524
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p2"
+        ],
+        "type": "horizontal",
+        "value": "cs2_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p2"
+        ],
+        "type": "vertical",
+        "value": "cs_z"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "CountersunkHolePoints",
+        "type": "countersink",
+        "diameter": "cs_hole_d",
+        "cs_diameter": "cs_d",
+        "cs_angle": "cs_angle",
+        "depth": "back_wall_thick",
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "BackCountersunkHoles"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": "depth - mid_wall_thick",
+        "name": "CounterboreHolePoint"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          32.527080790962,
+          -8.978962975524
+        ]
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p1"
+        ],
+        "type": "horizontal",
+        "value": "cb_x"
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "origin",
+          "p1"
+        ],
+        "type": "vertical",
+        "value": "cb_z"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "CounterboreHolePoint",
+        "type": "counterbore",
+        "diameter": "cb_hole_d",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_depth",
+        "depth": "mid_wall_thick",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "targets": [
+          "servo_mount"
+        ],
+        "name": "BackCounterboreHole"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "OuterTopFillets",
+        "radius": "outer_top_r",
+        "body": "servo_mount",
+        "edges": [
+          [
+            5.0,
+            12.7,
+            18.0
+          ],
+          [
+            43.9,
+            12.7,
+            18.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "TabVerticalFillets",
+        "radius": "fillet_r",
+        "body": "servo_mount",
+        "edges": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            5.0,
+            1.0
+          ],
+          [
+            5.0,
+            5.0,
+            1.0
+          ],
+          [
+            0.0,
+            20.4,
+            1.0
+          ],
+          [
+            0.0,
+            25.4,
+            1.0
+          ],
+          [
+            5.0,
+            20.4,
+            1.0
+          ],
+          [
+            48.9,
+            0.0,
+            1.0
+          ],
+          [
+            48.9,
+            5.0,
+            1.0
+          ],
+          [
+            43.9,
+            5.0,
+            1.0
+          ],
+          [
+            48.9,
+            20.4,
+            1.0
+          ],
+          [
+            48.9,
+            25.4,
+            1.0
+          ],
+          [
+            43.9,
+            20.4,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "TabStepFillets",
+        "radius": "fillet_r",
+        "body": "servo_mount",
+        "edges": [
+          [
+            5.0,
+            2.5,
+            2.0
+          ],
+          [
+            5.0,
+            22.9,
+            2.0
+          ],
+          [
+            43.9,
+            2.5,
+            2.0
+          ],
+          [
+            43.9,
+            22.9,
+            2.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "FloorSlotCornerFillets",
+        "radius": "fillet_r",
+        "body": "servo_mount",
+        "edges": [
+          [
+            8.64982284944,
+            4.34061468602,
+            1.0
+          ],
+          [
+            16.64982284944,
+            4.34061468602,
+            1.0
+          ],
+          [
+            16.64982284944,
+            7.34061468602,
+            1.0
+          ],
+          [
+            8.64982284944,
+            7.34061468602,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "CavityCornerFillets",
+        "radius": "fillet_r",
+        "body": "servo_mount",
+        "edges": [
+          [
+            8.0,
+            9.0,
+            2.0
+          ],
+          [
+            8.0,
+            9.0,
+            16.0
+          ],
+          [
+            40.9,
+            9.0,
+            2.0
+          ],
+          [
+            40.9,
+            9.0,
+            16.0
+          ]
+        ]
+      }
+    }
+  ]
+}

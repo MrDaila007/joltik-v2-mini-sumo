@@ -1,0 +1,393 @@
+[
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../base_plate/base_plate.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        49.0,
+        0.0,
+        1.0,
+        0.0,
+        43.664109102788004,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "name": "base_plate"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../main_chassis/main_chassis.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.8660254037844386,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "name": "main_chassis"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../top_plate/top_plate.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.9999999900564163,
+        0.0,
+        1.0,
+        0.0,
+        14.734869923926553,
+        0.0,
+        0.0,
+        1.0,
+        26.99281872732297
+      ],
+      "name": "top_plate"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../front_plate/front_plate.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -2.633974596217863,
+        0.0,
+        0.0,
+        1.0,
+        -3.0621778264945014
+      ],
+      "name": "front_plate"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../side_panel/side_panel.sc",
+      "matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.8618792940723168,
+        0.0,
+        1.0,
+        0.0,
+        2.9928187273229003
+      ],
+      "name": "side_panel"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../side_panel/side_panel.sc",
+      "matrix": [
+        0.0,
+        0.0,
+        1.0,
+        97.0,
+        1.0,
+        0.0,
+        0.0,
+        0.8618792940723168,
+        0.0,
+        1.0,
+        0.0,
+        2.9928187273229003
+      ],
+      "reuse": true
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../weight_boost/weight_boost.sc",
+      "matrix": [
+        -1.0,
+        0.0,
+        0.0,
+        16.75,
+        0.0,
+        1.0,
+        0.0,
+        37.75844444369343,
+        0.0,
+        0.0,
+        -1.0,
+        14.87881872732271
+      ],
+      "name": "weight_boost"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../weight_boost/weight_boost.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        81.25,
+        0.0,
+        1.0,
+        0.0,
+        37.75844444364727,
+        0.0,
+        0.0,
+        1.0,
+        4.878818727323051
+      ],
+      "reuse": true
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../motor_bracket/motor_bracket.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        24.0,
+        0.0,
+        1.0,
+        0.0,
+        56.76089660484369,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "name": "motor_bracket"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../motor_bracket/motor_bracket.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        54.0,
+        0.0,
+        1.0,
+        0.0,
+        56.76089660484369,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "reuse": true
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../wheel_disc/wheel_disc.sc",
+      "matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        72.04455750125385,
+        1.0,
+        0.0,
+        0.0,
+        9.0
+      ],
+      "name": "wheel_disc"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../wheel_disc/wheel_disc.sc",
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        98.0,
+        -0.2564820244998589,
+        -0.9665490008832732,
+        0.0,
+        72.04455750125385,
+        -0.9665490008832732,
+        0.2564820244998589,
+        0.0,
+        9.0
+      ],
+      "reuse": true
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../tire/tire.sc",
+      "matrix": [
+        0.0,
+        0.0,
+        1.0,
+        1.5,
+        -1.0,
+        0.0,
+        0.0,
+        72.04455750125385,
+        0.0,
+        -1.0,
+        0.0,
+        9.0
+      ],
+      "name": "tire"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../tire/tire.sc",
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        96.5,
+        -1.0,
+        0.0,
+        0.0,
+        72.04455750125385,
+        0.0,
+        1.0,
+        0.0,
+        9.0
+      ],
+      "reuse": true
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../joltik_logo/joltik_logo.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5000000000000001,
+        -0.8660254037844386,
+        11.677922165202531,
+        0.0,
+        0.8660254037844386,
+        0.5000000000000001,
+        23.72675451696473
+      ],
+      "name": "joltik_logo"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../logo_backing/logo_backing.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        5.0,
+        0.0,
+        1.0,
+        0.0,
+        15.295636023816165,
+        0.0,
+        0.0,
+        1.0,
+        27.992818727322422
+      ],
+      "name": "logo_backing"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../servo_mount/servo_mount.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        25.10286512440961,
+        0.0,
+        1.0,
+        0.0,
+        61.94480326117745,
+        0.0,
+        0.0,
+        1.0,
+        27.99281872732297
+      ],
+      "name": "servo_mount"
+    }
+  },
+  {
+    "command": "component.insert_design",
+    "params": {
+      "path": "../charger_port/charger_port.sc",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        20.5,
+        0.0,
+        1.0,
+        0.0,
+        56.30066995619737,
+        0.0,
+        0.0,
+        1.0,
+        17.992818632659986
+      ],
+      "name": "charger_port"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "components": [
+        "main_chassis",
+        "motor_bracket",
+        "servo_mount",
+        "charger_port",
+        "joltik_logo"
+      ],
+      "appearance": "ABS - Yellow"
+    }
+  }
+]
