@@ -18,6 +18,10 @@ for f in fps:
     rows.append(dict(uid=uid(f, seen), ref=f["ref"], val=f["val"], pkg=f["fp"], mpn=p.get("MPN", ""), mfr=p.get("Manufacturer", ""),
                      lcsc=p.get("LCSC", ""), desc=p.get("Description", ""), cls=cls, smd=f["smd"], side=f["side"],
                      x=f["x"], y=f["y"], rot=f["rot"]))
+# LCSC numbers picked in assembly/lcsc_picks.csv (owner-approved), applied only where the board has none.
+picks = {d.strip(): r["lcsc"] for r in csv.DictReader(open(H/"assembly/lcsc_picks.csv")) for d in r["designators"].split(",") if r["lcsc"].startswith("C")}
+for r in rows:
+    if not r["lcsc"]: r["lcsc"] = picks.get(r["uid"], "")
 rows.sort(key=lambda r: (re.sub(r"\d+.*", "", r["ref"]), int((re.search(r"\d+", r["ref"]) or [0])[0]) if re.search(r"\d+", r["ref"]) else 0, r["uid"]))
 def write(name, header, data):
     with open(H/"assembly"/name, "w", newline="") as fh:
