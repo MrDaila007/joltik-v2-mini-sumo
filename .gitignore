@@ -62,3 +62,4 @@ CAD/scripts/local.env
 
 # Brand font is a dependency, not stored in git (licence unknown)
 a_Simpler*.ttf
+/PCB/fab/.work/

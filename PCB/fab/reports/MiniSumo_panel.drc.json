@@ -1,0 +1,983 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T01:15:56",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "MiniSumo_panel.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 80.0221,
+                        "y": 62.552
+                    },
+                    "uuid": "49c271a1-98e9-4681-8c96-d76dc30caaf7"
+                },
+                {
+                    "description": "Reference field of R105",
+                    "pos": {
+                        "x": 78.9418,
+                        "y": 55.351
+                    },
+                    "uuid": "e72bfe6c-8c09-4037-8fd1-a98db843d00c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint 3.3V_SEN",
+                    "pos": {
+                        "x": 52.9968,
+                        "y": 2.492
+                    },
+                    "uuid": "005e3ec6-979d-42f8-8168-874b4c2e6ae0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8310_2",
+                    "pos": {
+                        "x": 77.5507,
+                        "y": 42.479
+                    },
+                    "uuid": "086ceb68-5c69-4df0-91cb-4c168f224ab2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint START_MODULE_2",
+                    "pos": {
+                        "x": 67.4748,
+                        "y": 42.417
+                    },
+                    "uuid": "0e9d5a2c-8432-4562-bea7-7f03edf58836"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint KEY1",
+                    "pos": {
+                        "x": 24.9418,
+                        "y": 34.199
+                    },
+                    "uuid": "0eca533d-b63c-4824-9d6e-fa0eed3818f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8304",
+                    "pos": {
+                        "x": 2.5572,
+                        "y": 27.446
+                    },
+                    "uuid": "236c0b4e-4af0-44df-ade7-3ea15f4a3df2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint DP0",
+                    "pos": {
+                        "x": 33.1848,
+                        "y": 18.113
+                    },
+                    "uuid": "2c311b20-0576-45c7-b633-ee61c6ffdd22"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint 5V_SEN",
+                    "pos": {
+                        "x": 26.1998,
+                        "y": 2.492
+                    },
+                    "uuid": "2c565845-6ed9-43b4-98c0-bd2c203d1dd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint KEY101",
+                    "pos": {
+                        "x": 25.8188,
+                        "y": 73.001
+                    },
+                    "uuid": "2f3613b0-d2ca-4a77-b885-e20cdfa849a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint U106",
+                    "pos": {
+                        "x": 43.2418,
+                        "y": 63.251
+                    },
+                    "uuid": "319369d5-1650-4fa8-8db2-5e403817bb0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint U19",
+                    "pos": {
+                        "x": 68.4418,
+                        "y": 18.699
+                    },
+                    "uuid": "3da8a191-82bc-4e9b-a650-5966fafd8289"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint TSOP",
+                    "pos": {
+                        "x": 15.3918,
+                        "y": 33.999
+                    },
+                    "uuid": "406dd0f1-ba30-436d-82db-c502b93ce42a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint 3.3V_SEN_2",
+                    "pos": {
+                        "x": 52.9968,
+                        "y": 42.544
+                    },
+                    "uuid": "4747cfc7-10ff-4719-ac3b-bfabdbaca1e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint KEY3",
+                    "pos": {
+                        "x": 33.9418,
+                        "y": 34.199
+                    },
+                    "uuid": "588ee4b2-9da5-4dd5-bb03-4a422dcd3c41"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint XT30U",
+                    "pos": {
+                        "x": 67.8918,
+                        "y": 27.699
+                    },
+                    "uuid": "5c7c6e52-1bbf-48c6-99f8-3041b75cb403"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint U115",
+                    "pos": {
+                        "x": 2.8318,
+                        "y": 47.497
+                    },
+                    "uuid": "60d76a67-87c3-47f4-8472-282e2a6d2bde"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint 5V_SEN_2",
+                    "pos": {
+                        "x": 26.1998,
+                        "y": 42.544
+                    },
+                    "uuid": "61f27be7-54c3-46f6-b2f9-526673300946"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'R_2512_6332Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 70.4418,
+                        "y": 23.099
+                    },
+                    "uuid": "7a94ed3a-90f9-46bd-b7d3-9989aed2e1e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint TSOP_2",
+                    "pos": {
+                        "x": 15.3918,
+                        "y": 74.051
+                    },
+                    "uuid": "7d57f0cc-096b-46da-ac5e-70112cca7518"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 74.9418,
+                        "y": 10.199
+                    },
+                    "uuid": "7f5a2d5a-63eb-4f66-a35f-4b81da5ab293"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'R_2512_6332Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R104",
+                    "pos": {
+                        "x": 70.4418,
+                        "y": 63.151
+                    },
+                    "uuid": "852b31d2-56b5-475a-89e3-fbeee66bcf7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint START_MODULE",
+                    "pos": {
+                        "x": 67.4748,
+                        "y": 2.365
+                    },
+                    "uuid": "8c7dc4dd-e2b2-4a2f-bd79-37207e3f124c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8310",
+                    "pos": {
+                        "x": 77.5507,
+                        "y": 2.427
+                    },
+                    "uuid": "94fa2bf2-21d8-4baa-af76-7aea7535f5a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint DP100",
+                    "pos": {
+                        "x": 33.1848,
+                        "y": 58.165
+                    },
+                    "uuid": "99dddf74-6049-43c9-a962-0768125dd574"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8301_2",
+                    "pos": {
+                        "x": 2.5532,
+                        "y": 42.479
+                    },
+                    "uuid": "9ab28fb8-5d49-41ad-8a39-4b4dfe283b5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8301",
+                    "pos": {
+                        "x": 2.5532,
+                        "y": 2.427
+                    },
+                    "uuid": "a0622a2e-f910-4907-8509-920ef0127789"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint XT30U_2",
+                    "pos": {
+                        "x": 67.8918,
+                        "y": 67.751
+                    },
+                    "uuid": "aa6deaf6-66ee-46fd-953a-bf09857eb480"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint U119",
+                    "pos": {
+                        "x": 69.7418,
+                        "y": 58.751
+                    },
+                    "uuid": "afcbe31b-990c-414d-98b3-6eb5dc434ad2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint U15",
+                    "pos": {
+                        "x": 2.8318,
+                        "y": 7.445
+                    },
+                    "uuid": "b55c4e3b-4a3e-466c-82b9-d34b51c2decb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint KEY103",
+                    "pos": {
+                        "x": 35.4708,
+                        "y": 73.001
+                    },
+                    "uuid": "b687bb14-1ba2-44f0-936b-8e8d012a4a3d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint L101",
+                    "pos": {
+                        "x": 74.9418,
+                        "y": 50.251
+                    },
+                    "uuid": "bb446f14-6924-40f2-820c-62102548695e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8304_2",
+                    "pos": {
+                        "x": 2.5572,
+                        "y": 67.498
+                    },
+                    "uuid": "d0174f2e-23cc-41d0-80a4-a4220373ef0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8307",
+                    "pos": {
+                        "x": 77.5507,
+                        "y": 27.446
+                    },
+                    "uuid": "d50b6450-c13e-4ef8-ba69-a86cf7314a10"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint U113",
+                    "pos": {
+                        "x": 5.4218,
+                        "y": 73.913
+                    },
+                    "uuid": "ef7221af-07b5-495d-84d0-c336f764c6f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8307_2",
+                    "pos": {
+                        "x": 77.5507,
+                        "y": 67.498
+                    },
+                    "uuid": "f0e68492-677a-4f3a-8dda-028397a7e87d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "items": [
+                {
+                    "description": "Footprint U13",
+                    "pos": {
+                        "x": 5.4218,
+                        "y": 33.861
+                    },
+                    "uuid": "f4a93ae4-1194-459e-a7fa-e480f795d3f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint U107",
+                    "pos": {
+                        "x": 56.5418,
+                        "y": 63.251
+                    },
+                    "uuid": "fb36672e-cd22-48bb-bcb1-f4dba25da100"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint JP2",
+                    "pos": {
+                        "x": 7.1418,
+                        "y": 26.099
+                    },
+                    "uuid": "14f692dc-dad6-499c-937d-a1650c003e75"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 13.8418,
+                        "y": 5.099
+                    },
+                    "uuid": "45fbeabb-d163-427f-a677-594b4666483e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint JP101",
+                    "pos": {
+                        "x": 27.4418,
+                        "y": 50.701
+                    },
+                    "uuid": "9c687391-eaff-441c-8397-07b75f7846b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MiniSumo_Motor'",
+            "items": [
+                {
+                    "description": "Footprint JP102",
+                    "pos": {
+                        "x": 8.0418,
+                        "y": 69.101
+                    },
+                    "uuid": "bc98e2a1-87f1-499d-a47f-679382a6842d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of C136 on F.Silkscreen",
+                    "pos": {
+                        "x": 75.230548,
+                        "y": 45.241
+                    },
+                    "uuid": "36bc031d-51f8-4954-ad20-2ff33cf1f82f"
+                },
+                {
+                    "description": "Reference field of L101",
+                    "pos": {
+                        "x": 74.9418,
+                        "y": 43.751
+                    },
+                    "uuid": "7ef9df55-2563-4700-8960-a5deaac1bf49"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of L101",
+                    "pos": {
+                        "x": 74.9418,
+                        "y": 43.751
+                    },
+                    "uuid": "7ef9df55-2563-4700-8960-a5deaac1bf49"
+                },
+                {
+                    "description": "Pad 1 [DRV8874_+5V] of C136 on F.Cu",
+                    "pos": {
+                        "x": 74.4668,
+                        "y": 46.151
+                    },
+                    "uuid": "d7f0979a-5517-4e5b-bacf-cd6172e28570"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R106",
+                    "pos": {
+                        "x": 74.3418,
+                        "y": 60.551
+                    },
+                    "uuid": "977f4469-2b83-43df-9955-dd181f8f3f71"
+                },
+                {
+                    "description": "Pad 2 [DRV8874_BAT_SYS] of R104 on F.Cu",
+                    "pos": {
+                        "x": 73.4043,
+                        "y": 63.151
+                    },
+                    "uuid": "33c276d3-40da-4737-ad21-acecfa03009d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R105",
+                    "pos": {
+                        "x": 78.9418,
+                        "y": 55.351
+                    },
+                    "uuid": "e72bfe6c-8c09-4037-8fd1-a98db843d00c"
+                },
+                {
+                    "description": "Pad 2 [DRV8874_GND] of C135 on F.Cu",
+                    "pos": {
+                        "x": 77.3168,
+                        "y": 54.151
+                    },
+                    "uuid": "ad15cb83-49cb-42ee-9ab5-3efdfb791f19"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R105",
+                    "pos": {
+                        "x": 78.9418,
+                        "y": 55.351
+                    },
+                    "uuid": "e72bfe6c-8c09-4037-8fd1-a98db843d00c"
+                },
+                {
+                    "description": "Pad 1 [DRV8874_BAT_IN] of R105 on F.Cu",
+                    "pos": {
+                        "x": 77.1668,
+                        "y": 56.351
+                    },
+                    "uuid": "8b79e0af-bd87-4099-9d31-faf225ab4723"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R110",
+                    "pos": {
+                        "x": 5.1418,
+                        "y": 58.681
+                    },
+                    "uuid": "0c840bc8-4893-4648-85df-488506aa50c8"
+                },
+                {
+                    "description": "Reference field of R103",
+                    "pos": {
+                        "x": 7.522161,
+                        "y": 56.527859
+                    },
+                    "uuid": "2784c0b5-2747-4aec-8ebd-6638d7bf19a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Polygon of U124 on B.Silkscreen",
+                    "pos": {
+                        "x": 13.4918,
+                        "y": 59.661
+                    },
+                    "uuid": "28366920-e7bf-46b9-855c-079f70e7844b"
+                },
+                {
+                    "description": "Reference field of U124",
+                    "pos": {
+                        "x": 14.9418,
+                        "y": 60.551
+                    },
+                    "uuid": "4b781739-a810-405b-ae3b-87690825b8d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'R' on B.Silkscreen",
+                    "pos": {
+                        "x": 23.659799,
+                        "y": 40.814
+                    },
+                    "uuid": "7c43f107-6755-437e-9d3e-155b5ba902d7"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_3_1",
+                    "pos": {
+                        "x": 23.674033,
+                        "y": 40.052
+                    },
+                    "uuid": "e1ac7e00-2615-46cb-ada4-bca305078713"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text '+5' on B.Silkscreen",
+                    "pos": {
+                        "x": 26.1998,
+                        "y": 40.814
+                    },
+                    "uuid": "22ba1eba-ad7f-4d61-9f07-a8efdf5febfc"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_3_3",
+                    "pos": {
+                        "x": 25.674033,
+                        "y": 40.052
+                    },
+                    "uuid": "b06df6a6-525e-4264-bb9f-d382251563ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'G' on B.Silkscreen",
+                    "pos": {
+                        "x": 28.7398,
+                        "y": 40.814
+                    },
+                    "uuid": "832c194c-6390-439e-8de4-dea178c64eef"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_3_6",
+                    "pos": {
+                        "x": 28.674033,
+                        "y": 40.052
+                    },
+                    "uuid": "ad38e323-4904-4eb2-9769-41a1823c4857"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'R' on B.Silkscreen",
+                    "pos": {
+                        "x": 54.2668,
+                        "y": 40.814
+                    },
+                    "uuid": "15ee2716-f610-463a-94a5-157dfbd074cb"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_4_5",
+                    "pos": {
+                        "x": 54.348066,
+                        "y": 40.052
+                    },
+                    "uuid": "bca4fdd1-09a0-4740-89a0-80a66969f66d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 56.8068,
+                        "y": 40.814
+                    },
+                    "uuid": "3cc50366-0034-4f99-8113-b24c54c6c161"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_4_7",
+                    "pos": {
+                        "x": 56.348066,
+                        "y": 40.052
+                    },
+                    "uuid": "9dd21512-fd43-4fb0-97ba-4ec342677a7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 49.1868,
+                        "y": 40.814
+                    },
+                    "uuid": "01c2cd6f-54d3-41e3-af69-47b7014877c3"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_4_1",
+                    "pos": {
+                        "x": 50.348066,
+                        "y": 40.052
+                    },
+                    "uuid": "cf32eabd-d78b-45ae-b349-e3867fe4e1cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'G' on B.Silkscreen",
+                    "pos": {
+                        "x": 51.7268,
+                        "y": 40.814
+                    },
+                    "uuid": "793ec3ab-573f-42b4-ab6c-dbf1089d6496"
+                },
+                {
+                    "description": "NPTH pad of KiKit_MB_4_2",
+                    "pos": {
+                        "x": 51.348066,
+                        "y": 40.052
+                    },
+                    "uuid": "620e7f4f-1fb5-448b-82ff-550b7d46575b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
