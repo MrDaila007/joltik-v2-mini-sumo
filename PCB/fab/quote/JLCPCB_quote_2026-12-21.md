@@ -15,3 +15,6 @@ Common settings: FR-4 TG135, 4 layers, 1.6 mm, 80.02 x 88.1 mm (4 layers detecte
 Shipping estimate: 22.23 (DHL Express, 2-4 business days), weight 0.24 kg (0.26 kg with filled vias).
 
 Open: why Single PCB is 21.40 cheaper than Panel by Customer (and whether Single PCB is allowed for a pre-made panel with tabs and bites and with assembly) is not known; ask JLCPCB support. Panel Format Column/Row values for two different boards are unknown. LeadFree HASL price not yet seen. Whether plugged/epoxy via filling is compatible with 0.7/0.3 mm vias in HTSSOP pads is not confirmed by the site.
+
+## Update 2026-12-22 (screenshot): LeadFree HASL selected
+Panel by Customer, white mask, black silk, LeadFree HASL, via covering line $0.00 (Plugged presumed; "Via Plating Method" still $3.41, state unclear): engineering fee 25.00 + surface finish 5.20 + colour 5.00 + board 4.90 + via plating method 3.41 = **43.51**. Site note: white + LeadFree HASL + 1 oz is a rare combination, may take longer and "extra charge" may apply (not shown in the lines); site recommends green. Epoxy variant would be about 61 (my sum, not shown on screen).
