@@ -27,6 +27,7 @@ rows.sort(key=lambda r: (re.sub(r"\d+.*", "", r["ref"]), int((re.search(r"\d+", 
 # so the factory skips them and the owner buys and hot-air solders them (moved from SMD to the hand list; not in BOM/CPL).
 LCSC_OVERRIDE = {"C32": "C5449000", "C132": "C5449000"}
 HOLD = {"U106", "U107"}
+WIRE = re.compile(r"^Wire_PTH_")  # M1/M2/M101/M102 motor wire pads: hand-soldered, no LCSC part, not in factory BOM/CPL
 for r in rows:
     r["lcsc"] = LCSC_OVERRIDE.get(r["uid"], r["lcsc"])
     if r["uid"] in HOLD and r["cls"] == "SMD": r["cls"] = "HAND"; r["hold"] = True
@@ -77,10 +78,10 @@ for n, (table, mirror) in PROFILES.items():
 flag = sorted({r["pkg"] for r in smd if UNKNOWN.match(r["pkg"])})
 print("oriented families without a published rule (raw):", flag)
 write("panel_handsolder_THT.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side", "Board", "Note"],
-      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)" if r.get("hold") else "module/connector/header: owner hand-solders")] for r in hand])
+      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders")] for r in hand])
 write("panel_DNP.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side"], [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"]] for r in dnp])
 write("panel_BOM_full.csv", ["Designator", "Class", "Value", "Footprint", "MPN", "Manufacturer", "LCSC", "Side"],
       [[r["uid"], r["cls"], r["val"], r["pkg"], r["mpn"], r["mfr"], r["lcsc"], r["side"]] for r in rows])
-miss = [r for r in smd + hand if not r["lcsc"]]
+miss = [r for r in smd + hand if not r["lcsc"] and not WIRE.match(r["pkg"])]
 write("panel_missing_LCSC.csv", ["Designator", "Class", "Value", "Footprint", "MPN"], [[r["uid"], r["cls"], r["val"], r["pkg"], r["mpn"]] for r in miss])
 print(f"SMD parts {len(smd)} in {len(g)} lines; HAND {len(hand)}; DNP {len(dnp)}; missing LCSC {len(miss)} ({sum(1 for r in smd if not r['lcsc'])} SMD); CPL rows {len(cpl)}; bottom {sum(1 for c in cpl if c[3]=='Bottom')}")
