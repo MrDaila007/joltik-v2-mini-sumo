@@ -8,11 +8,11 @@ Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0
 
 ## A. Decisions for you
 
-1. **[D] Surface finish:** HASL lead-free or ENIG. The job file carries "HAL lead-free" as a placeholder only.
+1. ~~Surface finish~~ **decided: HASL lead-free** (job file and README updated).
 2. **[D] Fabricator:** Elecrow, JLCPCB or PCBWay (all three quote-only; no prices are published). Pick after the answers in section B.
-3. **[D] DNP confirmation:** R9, R10 are DNP as you asked. R109, R110 (DRV8874 pull-up copies) and D101 (SMBJ15A clamp, DRV8874) are also flagged DNP in the board file. Confirm that is intended: with R109/R110 and R9/R10 all unpopulated, check that the I2C buses still have pull-ups somewhere (power review assumes 4.7 kOhm to 3.3 V, one pair per bus) [U].
-4. **[D] TA6586 board and 3S:** TA6586 absolute max is 15 V, full 3S is 13.05 V, and the TA6586 board has no clamp (the SMBJ15A D1 footprint exists only on DRV8874). Either mark the TA6586 board "2S only" (silk or BOM note) or add a D1 footprint. Also check the D1 clamp voltage against the 25 V capacitor rating (no D1 datasheet in `docs/datasheets`) [U].
-5. **[D] AP63205 buck, 1 oz vs 2 oz copper:** the datasheet thermal figure assumes 2 oz; the board is 1 oz (35 um) outer, 0.5 oz inner. Estimated conduction loss is 0.36 W at 2 A (about 32 K) [C]; margin at 2 A is not shown [U]. Decide: keep 1 oz and limit 5 V load (layout report: 0.93 A worst case), or order 2 oz outer (then min track 0.25 mm, which this layout does not meet).
+3. ~~DNP confirmation~~ **decided:** D101 (SMBJ15A) is populated (now in the SMD BOM/CPL). R9, R10, R109, R110 stay DNP until the OLED module pull-ups are measured; check at bring-up that each I2C bus has a pull-up somewhere [U].
+4. ~~TA6586 board and 3S~~ **decided:** TA6586 stays 2S only; no passive clamp can hold the rail below 15 V. Mark the TA6586 board "2S only" in silk or a BOM note [D, still to do]. 3S needs an active clamp (schematic change, not done).
+5. ~~AP63205 1 oz vs 2 oz~~ **decided:** 1 oz outer / 0.5 oz inner kept, 5 V load limit about 1 A (layout worst case 0.93 A). Measure buck temperature at 0.9 A on the bench.
 6. **[D] Panel rails:** the boards stay solidly joined to the top and bottom rails (no bites there). Rails must be removed by hand (cut or saw). Accept, or ask Layout for a break-away along the rails.
 7. **[D] Whether to treat any revision as production.** AGENTS.md requires your separate approval; nothing here is a production release.
 
@@ -46,7 +46,7 @@ Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0
 ## E. Parts and files
 
 1. **LCSC gaps:** 62 SMD and 18 hand parts have no LCSC number (list: `fab/assembly/panel_missing_LCSC.csv`). 0805/0603 generic passives (100nF, 1uF, 22nF, 10k, 0R, 100k, 100R, 2.2k, 12k), C14/C114 (Panasonic EEE-FK1E471P, a different maker than C11/C13 FZ470UF25V90RV0113 on the same footprint: confirm the mix is intended), Q1 MMBT3904, ten SN74LVC1G17, and all headers, OLED, JST XH, HC-06, RP2040-Zero, XT30U-M. Pick parts; do not guess LCSC numbers.
-2. **CPL rotation:** raw KiCad values, no JLCPCB offset table, 58 of 107 parts on the bottom. Check every IC, electrolytic and the polarised parts in the fabricator's placement preview.
+2. **CPL rotation:** raw KiCad values, no JLCPCB offset table, 59 of 108 parts on the bottom. Check every IC, electrolytic and the polarised parts in the fabricator's placement preview.
 3. Gerbers were rendered with a Python library only (see `fab/README.md`), never in a fabricator viewer or CAM. Open them in the fabricator's online viewer before paying.
 4. Hand-solder: 22 parts (modules, headers, DIP-8 TA6586, JST, XT30U, TSOP, OLED), list in `fab/assembly/panel_handsolder_THT.csv`.
 5. Panel size is now 80.02 x 88.10 mm in `docs/review/rev21-fabrication-cost.md` (was 90.02). Re-quote with this size. Panel project settings are looser than the board rules (hole-to-hole 0.35, text 0.8): the strict rerun was clean, but fix for future regenerations.
@@ -55,7 +55,7 @@ Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0
 
 ## Decisions made with the owner (2026-12-21, step by step)
 
-1. **D1 (SMBJ15A) on DRV8874:** populated, DNP removed (commit 27a3bcb). BOM/CPL must be re-exported.
+1. **D1 (SMBJ15A) on DRV8874:** populated, DNP removed (commit 27a3bcb). BOM/CPL re-exported: D101 is in the SMD set (108 parts).
 2. **R9/R10 (R109/R110) I2C pull-ups:** stay DNP until the OLED module pull-ups are measured.
 3. **TA6586 and 3S:** no TVS can hold the rail under 15 V while not conducting at 13.05 V (TVS clamp is well above stand-off; SMBJ15A ~24 V from memory, no datasheet in repo). The board stays 2S only; 3S needs an active clamp (schematic change, not done).
 4. **Finish:** HASL lead-free.

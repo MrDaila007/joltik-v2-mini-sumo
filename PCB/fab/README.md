@@ -1,6 +1,6 @@
 # Joltik V2 Rev 2.1 fabrication outputs (DRAFT export, not a production release)
 
-Generated 2026-12-21 by the Manufacturing Engineer role from `panel/MiniSumo_panel.kicad_pcb` (sha256 `0b4ab62f...`, full value in the hash table; re-exported 2026-12-21 after review round 4, from board commit 2a2e2d2 plus the rebuilt panel) built by `scripts/panelize.py`. No `.kicad_pcb`/`.kicad_pro` was edited. Nothing was ordered.
+Generated 2026-12-21 by the Manufacturing Engineer role from `panel/MiniSumo_panel.kicad_pcb` (sha256 `7cdac537...`, full value in the hash table; re-exported 2026-12-21 from the DRV8874 board after commit 27a3bcb (D1/D101 populated) and the rebuilt panel; TA6586 board unchanged since round 4) built by `scripts/panelize.py`. No `.kicad_pcb`/`.kicad_pro` was edited. Nothing was ordered.
 
 **Status: DRAFT.** DRC gate passed (measured, below) but no independent review (Verification role) of these files exists; the Gerbers were only checked visually with a Python renderer. Per `AGENTS.md` this is not a production release.
 
@@ -22,10 +22,10 @@ Reports: `reports/*.drc.json` (re-run on the round-4 files, results unchanged: s
 | `gerber_panel/` | Same files unzipped, plus drill map PDFs (not in the zip) |
 | `MiniSumo_TA6586_gerber_drill.zip`, `gerber_TA6586/` | Per-board reference set |
 | `MiniSumo_DRV8874_gerber_drill.zip`, `gerber_DRV8874/` | Per-board reference set |
-| `assembly/panel_{JLCPCB,PCBWay,Elecrow}_BOM_SMD.csv` | SMD-only BOM for factory assembly, 107 parts in 29 lines |
-| `assembly/panel_{JLCPCB,PCBWay,Elecrow}_CPL_SMD.csv` | SMD-only position file, 107 rows (identical content in all three; columns Designator, Mid X, Mid Y, Layer, Rotation) |
+| `assembly/panel_{JLCPCB,PCBWay,Elecrow}_BOM_SMD.csv` | SMD-only BOM for factory assembly, 108 parts in 30 lines |
+| `assembly/panel_{JLCPCB,PCBWay,Elecrow}_CPL_SMD.csv` | SMD-only position file, 108 rows (identical content in all three; columns Designator, Mid X, Mid Y, Layer, Rotation) |
 | `assembly/panel_handsolder_THT.csv` | 22 hand-solder parts (with a Board column) |
-| `assembly/panel_DNP.csv` | 5 DNP parts |
+| `assembly/panel_DNP.csv` | 4 DNP parts |
 | `assembly/panel_BOM_full.csv` | All 134 parts with class (SMD / HAND / DNP) |
 | `assembly/panel_missing_LCSC.csv` | 80 SMD+hand parts without an LCSC field |
 | `reports/gerber_panel_*.png` | Renders of the exported Gerbers (see Gerber check) |
@@ -36,7 +36,7 @@ Layer files in the panel zip: `F_Cu.gtl`, `Inner1.g1`, `Inner2.g2`, `B_Cu.gbl`, 
 
 ## Origin and stackup (how the panel files differ from the source file)
 
-The panel `.kicad_pcb` has **no stackup block** and its aux origin is (100, 90), outside the board. To avoid editing it, Gerbers, drill and CPL were produced from a **copy** (`.work/panel2/`) with (a) stackup written by `set_stackup.mjs`: 1.6 mm, 35 um outer / 17.5 um inner copper (1 oz / 0.5 oz), HAL lead-free (finish is a placeholder, owner has not chosen), (b) aux origin set to the lower-left of the outline (0, 83.104). Geometry is identical to the source panel. Measured: Gerber Edge.Cuts spans X 0..80.022, Y 0..88.104 mm; NPTH tooling holes at (2.5, 2.5) and (77.522, 85.604), so Gerber, drill and CPL share one origin, Y up. Per-board sets use the board's own file with absolute origin and no stackup block (job file copper thickness not set): reference only.
+The panel `.kicad_pcb` has **no stackup block** (copper weight) and its aux origin is (100, 90), outside the board. To avoid editing it, Gerbers, drill and CPL were produced from a **copy** (`.work/panel4/`) with (a) stackup written by `set_stackup.mjs`: 1.6 mm, 35 um outer / 17.5 um inner copper (1 oz / 0.5 oz), HASL lead-free (owner decision), (b) aux origin set to the lower-left of the outline (0, 83.104). Geometry is identical to the source panel. Measured: Gerber Edge.Cuts spans X 0..80.022, Y 0..88.104 mm; NPTH tooling holes at (2.5, 2.5) and (77.522, 85.604), so Gerber, drill and CPL share one origin, Y up. Per-board sets use the board's own file with absolute origin and no stackup block (job file copper thickness not set): reference only.
 
 Copper weight is recorded in the job file only. **Say "4 layer, 1 oz outer / 0.5 oz inner" in the order form**; also leave a comment that Inner1 = 2nd layer, Inner2 = 3rd layer.
 
@@ -44,15 +44,16 @@ Copper weight is recorded in the job file only. **Say "4 layer, 1 oz outer / 0.5
 
 - Panel 80.02 x 88.10 mm (measured). `docs/review/rev21-fabrication-cost.md` says 90.02 x 88.10: that number is stale or wrong; re-quote with 80.02.
 - Holes in the panel (from the drill report): PTH 0.30 (249), 0.40 (54), 0.80 (16), 0.889 (50), 0.914 (54), 0.95 (8), 1.00 (8), 1.016 (6), 2.5 (4) = 449 plated; NPTH 0.5 (28 mouse bites), 2.0 (4 tooling), 3.0 (8) = 40 unplated.
+- Finish: HASL lead-free (owner decision). Copper 1 oz outer / 0.5 oz inner (owner decision).
 - Smallest drill 0.30 mm, via 0.7/0.3 per `docs/fabrication-rules.md` (rules from the project, not re-measured here).
 
 ## Assembly instructions
 
-1. Scope: factory places SMD only (107 parts, both sides: 49 top, 58 bottom), owner hand-solders THT. Whether each fabricator accepts SMD-only assembly with THT left out is **unconfirmed** (see cost note). Ask before ordering.
+1. Scope: factory places SMD only (108 parts, both sides: 49 top, 59 bottom), owner hand-solders THT. Whether each fabricator accepts SMD-only assembly with THT left out is **unconfirmed** (see cost note). Ask before ordering.
 2. JLCPCB: upload Gerber zip, enable assembly, both sides, upload `panel_JLCPCB_BOM_SMD.csv` (Comment, Designator, Footprint, "LCSC Part #") and `panel_JLCPCB_CPL_SMD.csv` (Designator, Mid X, Mid Y, Layer, Rotation). Every CPL designator is in the BOM. 62 SMD BOM lines/parts have an empty LCSC column: fill from the JLCPCB parts library at upload; do not guess.
 3. PCBWay: `panel_PCBWay_BOM_SMD.csv` (Line#, Qty, Designator, MPN, Manufacturer, Description, Package, Type). Turnkey sourcing is by MPN; lines without MPN (generic R/C) need the value and package, which are in Description/Package. Use `panel_PCBWay_CPL_SMD.csv`. Panel: use the "Different design in panel" option (2 designs).
 4. Elecrow: the Elecrow BOM template is **not documented in any skill and was not seen**; `panel_Elecrow_BOM_SMD.csv` is a generic MPN/LCSC layout. Re-map into Elecrow's template when it is available.
-5. DNP (not in any BOM/CPL, not populated): R9, R10 (TA6586 pull-ups), R109, R110 (DRV8874 copies of the same), D101 (SMBJ15A, DRV8874). R9/R10 are DNP as requested; R109/R110/D101 were also flagged DNP in the board file, confirm intended. The schematics have no DNP flag set on any part (the PCB flag is the only source).
+5. DNP (not in any BOM/CPL, not populated): R9, R10 (TA6586 I2C pull-ups) and R109, R110 (DRV8874 copies of the same). Owner decision: they stay DNP until the OLED module pull-ups are measured. D101 (SMBJ15A clamp, DRV8874) is now populated (DNP removed in commit 27a3bcb) and is in the SMD BOM/CPL (bottom side, LCSC C188412 from the board field). The TA6586 board has no clamp (2S only, owner decision).
 6. Included as requested: R5, R6 (10R, 0603, top), C38 (100nF 50V, 0603, top), C14 (470uF 25V electrolytic, bottom, no LCSC). DRV8874 refs are +100 (R105, R106, C114 ...).
 7. Not placed (no part): test points TP*, solder jumpers JP1/JP2/JP101/JP102 (set by hand), fiducials, mounting/tooling holes.
 
@@ -63,7 +64,7 @@ Copper weight is recorded in the job file only. **Say "4 layer, 1 oz outer / 0.5
 ## Caveats on the CPL (unverified, no sample assembly done)
 
 - Positions and rotation are raw KiCad values (kicad-cli, mm, aux origin). No JLCPCB rotation-offset table was applied; the skill notes JLCPCB uses different rotation conventions for some packages. **Check every polarised part in the fabricator's placement preview**: U16-U24, U116-U124 (SOT-23-5 and TSSOP/VSSOP ICs), U17, U18/U118 (TSOT-23-6), U19/U119 (VSSOP-10), U106/U107 (HTSSOP-16 EP), U124/U24, Q1, D101 (DNP), L1/L101, KEY1/3/101/103 and electrolytics C11, C13, C14, C111, C113, C114 (polarity).
-- 58 of 107 parts are on the bottom side. Bottom rotation and X mirroring conventions are the most common source of 180-degree errors: confirm in the preview for each bottom IC and electrolytic.
+- 59 of 108 parts are on the bottom side. Bottom rotation and X mirroring conventions are the most common source of 180-degree errors: confirm in the preview for each bottom IC and electrolytic.
 - Coordinates are in the panel frame. Fiducial positions are in the Gerbers only (not in CPL).
 - Footprints with a 3D-model or footprint-library warning (38 lib_footprint_issues) are unrelated to placement but mean the libraries `BackupProjects_...import-fps` and `MiniSumo_Motor` were not in the CLI's table.
 
@@ -91,7 +92,7 @@ Note the footprint-only parts (0805 caps/resistors) also have no MPN: on PCBWay 
 2. Mouse bites: now 28 NPTH holes of 0.5 mm at 1.0 mm pitch (measured in `MiniSumo_panel-NPTH.drl`, rows at Y 43.05 and 45.05, two 7-hole groups each at two tabs). Whether the fabricators accept 0.5 mm NPTH bites on a 6 mm tab, and the 0.5 mm hole against their minimum for NPTH, is **unverified**; ask. The solid joint between each board and the top/bottom rail (no bites there) is as designed by the panel script: remove the rails by hand.
 3. Gerbers were opened with a Python renderer (see Gerber check), not a fabricator viewer; check in the fabricator's online viewer or GerbView too, especially the narrowed mask openings (0.24 mm, Elecrow bridge 0.25 mm unverified) and the U13 pad 1 distance to outline (0.6585 mm < 0.7 mm rule, from the decision note, not re-measured here).
 4. SMD-only assembly acceptance, per-fabricator Elecrow BOM template, and prices are unconfirmed.
-5. Surface finish not chosen (HAL lead-free in the job file is a placeholder).
+5. Surface finish chosen by the owner: HASL lead-free (written into the panel job file).
 6. Duplicate designators on THT parts (see hand-solder list).
 7. 62 SMD parts have no LCSC number; rotation table not applied.
 
@@ -101,29 +102,28 @@ gerbv and a kicad-cli Gerber renderer are not installed. I parsed `gerber_panel/
 
 
 ## Hashes (sha256)
-
-    bc76fb8714e24860296f806bb416dd044a9fd8f890b315a20f0928ec7a84ec6a  fab/MiniSumo_DRV8874_gerber_drill.zip
-    47fcd3ca36c3c7da92a32027fa77d36b88b9e08d7ad4d4e0e33e09110c35d256  fab/MiniSumo_panel_gerber_drill.zip
-    2dddeba0930db25dc88ea01d9a3adb90caffd584a715242dd7562e464a7d9c12  fab/MiniSumo_TA6586_gerber_drill.zip
-    d8b6b037936c3ff7c291816cdf9eb233f94f7aff61d7658098b69eae9dcca046  fab/assembly/panel_BOM_full.csv
-    cf58814bf85f83441176dcc2f90a53ad2d9f46c998cbef032e73dcc3eb0ef6ea  fab/assembly/panel_DNP.csv
-    53e16f02e61ca576f6e4bedf777bd53a052fd090a228e59c0e2fc37b1861494d  fab/assembly/panel_Elecrow_BOM_SMD.csv
-    f5904c47965f6727c1cdcf563b8ee79a43b90fc095f918e727647c83ab0b6cca  fab/assembly/panel_Elecrow_CPL_SMD.csv
+    7ff01966c26093227992d7d5df1ec09e14a71b81d1c1b4154e4f4e5b87a6e8be  fab/MiniSumo_DRV8874_gerber_drill.zip
+    6bd0847c7d1e5d8f7b2e5ee2704c4842de0bca1793356c9fbc3ee2a560b635d5  fab/MiniSumo_panel_gerber_drill.zip
+    d1e64a7777e2514fa2cb9ecbe26ffefbd9c863f796d46a45ced8444c39e7e420  fab/MiniSumo_TA6586_gerber_drill.zip
+    eea4dd3114c2c14b112072dc0b16d3e02bec138dd35f45070aca5cfee04e5e4b  fab/assembly/panel_BOM_full.csv
+    779c841b85d4fed9dd8ad62a60ae6a862b6bb87054b88a56c0199f9e081416ad  fab/assembly/panel_DNP.csv
+    e46a106cb0b3788d3f01e97b4fa91ddbed6b43dc29aaef2354dac0b158c5cd74  fab/assembly/panel_Elecrow_BOM_SMD.csv
+    a0a90b25ad74e6b3702623b3d4a091020195084cacefd4c3786e21b51c6d7d1c  fab/assembly/panel_Elecrow_CPL_SMD.csv
     993a78c6acfa177402b2a52897831e68f45a6007d9b60b1e0a5cc5fe0f31d9cc  fab/assembly/panel_handsolder_THT.csv
-    7ed41edc5dce40f01068587c91387a2c7ec3efd847f887d93b973615c80e7968  fab/assembly/panel_JLCPCB_BOM_SMD.csv
-    f5904c47965f6727c1cdcf563b8ee79a43b90fc095f918e727647c83ab0b6cca  fab/assembly/panel_JLCPCB_CPL_SMD.csv
+    7ca79f15bc87ad0f6cc8dacf0eb685a23f5b759c178129e4d61f0da0b31cc313  fab/assembly/panel_JLCPCB_BOM_SMD.csv
+    a0a90b25ad74e6b3702623b3d4a091020195084cacefd4c3786e21b51c6d7d1c  fab/assembly/panel_JLCPCB_CPL_SMD.csv
     10d61fc358da02e7945f2acdf87686d9bd81fc1150c8b704ea527617ec470639  fab/assembly/panel_missing_LCSC.csv
-    6f954baf4860c06e53f7bf4136767ea0ce7943e420f89a603e5e377755138e3f  fab/assembly/panel_PCBWay_BOM_SMD.csv
-    f5904c47965f6727c1cdcf563b8ee79a43b90fc095f918e727647c83ab0b6cca  fab/assembly/panel_PCBWay_CPL_SMD.csv
-    2302134a3f90ff3ebccc9f5dffcc84acd5f5a9374a8aaed881600b3cbb56d638  fab/reports/MiniSumo_DRV8874.drc.json
-    71d2674a8372f8dbdf649a8bde23c8fb048b116295519338f36606f91c4cf34b  fab/reports/MiniSumo_panel.drc.json
-    dff062a984fb6ddb1ecdb8e76cda85a314023dc5932547c0552c85d63ee098d6  fab/reports/MiniSumo_TA6586.drc.json
-    f52081efe4d02b9489414318fd1d0c40631c3042bb2201ef240bd2c72dc7e386  fab/reports/gerber_panel_bottom.png
-    4c2521abd71b9f8a42096f6ae1f19361239b180af27f43589156884180adaf39  fab/reports/gerber_panel_inner1.png
-    b641a12de3cc257921bd61431bb9b6c91be1c54144552071b9d562de6344b5ee  fab/reports/gerber_panel_inner2.png
-    8283133279f091a2c6b68535122030ea66ac206d8b56110dddff12ed6073983c  fab/reports/gerber_panel_outline.png
-    ba3437f8ffbcb8272e5f2a90fd1fa531fef6fa31b857eb6289cf502772affce2  fab/reports/gerber_panel_top.png
+    4d114d0170191e91bb9e9dc2df4ff318c087663f709f454050ad775e4cf9b26d  fab/assembly/panel_PCBWay_BOM_SMD.csv
+    a0a90b25ad74e6b3702623b3d4a091020195084cacefd4c3786e21b51c6d7d1c  fab/assembly/panel_PCBWay_CPL_SMD.csv
+    f5b99da4b98851da8daa31667785940c724dd518d8358a4172a2d7c98e42b759  fab/reports/MiniSumo_DRV8874.drc.json
+    c79b47e79982d119f69b9de14cc15fb9d5e3f0f5ff2942cc822cbdf6057177ac  fab/reports/MiniSumo_panel.drc.json
+    5928c1c9eea78ab656aee2d1140638be61873e0e357b0a53b309a30451550152  fab/reports/MiniSumo_TA6586.drc.json
+    9c2b4d6b47b4c7d889b20c57f5c4b9e23227fe5b1d66e93e8537436f941a2f69  fab/reports/gerber_panel_bottom.png
+    d800036c26f3501c3f3c87d45aaf23693ae4684e3decb73fcbf65b534e088f5d  fab/reports/gerber_panel_inner1.png
+    9d7ee3c2ffcddb6ed85c7e95b6b07253091200eb4d65d745695c1c925bf7e23a  fab/reports/gerber_panel_inner2.png
+    12b9cf0d697470385133a90480661c49e3bb0753a1729cdcaccc5ea6d8894286  fab/reports/gerber_panel_outline.png
+    367893a002d529a4ce5f6c015068e061994fd167079dda04f6cd53dc1d8a3710  fab/reports/gerber_panel_top.png
     001f2dccfd54bce8cfcd4a6dbfed61ea87f290ebb9858b6ca5c4e883a7f5cd3e  fab/make_assembly.py
-    0b4ab62ffab29f9e19186bbf2dd56abc2cf8ed9924a40bfa1593d2600d77a091  panel/MiniSumo_panel.kicad_pcb
+    7cdac537ae5400c5ce0bb94a3c92d87c2a10c59653a50322d0f69f624d50f6a2  panel/MiniSumo_panel.kicad_pcb
     2e17f0a4440df0c74c0a57bce6ba7a4029f2e66a609d3c906efbe75e7298da5f  boards/TA6586/MiniSumo_TA6586.kicad_pcb
-    806e6a408b70fa3054f98dccf6583b729e386ce4ae16a86aaea48b4c3d528102  boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+    1badcc4f131b8bfc40454fd25ce6d492fba08aa6a6bbb438b2b9a990528a9c63  boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
