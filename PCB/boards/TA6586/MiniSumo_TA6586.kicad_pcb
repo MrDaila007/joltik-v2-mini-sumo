@@ -25530,6 +25530,20 @@
 			)
 		)
 	)
+	(gr_text "2S ONLY"
+		(at 118 121.0 0)
+		(layer "B.SilkS")
+		(uuid "7ef0708c-e07f-4964-920c-2f9e58927ae7")
+		(effects
+			(font
+				(face "a_Simpler")
+				(size 1 1)
+				(thickness 0.15)
+				(bold yes)
+			)
+			(justify left mirror)
+		)
+	)
 	(gr_text "Design by: Danila Eliseev"
 		(at 152.517828 113.661559 0)
 		(layer "B.SilkS")
