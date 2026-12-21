@@ -15,12 +15,12 @@
 | Silkscreen line | at least 0.15 mm | all | pad to silk 0.15 mm (JLCPCB) |
 | Mask and silk colour | white mask, black silkscreen | | Elecrow cannot choose silk colour, JLCPCB does not list silk colours: confirm when ordering |
 | Outline tolerance | assume ±0.2 mm | Elecrow, JLCPCB | |
-| Finish | HASL lead-free or ENIG | all | not yet chosen |
+| Finish | HASL lead-free (chosen by the owner 2026-12-21; ENIG is the alternative) | all | decided |
 | Files | RS-274X Gerber, Excellon drill, zip | all | Elecrow max 30 MB; inner layers named Inner1 / Inner2 |
 
 ## Panel
 
-Both variants in one panel ([`panelize.py`](../scripts/panelize.py)): 5 mm rails, 2 mm gap between boards, mouse bites 0.6 mm holes at 0.4 mm spacing, 2 mm tooling holes, 1 mm fiducials, at most 100 × 100 mm. Limits behind it: JLCPCB 5 mm tooling edge, 2 mm tooling, 1 mm fiducials; tab routing gap at least 1.6 mm, tab at least 4 mm (JLCPCB); PCBWay stamp holes at least 0.45 mm, 2 mm tabs. Assembly files need unique designators, so DRV8874 references are renumbered +100 in the panel.
+Both variants in one panel ([`panelize.py`](../scripts/panelize.py)): 5 mm rails, 2 mm gap between boards, mouse bites 0.5 mm NPTH holes at 1.0 mm pitch (2 tabs, 28 holes), 2 mm tooling holes, 1 mm fiducials, at most 100 × 100 mm. Limits behind it: JLCPCB 5 mm tooling edge, 2 mm tooling, 1 mm fiducials; tab routing gap at least 1.6 mm, tab at least 4 mm (JLCPCB); PCBWay stamp holes at least 0.45 mm, 2 mm tabs. Assembly files need unique designators, so DRV8874 references are renumbered +100 in the panel.
 
 ## Assembly
 
