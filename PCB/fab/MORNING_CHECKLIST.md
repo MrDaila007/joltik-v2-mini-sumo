@@ -52,3 +52,10 @@ Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0
 5. Panel size is now 80.02 x 88.10 mm in `docs/review/rev21-fabrication-cost.md` (was 90.02). Re-quote with this size. Panel project settings are looser than the board rules (hole-to-hole 0.35, text 0.8): the strict rerun was clean, but fix for future regenerations.
 6. Silk: 55 panel warnings are cosmetic (hidden/overlapping reference text); fab removes silk over copper.
 7. Independent review of the export itself does not exist; the Verification role has not seen these Gerbers.
+
+## Decisions made with the owner (2026-12-21, step by step)
+
+1. **D1 (SMBJ15A) on DRV8874:** populated, DNP removed (commit 27a3bcb). BOM/CPL must be re-exported.
+2. **R9/R10 (R109/R110) I2C pull-ups:** stay DNP until the OLED module pull-ups are measured.
+3. **TA6586 and 3S:** no TVS can hold the rail under 15 V while not conducting at 13.05 V (TVS clamp is well above stand-off; SMBJ15A ~24 V from memory, no datasheet in repo). The board stays 2S only; 3S needs an active clamp (schematic change, not done).
+4. **Finish:** HASL lead-free.
