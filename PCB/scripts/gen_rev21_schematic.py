@@ -134,6 +134,7 @@ def apply_delta(variant: str, base: dict[str, dict[str, str | None]]) -> dict:
     parts["TP10"] = {"pins": {"1": "BAT_IN"}, "dnp": False}
     if variant == "DRV8874":
         parts["D1"] = {"pins": {"1": "BAT_SYS", "2": "GND"}, "dnp": False}
+        parts["C14"]["dnp"] = True  # round 5: owner decision, two 470 uF cans on top are enough with the DRV8874 current limit
 
     meta = part_meta(variant)
     missing = sorted(set(parts) - set(meta))
@@ -202,8 +203,8 @@ def part_meta(variant: str) -> dict[str, dict]:
         "START_MODULE": dict(value="START", footprint="BackupProjects_danilae007_personal_0_20261219-import-fps:HDR-M-2.54_1X4", package="HDR-M-2.54_1X4", pin_names=numbered(4), mpn="", manufacturer="", lcsc=""),
         "3.3V_SEN": dict(value="LINE", footprint="BackupProjects_danilae007_personal_0_20261219-import-fps:HDR-M-2.54_1X6", package="HDR-M-2.54_1X6", pin_names=numbered(6), mpn="", manufacturer="", lcsc=""),
         "5V_SEN": dict(value="OPPONENT", footprint="BackupProjects_danilae007_personal_0_20261219-import-fps:HDR-F-2.54_1X15", package="HDR-F-2.54_1X15", pin_names=numbered(15), mpn="", manufacturer="", lcsc=""),
-        "M1": dict(value="M1", footprint="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", package="JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", pin_names=two(), mpn="B2B-XH-A(LF)(SN)", manufacturer="JST", lcsc=""),
-        "M2": dict(value="M2", footprint="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", package="JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", pin_names=two(), mpn="B2B-XH-A(LF)(SN)", manufacturer="JST", lcsc=""),
+        "M1": dict(value="M1", footprint="MiniSumo_Motor:Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm", package="Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm", pin_names=two(), mpn="", manufacturer="", lcsc=""),  # round 5: hand-soldered wire / XT30 / BT2.0
+        "M2": dict(value="M2", footprint="MiniSumo_Motor:Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm", package="Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm", pin_names=two(), mpn="", manufacturer="", lcsc=""),  # round 5: hand-soldered wire / XT30 / BT2.0
         "TSOP": dict(value="TSOP34838", footprint="BackupProjects_danilae007_personal_0_20261219-import-fps:SENSOR-TH_TSOP34838", package="SENSOR-TH_TSOP34838", pin_names={"1": "OUT", "2": "GND", "3": "VS"}, mpn="TSOP34838", manufacturer="VISHAY", lcsc="C44620"),
         "U13": dict(value="HC-06", footprint="BackupProjects_danilae007_personal_0_20261219-import-fps:HC-06 EASY", package="HC-06 EASY", pin_names={"1": "TX", "2": "RX", "3": "GND", "4": "3V3"}, mpn="HC-06", manufacturer="", lcsc=""),
         "U15": dict(value="RP2040-ZERO", footprint="BackupProjects_danilae007_personal_0_20261219-import-fps:WS RP2040-ZERO MINI M", package="WS RP2040-ZERO MINI M", pin_names={str(i): str(i) for i in range(0, 23)}, mpn="RP2040-Zero", manufacturer="Waveshare", lcsc=""),

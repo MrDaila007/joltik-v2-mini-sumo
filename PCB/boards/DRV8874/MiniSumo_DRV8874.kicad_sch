@@ -7174,10 +7174,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "17d2c643-63e5-4edc-b40a-cd2cfb3ba3ee")
 		(property "Reference" "C14"
 			(at 294.64 119.38 0)
@@ -9050,7 +9050,7 @@
 			(at 40.64 419.10 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "MiniSumo_Motor:Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm"
 			(at 40.64 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9060,17 +9060,17 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "B2B-XH-A(LF)(SN)"
+		(property "Description" ""
 			(at 40.64 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" "B2B-XH-A(LF)(SN)"
+		(property "MPN" ""
 			(at 40.64 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" "JST"
+		(property "Manufacturer" ""
 			(at 40.64 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9110,7 +9110,7 @@
 			(at 91.44 419.10 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "MiniSumo_Motor:Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm"
 			(at 91.44 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9120,17 +9120,17 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "B2B-XH-A(LF)(SN)"
+		(property "Description" ""
 			(at 91.44 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" "B2B-XH-A(LF)(SN)"
+		(property "MPN" ""
 			(at 91.44 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" "JST"
+		(property "Manufacturer" ""
 			(at 91.44 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
