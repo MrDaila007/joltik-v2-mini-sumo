@@ -1,0 +1,13 @@
+Designator,Value,Footprint,MPN,LCSC,Side,Note
+3.3V_SEN,LINE,HDR-M-2.54_1X6,,,F,module/connector/header: owner hand-solders
+5V_SEN,OPPONENT,HDR-F-2.54_1X15,,,F,module/connector/header: owner hand-solders
+DP0,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,,,F,module/connector/header: owner hand-solders
+M1,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
+M2,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
+START_MODULE,START,HDR-M-2.54_1X4,,,F,module/connector/header: owner hand-solders
+TSOP,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,module/connector/header: owner hand-solders
+U6,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,module/connector/header: owner hand-solders
+U7,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,module/connector/header: owner hand-solders
+U13,HC-06,HC-06 EASY,HC-06,,F,module/connector/header: owner hand-solders
+U15,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,module/connector/header: owner hand-solders
+XT30U,XT30U-M,XT30U-M,XT30U-M,,F,module/connector/header: owner hand-solders
