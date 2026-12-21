@@ -1,0 +1,25 @@
+Designator,Value,Footprint,MPN,LCSC,Side,Board,Note
+3.3V_SEN,LINE,HDR-M-2.54_1X6,,,F,TA6586,module/connector/header: owner hand-solders
+3.3V_SEN_2,LINE,HDR-M-2.54_1X6,,,F,DRV8874,module/connector/header: owner hand-solders
+5V_SEN,OPPONENT,HDR-F-2.54_1X15,,,F,TA6586,module/connector/header: owner hand-solders
+5V_SEN_2,OPPONENT,HDR-F-2.54_1X15,,,F,DRV8874,module/connector/header: owner hand-solders
+DP0,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,,,F,TA6586,module/connector/header: owner hand-solders
+DP100,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,,,F,DRV8874,module/connector/header: owner hand-solders
+M1,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,TA6586,"wire pads, owner solders wire/connector"
+M2,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,TA6586,"wire pads, owner solders wire/connector"
+M101,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,DRV8874,"wire pads, owner solders wire/connector"
+M102,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,DRV8874,"wire pads, owner solders wire/connector"
+START_MODULE,START,HDR-M-2.54_1X4,,,F,TA6586,module/connector/header: owner hand-solders
+START_MODULE_2,START,HDR-M-2.54_1X4,,,F,DRV8874,module/connector/header: owner hand-solders
+TSOP,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,TA6586,module/connector/header: owner hand-solders
+TSOP_2,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,DRV8874,module/connector/header: owner hand-solders
+U6,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,TA6586,module/connector/header: owner hand-solders
+U7,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,TA6586,module/connector/header: owner hand-solders
+U13,HC-06,HC-06 EASY,HC-06,,F,TA6586,module/connector/header: owner hand-solders
+U15,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,TA6586,module/connector/header: owner hand-solders
+U106,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,DRV8874,DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)
+U107,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,DRV8874,DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)
+U113,HC-06,HC-06 EASY,HC-06,,F,DRV8874,module/connector/header: owner hand-solders
+U115,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,DRV8874,module/connector/header: owner hand-solders
+XT30U,XT30U-M,XT30U-M,XT30U-M,,F,TA6586,module/connector/header: owner hand-solders
+XT30U_2,XT30U-M,XT30U-M,XT30U-M,,F,DRV8874,module/connector/header: owner hand-solders
