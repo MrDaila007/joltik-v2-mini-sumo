@@ -28166,6 +28166,14 @@
 		(uuid "41386baf-570f-4fad-a3cb-257312189c37")
 	)
 	(segment
+		(start 174.36 92.45)
+		(end 174.36 93.3)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "BAT_SYS")
+		(uuid "575c755b-d217-4335-8183-02c06eb6aef6")
+	)
+	(segment
 		(start 179.46 106.2)
 		(end 183.06 106.2)
 		(width 1.8)
@@ -28220,6 +28228,14 @@
 		(layer "F.Cu")
 		(net "BAT_SYS")
 		(uuid "b1bed3f3-d14b-4e6f-9336-60244a8d0b72")
+	)
+	(segment
+		(start 174.36 93.3)
+		(end 175.72 94.6)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "BAT_SYS")
+		(uuid "bfc11fc0-27e1-4f36-9b1a-ca08ac9c5adb")
 	)
 	(segment
 		(start 173.4 92.45)

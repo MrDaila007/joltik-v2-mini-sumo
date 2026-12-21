@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-21T01:08:47",
+    "date": "2026-12-21T01:24:46",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -35,7 +35,52 @@
     "unconnected_items": [],
     "violations": [
         {
-            "description": "Footprint 'SENSOR-TH_TSOP34838' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint KEY1",
+                    "pos": {
+                        "x": 131.877,
+                        "y": 115.25
+                    },
+                    "uuid": "2b5da183-1cf6-4f37-b9a6-7d2032d6d5f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint KEY1",
+                    "pos": {
+                        "x": 131.877,
+                        "y": 115.25
+                    },
+                    "uuid": "2b5da183-1cf6-4f37-b9a6-7d2032d6d5f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint U19",
+                    "pos": {
+                        "x": 175.8,
+                        "y": 101.0
+                    },
+                    "uuid": "2c2d858f-e5af-48e2-b0c4-0c8c1a6e2260"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint TSOP",
@@ -47,10 +92,10 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
-            "description": "Footprint 'HDR-M-2.54_1X6' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint 3.3V_SEN",
@@ -62,10 +107,10 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
-            "description": "Footprint 'HDR-F-2.54_1X15' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint 5V_SEN",
@@ -77,10 +122,25 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
-            "description": "Footprint 'OLED-TH-C128-R64-D0.91-I2C-SSD1306' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 162.6,
+                        "y": 105.5
+                    },
+                    "uuid": "610b7fec-499e-414a-aad1-58f6fb3b44e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint DP0",
@@ -92,10 +152,10 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
-            "description": "Footprint 'HDR-M-2.54_1X4' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint START_MODULE",
@@ -107,10 +167,10 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
-            "description": "Footprint 'XT30U-M' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint XT30U",
@@ -122,7 +182,7 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
             "description": "Footprint 'R_2512_6332Metric' does not match copy in library 'Resistor_SMD'",
@@ -140,7 +200,67 @@
             "type": "lib_footprint_mismatch"
         },
         {
-            "description": "Footprint 'WS RP2040-ZERO MINI M' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8307",
+                    "pos": {
+                        "x": 183.6089,
+                        "y": 109.747
+                    },
+                    "uuid": "c539f801-5c68-492e-8e61-46723a994eda"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 181.0,
+                        "y": 92.5
+                    },
+                    "uuid": "ccca9ffa-591a-48b0-b4d5-bfa5918d39e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8301",
+                    "pos": {
+                        "x": 108.6114,
+                        "y": 84.728
+                    },
+                    "uuid": "ce52ffcc-8a20-446e-a569-f7fd304827e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8310",
+                    "pos": {
+                        "x": 183.6089,
+                        "y": 84.728
+                    },
+                    "uuid": "d6713473-6d30-4222-943b-e8944e3f9e21"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint U15",
@@ -152,10 +272,40 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
         },
         {
-            "description": "Footprint 'HC-06 EASY' does not match copy in library 'BackupProjects_danilae007_personal_0_20261219-import-fps'",
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 149.3,
+                        "y": 105.5
+                    },
+                    "uuid": "d93be3f0-f246-462b-84b2-e266b778ca28"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint Hole_gge8304",
+                    "pos": {
+                        "x": 108.6154,
+                        "y": 109.747
+                    },
+                    "uuid": "f7ab6608-0493-40a0-a1e9-63a5ff2b9896"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'BackupProjects_danilae007_personal_0_20261219-import-fps' is not enabled in the current configuration",
             "items": [
                 {
                     "description": "Footprint U13",
@@ -167,7 +317,37 @@
                 }
             ],
             "severity": "warning",
-            "type": "lib_footprint_mismatch"
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 92.95
+                    },
+                    "uuid": "812ccede-54b6-46c7-a903-b115b89e3d00"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'MiniSumo_Motor' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint JP2",
+                    "pos": {
+                        "x": 114.1,
+                        "y": 111.35
+                    },
+                    "uuid": "ddd17f86-4e9a-46ec-ac58-9857e3ff9e53"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
         }
     ]
 }
