@@ -45,7 +45,7 @@ Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0
 
 ## E. Parts and files
 
-1. **LCSC gaps:** 62 SMD and 18 hand parts have no LCSC number (list: `fab/assembly/panel_missing_LCSC.csv`). 0805/0603 generic passives (100nF, 1uF, 22nF, 10k, 0R, 100k, 100R, 2.2k, 12k), C14/C114 (Panasonic EEE-FK1E471P, a different maker than C11/C13 FZ470UF25V90RV0113 on the same footprint: confirm the mix is intended), Q1 MMBT3904, ten SN74LVC1G17, and all headers, OLED, JST XH, HC-06, RP2040-Zero, XT30U-M. Pick parts; do not guess LCSC numbers.
+1. **LCSC gaps:** all SMD parts now have an LCSC code (owner picks, `fab/assembly/lcsc_picks.md`); 18 hand-solder parts (headers, OLED, JST XH, HC-06, RP2040-Zero, XT30U-M) still have none (`fab/assembly/panel_missing_LCSC.csv`). Do not guess LCSC numbers for them. BOM MPN columns for C14/C114 and SN74LVC1G17 still name the original parts, not the substitutes.
 2. **CPL rotation:** raw KiCad values, no JLCPCB offset table, 59 of 108 parts on the bottom. Check every IC, electrolytic and the polarised parts in the fabricator's placement preview.
 3. Gerbers were rendered with a Python library only (see `fab/README.md`), never in a fabricator viewer or CAM. Open them in the fabricator's online viewer before paying.
 4. Hand-solder: 22 parts (modules, headers, DIP-8 TA6586, JST, XT30U, TSOP, OLED), list in `fab/assembly/panel_handsolder_THT.csv`.
