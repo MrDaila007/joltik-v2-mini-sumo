@@ -21,7 +21,7 @@ GAP = 2 * mm
 def renumber(ref):
     """R1 -> R101 so both variants have unique designators for the assembly BOM/CPL."""
     m = re.fullmatch(r"([A-Za-z]+)(\d+)", ref)
-    return f"{m[1]}{int(m[2]) + 100}" if m else ref
+    return f"{m[1]}{int(m[2]) + 100}" if m else f"{ref}_2"
 
 
 OUT.parent.mkdir(exist_ok=True)
@@ -39,10 +39,10 @@ for v in BOARDS:
         inheritDrc=False)
     y += area.GetHeight() + GAP
 # Two full-width tabs with mouse bites across the 2 mm gap.
-panel.buildTabAnnotationsFixed(2, 0, 5 * mm, 5 * mm, 1 * mm, [])
+panel.buildTabAnnotationsFixed(0, 2, 5 * mm, 5 * mm, 1 * mm, [])
 panel.buildPartitionLineFromBB()
 cuts = panel.buildTabsFromAnnotations(0)
-panel.makeMouseBites(cuts, 0.6 * mm, 0.4 * mm, offset=0)
+panel.makeMouseBites(cuts, 0.5 * mm, 1.0 * mm, offset=0)
 panel.makeRailsTb(5 * mm)
 panel.addCornerTooling(4, 2.5 * mm, 2.5 * mm, 2 * mm)
 box = panel.boardSubstrate.boundingBox()
