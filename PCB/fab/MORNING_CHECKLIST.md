@@ -59,3 +59,4 @@ Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0
 2. **R9/R10 (R109/R110) I2C pull-ups:** stay DNP until the OLED module pull-ups are measured.
 3. **TA6586 and 3S:** no TVS can hold the rail under 15 V while not conducting at 13.05 V (TVS clamp is well above stand-off; SMBJ15A ~24 V from memory, no datasheet in repo). The board stays 2S only; 3S needs an active clamp (schematic change, not done).
 4. **Finish:** HASL lead-free.
+5. **Copper:** 1 oz outer / 0.5 oz inner kept. 5 V load limit ~1 A (layout worst case 0.93 A). 2 oz outer rejected: it needs >= 0.25 mm track/space (fab summary, unverified), not possible at 0.5 mm pitch IC pins. Measure buck temperature at 0.9 A on the bench.
