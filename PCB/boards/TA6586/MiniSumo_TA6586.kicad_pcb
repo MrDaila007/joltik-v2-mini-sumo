@@ -174,7 +174,7 @@
 			)
 		)
 		(path "/77e7e92c-815a-4c9a-aca6-bb3bd7e82162")
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1 -2.12)
@@ -17487,7 +17487,7 @@
 			)
 		)
 		(path "/bbce705e-95ea-4690-a81f-6503763afa67")
-		(attr smd)
+		(attr smd exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 5.36 -5.36)
