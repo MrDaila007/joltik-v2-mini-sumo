@@ -6898,10 +6898,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bbce705e-95ea-4690-a81f-6503763afa67")
 		(property "Reference" "C14"
 			(at 40.64 165.10 0)

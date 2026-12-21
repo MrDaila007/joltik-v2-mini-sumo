@@ -134,7 +134,7 @@ def apply_delta(variant: str, base: dict[str, dict[str, str | None]]) -> dict:
     parts["TP10"] = {"pins": {"1": "BAT_IN"}, "dnp": False}
     if variant == "DRV8874":
         parts["D1"] = {"pins": {"1": "BAT_SYS", "2": "GND"}, "dnp": False}
-        parts["C14"]["dnp"] = True  # round 5: owner decision, two 470 uF cans on top are enough with the DRV8874 current limit
+    parts["C14"]["dnp"] = True  # round 5: owner decision, two 470 uF cans on top are enough (both variants; TA6586 has no room on top for a third)
 
     meta = part_meta(variant)
     missing = sorted(set(parts) - set(meta))
