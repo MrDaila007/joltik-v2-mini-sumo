@@ -47,8 +47,25 @@ for r in smd:
     p = pm.get(r["ref"])
     assert p, r["ref"]
     cpl.append([r["uid"], f'{float(p["PosX"]):.4f}mm', f'{float(p["PosY"]):.4f}mm', "Top" if p["Side"] == "top" else "Bottom", f'{float(p["Rot"]) % 360:g}'])
-for n in ("JLCPCB", "PCBWay", "Elecrow"):
-    write(f"panel_{n}_CPL_SMD.csv", ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"], cpl)
+# Rotation offset table (first match wins; regex on KiCad footprint name; degrees added in the fabricator frame).
+# Sources: KiBot DEFAULT_ROTATIONS (derived from JLCKicadTools DB), https://github.com/INTI-CMNB/KiBot/blob/master/kibot/misc.py ;
+# KiBot JLCPCB template: mirror_bottom=true, negative_bottom=false, https://kibot.readthedocs.io/en/master/notes_position.html ;
+# project skill jlcpcb/SKILL.md "Rotation Offsets" (SOT-23* +180). Details and confidence: assembly/CPL_rotation_audit.md
+JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 180), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270), (r"^CP_Elec_", 180)]
+# Oriented families with NO published rule: left raw (offset 0) and flagged in the audit. shortcut: no JLC rule known, check placement preview.
+UNKNOWN = re.compile(r"^(D_SMB|SW_SMD_|L_APV_)")
+# Per fabricator: (offset table, bottom handling). JLCPCB bottom: rot = 180 - kicad_rot + offset (KiBot mirror_bottom). PCBWay/Elecrow: no published convention found -> raw.
+PROFILES = {"JLCPCB": (JLC_OFFSETS, True), "PCBWay": ([], False), "Elecrow": ([], False)}
+fpname = {r["uid"]: r["pkg"] for r in smd}
+def corrected(uid, layer, rot, table, mirror):
+    off = next((a for rx, a in table if re.search(rx, fpname[uid])), 0)
+    return (((180 - rot) if (mirror and layer == "Bottom") else rot) + off) % 360
+hdr = ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]
+write("panel_KiCad_raw_CPL_SMD.csv", hdr, cpl)
+for n, (table, mirror) in PROFILES.items():
+    write(f"panel_{n}_CPL_SMD.csv", hdr, [c[:4] + [f"{corrected(c[0], c[3], float(c[4]), table, mirror):g}"] for c in cpl])
+flag = sorted({r["pkg"] for r in smd if UNKNOWN.match(r["pkg"])})
+print("oriented families without a published rule (raw):", flag)
 write("panel_handsolder_THT.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side", "Board", "Note"],
       [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", "module/connector/header: owner hand-solders"] for r in hand])
 write("panel_DNP.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side"], [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"]] for r in dnp])
