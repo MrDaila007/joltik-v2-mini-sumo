@@ -4,6 +4,13 @@ JLC rotation offsets, bottom formula) but with the board's OWN designators. usag
 Inputs: .work/split_<B>/fp.json (.work/dump.py), .work/split_<B>/pos_raw.csv (kicad-cli export pos --use-drill-file-origin, work copy with origin at board lower-left)
 Output dir: quote_split/<B>/"""
 import csv, json, re, collections, pathlib, sys
+def merge_lcsc(rows):
+    # JLCPCB flags "multiple BOM lines matched to the same part" (KEY0/START share C49234124): one line per (footprint, LCSC code)
+    m = collections.OrderedDict()
+    for c, d, f, l in rows:
+        if l and (f, l) in m: m[(f, l)][1] += "," + d
+        else: m[(f, l or d)] = [c, d, f, l]
+    return list(m.values())
 H = pathlib.Path(__file__).parent
 B = sys.argv[1]; assert B in ("TA6586", "DRV8874")
 fps = json.load(open(H/f".work/split_{B}/fp.json")); pos = {p["Ref"]: p for p in csv.DictReader(open(H/f".work/split_{B}/pos_raw.csv"))}
@@ -33,7 +40,7 @@ def write(name, header, data):
     with open(OUT/name, "w", newline="") as fh: w = csv.writer(fh); w.writerow(header); w.writerows(data)
 g = collections.OrderedDict()
 for r in smd: g.setdefault((r["val"], r["pkg"], r["lcsc"]), []).append(r["ref"])
-write(f"{B}_JLCPCB_BOM_SMD.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"], [[k[0], ",".join(v), k[1], k[2]] for k, v in g.items()])
+write(f"{B}_JLCPCB_BOM_SMD.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"], merge_lcsc([[k[0], ",".join(v), k[1], k[2]] for k, v in g.items()]))
 JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 180), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270)]  # CP_Elec: no offset (audit correction 2026-12-22)
 fpn = {r["ref"]: r["pkg"] for r in smd}
 cpl = []

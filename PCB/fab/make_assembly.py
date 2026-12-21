@@ -37,6 +37,13 @@ dnp = [r for r in rows if r["cls"] == "DNP"]
 def write(name, header, data):
     with open(H/"assembly"/name, "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(header); w.writerows(data)
+def merge_lcsc(rows):
+    # JLCPCB flags "multiple BOM lines matched to the same part" (KEY0/START share C49234124): one line per (footprint, LCSC code)
+    m = collections.OrderedDict()
+    for c, d, f, l in rows:
+        if l and (f, l) in m: m[(f, l)][1] += "," + d
+        else: m[(f, l or d)] = [c, d, f, l]
+    return list(m.values())
 def group(rs):
     g = collections.OrderedDict()
     for r in rs: g.setdefault((r["val"], r["pkg"], r["mpn"], r["lcsc"]), []).append(r["uid"])
@@ -46,7 +53,7 @@ hand = [r for r in rows if r["cls"] == "HAND"]
 dnp = [r for r in rows if r["cls"] == "DNP"]
 g = group(smd)
 write("panel_JLCPCB_BOM_SMD.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"],
-      [[k[0], ",".join(v), k[1], k[3]] for k, v in g.items()])
+      merge_lcsc([[k[0], ",".join(v), k[1], k[3]] for k, v in g.items()]))
 write("panel_PCBWay_BOM_SMD.csv", ["Line#", "Qty", "Designator", "MPN", "Manufacturer", "Description", "Package", "Type"],
       [[i, len(v), ",".join(v), k[2], next(r["mfr"] for r in smd if r["uid"] == v[0]), f"{k[0]} (LCSC {k[3]})" if k[3] else k[0], k[1], "SMD"]
        for i, (k, v) in enumerate(g.items(), 1)])
