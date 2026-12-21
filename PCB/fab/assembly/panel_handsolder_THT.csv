@@ -17,6 +17,8 @@ U6,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,TA6586,module/connector/header: owner h
 U7,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,TA6586,module/connector/header: owner hand-solders
 U13,HC-06,HC-06 EASY,HC-06,,F,TA6586,module/connector/header: owner hand-solders
 U15,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,TA6586,module/connector/header: owner hand-solders
+U106,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,DRV8874,DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)
+U107,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,DRV8874,DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)
 U113,HC-06,HC-06 EASY,HC-06,,F,DRV8874,module/connector/header: owner hand-solders
 U115,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,DRV8874,module/connector/header: owner hand-solders
 XT30U,XT30U-M,XT30U-M,XT30U-M,,F,TA6586,module/connector/header: owner hand-solders

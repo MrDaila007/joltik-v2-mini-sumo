@@ -23,6 +23,16 @@ picks = {d.strip(): r["lcsc"] for r in csv.DictReader(open(H/"assembly/lcsc_pick
 for r in rows:
     if not r["lcsc"]: r["lcsc"] = picks.get(r["uid"], "")
 rows.sort(key=lambda r: (re.sub(r"\d+.*", "", r["ref"]), int((re.search(r"\d+", r["ref"]) or [0])[0]) if re.search(r"\d+", r["ref"]) else 0, r["uid"]))
+# Owner decisions 2026-12-21: C89632 has 0 stock at LCSC, use drop-in C5449000; DRV8874PWPR (U106/U107) is out of stock everywhere,
+# so the factory skips them and the owner buys and hot-air solders them (moved from SMD to the hand list; not in BOM/CPL).
+LCSC_OVERRIDE = {"C32": "C5449000", "C132": "C5449000"}
+HOLD = {"U106", "U107"}
+for r in rows:
+    r["lcsc"] = LCSC_OVERRIDE.get(r["uid"], r["lcsc"])
+    if r["uid"] in HOLD and r["cls"] == "SMD": r["cls"] = "HAND"; r["hold"] = True
+smd = [r for r in rows if r["cls"] == "SMD"]
+hand = [r for r in rows if r["cls"] == "HAND"]
+dnp = [r for r in rows if r["cls"] == "DNP"]
 def write(name, header, data):
     with open(H/"assembly"/name, "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(header); w.writerows(data)
@@ -67,7 +77,7 @@ for n, (table, mirror) in PROFILES.items():
 flag = sorted({r["pkg"] for r in smd if UNKNOWN.match(r["pkg"])})
 print("oriented families without a published rule (raw):", flag)
 write("panel_handsolder_THT.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side", "Board", "Note"],
-      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", "module/connector/header: owner hand-solders"] for r in hand])
+      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)" if r.get("hold") else "module/connector/header: owner hand-solders")] for r in hand])
 write("panel_DNP.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side"], [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"]] for r in dnp])
 write("panel_BOM_full.csv", ["Designator", "Class", "Value", "Footprint", "MPN", "Manufacturer", "LCSC", "Side"],
       [[r["uid"], r["cls"], r["val"], r["pkg"], r["mpn"], r["mfr"], r["lcsc"], r["side"]] for r in rows])

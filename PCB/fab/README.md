@@ -1,5 +1,7 @@
 # Joltik V2 Rev 2.1 fabrication outputs (DRAFT export, not a production release)
 
+> 2026-12-21 update: BOM/CPL now have 106 SMD parts (U106/U107 DRV8874 are hand-soldered, see MORNING_CHECKLIST.md item 8). Older counts below (108/22) are stale.
+
 Generated 2026-12-21 by the Manufacturing Engineer role from `panel/MiniSumo_panel.kicad_pcb` (sha256 `ec09a46e...`, full value in the hash table; re-exported 2026-12-21 from the current boards (through commit deb0397: "2S ONLY" silk on the TA6586 bottom, D101 populated) and the rebuilt panel) built by `scripts/panelize.py`. No `.kicad_pcb`/`.kicad_pro` was edited. Nothing was ordered.
 
 **Status: DRAFT.** DRC gate passed (measured, below) but no independent review (Verification role) of these files exists; the Gerbers were only checked visually with a Python renderer. Per `AGENTS.md` this is not a production release.
