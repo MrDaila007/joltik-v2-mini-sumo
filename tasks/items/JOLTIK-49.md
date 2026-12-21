@@ -33,4 +33,6 @@ Reconcile both BOMs and assembly instructions with the routed boards. Verify pas
 
 ## Comments
 
-(none)
+### 2026-12-21T00:29:04.960Z · agent · agent (572b2e24-304b-41a3-b3c8-aff50f2193af)
+
+Draft export in PCB/fab (panel Gerber/drill, BOM/CPL). Not released: fab acceptance, LCSC gaps, CPL rotation unchecked. See MORNING_CHECKLIST.md

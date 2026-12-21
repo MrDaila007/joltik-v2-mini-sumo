@@ -45,8 +45,8 @@ JOLTIK-43,43,"Verify Rev 2.1 sensor, USB and firmware interfaces",in_progress,no
 JOLTIK-44,44,Update placement on both Rev 2.1 variants,done,none,,,PCB,items/JOLTIK-44.md,2026-12-20T22:51:31.890Z
 JOLTIK-45,45,"Cross-check revised Rev 2.1 schematics, pads and footprints",done,none,,,PCB,items/JOLTIK-45.md,2026-12-20T22:51:32.007Z
 JOLTIK-46,46,Review power routing and four-layer stackup before adding copper,todo,none,,,PCB,items/JOLTIK-46.md,2026-12-20T16:39:06.850Z
-JOLTIK-47,47,Route and verify the Rev 2.1 TA6586 board,in_progress,none,,,PCB,items/JOLTIK-47.md,2026-12-20T22:51:32.122Z
-JOLTIK-48,48,Route and verify the Rev 2.1 DRV8874 board,todo,none,,,PCB,items/JOLTIK-48.md,2026-12-20T16:39:07.073Z
+JOLTIK-47,47,Route and verify the Rev 2.1 TA6586 board,done,none,,,PCB,items/JOLTIK-47.md,2026-12-21T00:29:04.366Z
+JOLTIK-48,48,Route and verify the Rev 2.1 DRV8874 board,done,none,,,PCB,items/JOLTIK-48.md,2026-12-21T00:29:04.582Z
 JOLTIK-49,49,"Verify Rev 2.1 BOM, assembly and fabrication outputs",todo,none,,,PCB,items/JOLTIK-49.md,2026-12-20T16:39:07.186Z
 JOLTIK-50,50,Benchmark the fabricated Rev 1 on the bench,todo,none,,,PCB,items/JOLTIK-50.md,2026-12-20T16:39:07.305Z
 JOLTIK-51,51,Bring up both assembled Rev 2.1 variants,todo,none,,,PCB,items/JOLTIK-51.md,2026-12-20T16:39:07.427Z
