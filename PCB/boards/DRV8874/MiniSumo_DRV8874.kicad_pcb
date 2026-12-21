@@ -10820,7 +10820,7 @@
 			)
 		)
 		(path "/0789daa0-abbe-4b9c-8b5f-e9da8d3c68e2")
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.66 -2.15)

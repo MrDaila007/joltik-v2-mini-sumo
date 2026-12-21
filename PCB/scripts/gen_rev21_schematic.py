@@ -133,7 +133,7 @@ def apply_delta(variant: str, base: dict[str, dict[str, str | None]]) -> dict:
     parts["C36"] = {"pins": {"1": "+5V", "2": "GND"}, "dnp": False}
     parts["TP10"] = {"pins": {"1": "BAT_IN"}, "dnp": False}
     if variant == "DRV8874":
-        parts["D1"] = {"pins": {"1": "BAT_SYS", "2": "GND"}, "dnp": True}
+        parts["D1"] = {"pins": {"1": "BAT_SYS", "2": "GND"}, "dnp": False}
 
     meta = part_meta(variant)
     missing = sorted(set(parts) - set(meta))
@@ -390,7 +390,7 @@ def write_easyeda(variant: str, parts: dict, dest: Path):
     if variant == "TA6586":
         shapes.append(color_text("L", "TA6586 3S: SMBJ15A does not protect the 15 V abs-max bridge. Active shunt clamp remains a reserved later option.", 20, -796))
     else:
-        shapes.append(color_text("L", "D1 SMBJ15A is DNP optional spike protection on BAT_SYS.", 20, -796))
+        shapes.append(color_text("L", "D1 SMBJ15A is populated spike protection on BAT_SYS.", 20, -796))
 
     refs = sorted(parts, key=lambda r: (r[0] not in "U", r[0], r))
     col_w, row_h = 220, 160

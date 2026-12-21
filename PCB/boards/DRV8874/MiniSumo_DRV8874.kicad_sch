@@ -8614,10 +8614,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "0789daa0-abbe-4b9c-8b5f-e9da8d3c68e2")
 		(property "Reference" "D1"
 			(at 294.64 302.26 0)
