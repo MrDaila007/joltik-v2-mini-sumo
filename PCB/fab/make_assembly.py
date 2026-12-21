@@ -62,7 +62,7 @@ for r in smd:
 # Sources: KiBot DEFAULT_ROTATIONS (derived from JLCKicadTools DB), https://github.com/INTI-CMNB/KiBot/blob/master/kibot/misc.py ;
 # KiBot JLCPCB template: mirror_bottom=true, negative_bottom=false, https://kibot.readthedocs.io/en/master/notes_position.html ;
 # project skill jlcpcb/SKILL.md "Rotation Offsets" (SOT-23* +180). Details and confidence: assembly/CPL_rotation_audit.md
-JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 180), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270), (r"^CP_Elec_", 180)]
+JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 180), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270)]  # CP_Elec_ removed 2026-12-22: the JLCPCB preview of C3445246 showed the negative stripe on our + pad with KiBot +180, so no offset; re-check in the preview
 # Oriented families with NO published rule: left raw (offset 0) and flagged in the audit. shortcut: no JLC rule known, check placement preview.
 UNKNOWN = re.compile(r"^(D_SMB|SW_SMD_|L_APV_)")
 # Per fabricator: (offset table, bottom handling). JLCPCB bottom: rot = 180 - kicad_rot + offset (KiBot mirror_bottom). PCBWay/Elecrow: no published convention found -> raw.

@@ -49,3 +49,6 @@ Searched, no rotation table found: PCBWay help "Generate Position File in Kicad"
 5. Inductors L1/L101 (pads only).
 6. Everything on PCBWay and Elecrow (raw, no convention known).
 7. Also unconfirmed here: whether JLCPCB takes a two-sided SMT order in one CPL (an older JLCPCB repo guide says one side only). Check on upload.
+
+## Correction 2026-12-22 (from the JLCPCB placement preview)
+CP_Elec electrolytics (C11, C13, C111, C113, part C3445246): with the KiBot +180 offset (file rotation 270) the preview drew the dark negative stripe and the "-" marker on our + pad (pad 1, BAT_SYS, bottom in top view), i.e. reversed. The offset was removed in `make_assembly.py`: file rotation is now 90 (= raw KiCad). The preview must be re-checked after uploading the new CPL: the stripe/"-" marker must lie on the GND pad (top in the top view, next to the board's "-" silk), the "+" marker on the BAT_SYS pad. Status: UNVERIFIED until re-checked. D101 and the five SOT-23-5 checked in the preview matched our pad 1 (derived from pad coordinates; the bottom view is mirrored in X).
