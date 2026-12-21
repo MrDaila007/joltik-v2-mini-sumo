@@ -25531,9 +25531,9 @@
 		)
 	)
 	(gr_text "2S ONLY"
-		(at 118 121.0 0)
+		(at 140 118.2 0)
 		(layer "B.SilkS")
-		(uuid "7ef0708c-e07f-4964-920c-2f9e58927ae7")
+		(uuid "88e55a9c-3375-40ec-80b0-004f35828cb3")
 		(effects
 			(font
 				(face "a_Simpler")
