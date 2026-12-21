@@ -4,7 +4,7 @@
 
 ## Order definition (for quotes)
 
-- One panel of both variants, 90.02 × 88.10 mm ([panel script](../../scripts/panelize.py)), 4 layers, 1.6 mm FR-4, white mask, black silkscreen, 1 oz outer. Quantity 5 panels = 5 TA6586 + 5 DRV8874. Finish: HASL lead-free or ENIG (owner choice, not yet made).
+- One panel of both variants, 80.02 × 88.10 mm ([panel script](../../scripts/panelize.py)), 4 layers, 1.6 mm FR-4, white mask, black silkscreen, 1 oz outer. Quantity 5 panels = 5 TA6586 + 5 DRV8874. Finish: HASL lead-free or ENIG (owner choice, not yet made).
 - Partial assembly: factory places SMD, owner hand-solders through-hole parts.
 - Per panel from the current boards (no DNP, derived from the `.kicad_pcb` files): TA6586 65 SMD parts / 159 pads, 12 through-hole parts / 81 pads; DRV8874 71 SMD parts / 189 pads, 10 through-hole parts / 65 pads. SMD per panel: 136 parts, 348 pads. Through-hole counts include modules and headers (RP2040-Zero, OLED, DIP drivers, connectors).
 

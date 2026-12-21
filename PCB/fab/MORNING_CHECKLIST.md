@@ -1,0 +1,54 @@
+# Morning checklist: owner decisions and unverified items, Rev 2.1
+
+Status: the fab export in this folder is a DRAFT. Nothing has been ordered. Labels: **[M]** measured from files or tool output, **[U]** unverified, **[D]** owner decision needed.
+
+Sources: `fab/README.md` (open items), `reports/review/2026-12-21-verification.md`, `reports/review/2026-12-21-power-emc.md`, and the coordinator list. Both review reports were written **before** the round 4 fix commit (2a2e2d2: DRV8874 Kelvin sense taps, extra vias, direct C33-U18 link). Their findings B1, R2, R3, R4 and R5 (DRV8874) may now be closed; the review was not repeated, so re-check them [U]. The verification blocker B1 (no tabs, no bites) is closed in the rebuilt panel: tabs and 28 NPTH bites exist [M, `fab/gerber_panel/MiniSumo_panel-NPTH.drl`].
+
+Current gate [M]: DRC on both boards and the panel is 0 errors, 0 unconnected, 0 parity issues; warnings only (library mismatches, silkscreen). Clean DRC does not prove the boards work.
+
+## A. Decisions for you
+
+1. **[D] Surface finish:** HASL lead-free or ENIG. The job file carries "HAL lead-free" as a placeholder only.
+2. **[D] Fabricator:** Elecrow, JLCPCB or PCBWay (all three quote-only; no prices are published). Pick after the answers in section B.
+3. **[D] DNP confirmation:** R9, R10 are DNP as you asked. R109, R110 (DRV8874 pull-up copies) and D101 (SMBJ15A clamp, DRV8874) are also flagged DNP in the board file. Confirm that is intended: with R109/R110 and R9/R10 all unpopulated, check that the I2C buses still have pull-ups somewhere (power review assumes 4.7 kOhm to 3.3 V, one pair per bus) [U].
+4. **[D] TA6586 board and 3S:** TA6586 absolute max is 15 V, full 3S is 13.05 V, and the TA6586 board has no clamp (the SMBJ15A D1 footprint exists only on DRV8874). Either mark the TA6586 board "2S only" (silk or BOM note) or add a D1 footprint. Also check the D1 clamp voltage against the 25 V capacitor rating (no D1 datasheet in `docs/datasheets`) [U].
+5. **[D] AP63205 buck, 1 oz vs 2 oz copper:** the datasheet thermal figure assumes 2 oz; the board is 1 oz (35 um) outer, 0.5 oz inner. Estimated conduction loss is 0.36 W at 2 A (about 32 K) [C]; margin at 2 A is not shown [U]. Decide: keep 1 oz and limit 5 V load (layout report: 0.93 A worst case), or order 2 oz outer (then min track 0.25 mm, which this layout does not meet).
+6. **[D] Panel rails:** the boards stay solidly joined to the top and bottom rails (no bites there). Rails must be removed by hand (cut or saw). Accept, or ask Layout for a break-away along the rails.
+7. **[D] Whether to treat any revision as production.** AGENTS.md requires your separate approval; nothing here is a production release.
+
+## B. Questions to ask the fabricators (Elecrow first; the Elecrow question is still unsent)
+
+1. **0.24 mm narrowed mask openings** at fine pitch (U19 INA237, U6/U7 DRV8874, TA6586 ICs): Elecrow's stated minimum mask bridge is 0.25 mm. Verification report (calculated, not a DRC result): smallest web is 0.26 mm. Does Elecrow accept this? [U]
+2. **White mask with black silkscreen** at fine pitch (Elecrow silk colour not selectable; JLCPCB silk colours not listed) [U].
+3. **0.5 mm NPTH mouse bites**, 1.0 mm pitch, 6 mm tabs: accepted? Minimum NPTH drill? [U]
+4. **SMD-only assembly** (THT left unpopulated) accepted? Min quantity; setup, stencil and per-part fees; the Elecrow BOM template (not seen). Elecrow overage rules for 0603-1206 passives (min 50 + 30) were from a summary, unconfirmed [U].
+5. **Pad 17 via-in-pad under each DRV8874** (8 vias 0.7/0.3 per driver, 16 per board): can they fill/plug the vias on a 4-layer board, at what cost and lead time? The project rule forbids open via-in-pad. Without an answer, open vias may wick solder from the exposed pad [U].
+6. **Two different designs in one panel** (JLCPCB "same stackup"; PCBWay "Different design in panel"; Elecrow not stated) [U].
+7. Copper weight order text: "4 layers, 1 oz outer / 0.5 oz inner, Inner1 = 2nd layer, Inner2 = 3rd layer".
+
+## C. Mechanical checks before you order (no model was checked) [U]
+
+1. **XT30U footprint vs the fabricated Rev 1 connector:** the XT30U-M footprint comes from the import library and differs from the library copy (warning lib_footprint_mismatch). Compare against the physical XT30U you already have and the Rev 1 board.
+2. **Height and clearance:** C11, C13, C14 (470 uF 10 x 10.5 mm cans, C14 on the bottom side), the OLED module, KEY button actuators (HX 3x4x2 SMD) and the JP1/JP2 solder jumpers (bottom, hand-set): check against the robot chassis, any cover and the battery.
+3. **Imported footprints** (U13 HC-06, U15 RP2040-Zero, OLED, headers, TSOP, XT30U) were not compared with their datasheets, and the U13 pad 1 to outline distance is 0.6585 mm against the 0.7 mm rule (from an earlier decision note, not re-measured) [U].
+4. Courtyards are not checked anywhere (`missing_courtyard` is ignored in every project) [U].
+
+## D. Bench checks after the boards arrive [U]
+
+1. **Stall current:** DRV8874 limit is about 1.4 to 1.65 A per motor (assumption from Pololu stall extrapolation); TA6586 has no current limit and can see about 3.15 A per motor. Measure the real motor stall current and the supply sag.
+2. **DRV8874 OUT2 necks** (`M_L_2`, `M_R_2`, 0.3 mm x 1.7 mm): estimated 25 K rise at 1.5 A and 32 K at 1.65 A (IPC-2221, pessimistic). Measure temperature at stall; widen to 0.45 mm if it is hot and clearance allows. This was a review recommendation and may or may not have been changed in round 4.
+3. **TA6586 board SDA near U7_7:** SDA runs 19.5 mm beside the motor output U7_7 with a 0.20 mm edge gap. Scope SDA and SCL with the motors switching; re-route if there are errors.
+4. Scope `BAT_SYS` at hot-plug (overshoot with a 1.4 mF bulk and an assumed harness inductance; about 16 % at 3 uH, calculated).
+5. Buck: 5 V ripple and temperature at 0.9 A and at the worst case.
+6. DRV8874 driver temperature (RthJA of the real board unknown; 16 plain vias in the pad).
+7. First power-up per `docs/test-plan/` before connecting motors.
+
+## E. Parts and files
+
+1. **LCSC gaps:** 62 SMD and 18 hand parts have no LCSC number (list: `fab/assembly/panel_missing_LCSC.csv`). 0805/0603 generic passives (100nF, 1uF, 22nF, 10k, 0R, 100k, 100R, 2.2k, 12k), C14/C114 (Panasonic EEE-FK1E471P, a different maker than C11/C13 FZ470UF25V90RV0113 on the same footprint: confirm the mix is intended), Q1 MMBT3904, ten SN74LVC1G17, and all headers, OLED, JST XH, HC-06, RP2040-Zero, XT30U-M. Pick parts; do not guess LCSC numbers.
+2. **CPL rotation:** raw KiCad values, no JLCPCB offset table, 58 of 107 parts on the bottom. Check every IC, electrolytic and the polarised parts in the fabricator's placement preview.
+3. Gerbers were rendered with a Python library only (see `fab/README.md`), never in a fabricator viewer or CAM. Open them in the fabricator's online viewer before paying.
+4. Hand-solder: 22 parts (modules, headers, DIP-8 TA6586, JST, XT30U, TSOP, OLED), list in `fab/assembly/panel_handsolder_THT.csv`.
+5. Panel size is now 80.02 x 88.10 mm in `docs/review/rev21-fabrication-cost.md` (was 90.02). Re-quote with this size. Panel project settings are looser than the board rules (hole-to-hole 0.35, text 0.8): the strict rerun was clean, but fix for future regenerations.
+6. Silk: 55 panel warnings are cosmetic (hidden/overlapping reference text); fab removes silk over copper.
+7. Independent review of the export itself does not exist; the Verification role has not seen these Gerbers.

@@ -1,6 +1,6 @@
 # Joltik V2 Rev 2.1 fabrication outputs (DRAFT export, not a production release)
 
-Generated 2026-12-21 by the Manufacturing Engineer role from `panel/MiniSumo_panel.kicad_pcb` (sha256 `470d4bc4...`, full value in the hash table; re-exported 2026-12-21 after the tab / mouse-bite / `_2` ref change) built by `scripts/panelize.py`. No `.kicad_pcb`/`.kicad_pro` was edited. Nothing was ordered.
+Generated 2026-12-21 by the Manufacturing Engineer role from `panel/MiniSumo_panel.kicad_pcb` (sha256 `0b4ab62f...`, full value in the hash table; re-exported 2026-12-21 after review round 4, from board commit 2a2e2d2 plus the rebuilt panel) built by `scripts/panelize.py`. No `.kicad_pcb`/`.kicad_pro` was edited. Nothing was ordered.
 
 **Status: DRAFT.** DRC gate passed (measured, below) but no independent review (Verification role) of these files exists; the Gerbers were only checked visually with a Python renderer. Per `AGENTS.md` this is not a production release.
 
@@ -12,7 +12,7 @@ Generated 2026-12-21 by the Manufacturing Engineer role from `panel/MiniSumo_pan
 | TA6586 | 0 | 0 | 0 | 9 lib_footprint_mismatch |
 | DRV8874 | 0 | 0 | 0 | 9 lib_footprint_mismatch |
 
-Reports: `reports/*.drc.json`. Panel DRC ran on the panel file, which has no schematic (parity is trivially 0 there; board parity is from the per-board runs).
+Reports: `reports/*.drc.json` (re-run on the round-4 files, results unchanged: same 0 errors and same warning counts). Panel DRC ran on the panel file, which has no schematic (parity is trivially 0 there; board parity is from the per-board runs).
 
 ## Files
 
@@ -43,7 +43,7 @@ Copper weight is recorded in the job file only. **Say "4 layer, 1 oz outer / 0.5
 ## Order data (measured from files unless marked)
 
 - Panel 80.02 x 88.10 mm (measured). `docs/review/rev21-fabrication-cost.md` says 90.02 x 88.10: that number is stale or wrong; re-quote with 80.02.
-- Holes in the panel (from the drill report): PTH 0.30 (244), 0.40 (51), 0.80 (16), 0.889 (50), 0.914 (54), 0.95 (8), 1.00 (8), 1.016 (6), 2.5 (4) = 441 plated; NPTH 0.5 (28 mouse bites), 2.0 (4 tooling), 3.0 (8) = 40 unplated.
+- Holes in the panel (from the drill report): PTH 0.30 (249), 0.40 (54), 0.80 (16), 0.889 (50), 0.914 (54), 0.95 (8), 1.00 (8), 1.016 (6), 2.5 (4) = 449 plated; NPTH 0.5 (28 mouse bites), 2.0 (4 tooling), 3.0 (8) = 40 unplated.
 - Smallest drill 0.30 mm, via 0.7/0.3 per `docs/fabrication-rules.md` (rules from the project, not re-measured here).
 
 ## Assembly instructions
@@ -99,11 +99,12 @@ Note the footprint-only parts (0805 caps/resistors) also have no MPN: on PCBWay 
 
 gerbv and a kicad-cli Gerber renderer are not installed. I parsed `gerber_panel/` with gerbonara 1.5.0 (installed in a temp venv outside the repo): it read all 11 layers (top/bottom/inner_1/inner_2 copper, masks, silk, paste, outline) and both drill files. PNGs in `reports/`: `gerber_panel_top.png`, `gerber_panel_bottom.png` (mask-opening view), `gerber_panel_inner1.png`, `gerber_panel_inner2.png`, `gerber_panel_outline.png`. Seen: 4 corner tooling holes and 3 fiducials on the rails, two boards with rounded corners separated by a 2 mm gap, two 6 mm tabs across the gap with a row of bite holes on each side (the 4 x 7 bites match the NPTH file), boards joined to the top/bottom rails. Not seen / not done: a mask-vs-copper overlay check and a fabricator CAM check.
 
+
 ## Hashes (sha256)
 
-    7a74a52fdeca2ad978aca1d43767380de04b62cc7e3c4ce66507884e1ff077cd  fab/MiniSumo_DRV8874_gerber_drill.zip
-    d848c8241fde82efff90600222fcfc99ec3a3b8f2d88a34df56b6e067894da65  fab/MiniSumo_panel_gerber_drill.zip
-    d8a1fdd7b78fc6137e68d02d34171244da4b7ba2fb2167d30dd000b3f186c172  fab/MiniSumo_TA6586_gerber_drill.zip
+    bc76fb8714e24860296f806bb416dd044a9fd8f890b315a20f0928ec7a84ec6a  fab/MiniSumo_DRV8874_gerber_drill.zip
+    47fcd3ca36c3c7da92a32027fa77d36b88b9e08d7ad4d4e0e33e09110c35d256  fab/MiniSumo_panel_gerber_drill.zip
+    2dddeba0930db25dc88ea01d9a3adb90caffd584a715242dd7562e464a7d9c12  fab/MiniSumo_TA6586_gerber_drill.zip
     d8b6b037936c3ff7c291816cdf9eb233f94f7aff61d7658098b69eae9dcca046  fab/assembly/panel_BOM_full.csv
     cf58814bf85f83441176dcc2f90a53ad2d9f46c998cbef032e73dcc3eb0ef6ea  fab/assembly/panel_DNP.csv
     53e16f02e61ca576f6e4bedf777bd53a052fd090a228e59c0e2fc37b1861494d  fab/assembly/panel_Elecrow_BOM_SMD.csv
@@ -114,15 +115,15 @@ gerbv and a kicad-cli Gerber renderer are not installed. I parsed `gerber_panel/
     10d61fc358da02e7945f2acdf87686d9bd81fc1150c8b704ea527617ec470639  fab/assembly/panel_missing_LCSC.csv
     6f954baf4860c06e53f7bf4136767ea0ce7943e420f89a603e5e377755138e3f  fab/assembly/panel_PCBWay_BOM_SMD.csv
     f5904c47965f6727c1cdcf563b8ee79a43b90fc095f918e727647c83ab0b6cca  fab/assembly/panel_PCBWay_CPL_SMD.csv
-    21c0f19401050aaffd7ee5263af1f75fcd1c1ac181e6297354f63c4a352bea2d  fab/reports/MiniSumo_DRV8874.drc.json
-    088e70b00026259c77cb9bf7b7655af924357d879a46ad57d88f509730927041  fab/reports/MiniSumo_panel.drc.json
-    d452a4f995824477e506c08019f5c38612c38816f2bbc4186ff37d8051073028  fab/reports/MiniSumo_TA6586.drc.json
-    d722de4debb36ed804328b666fe05f5666cc973c80fb5fd5a554541a754a913e  fab/reports/gerber_panel_bottom.png
-    359dab9cd716b2170cc617195eba0637fea3212574b5c440f6593e2009213add  fab/reports/gerber_panel_inner1.png
-    a621215bd389781b813a004c246076859d165942292c4b5022445f620dce04ae  fab/reports/gerber_panel_inner2.png
-    7e7119a8b6558aa7025258bd20d211a72c2cc9ac0885993a918962b260224f94  fab/reports/gerber_panel_outline.png
-    bbee702e1d2e65f1070913f333ea6f35333e9bb356cb03722547c1c9596b6bfb  fab/reports/gerber_panel_top.png
+    2302134a3f90ff3ebccc9f5dffcc84acd5f5a9374a8aaed881600b3cbb56d638  fab/reports/MiniSumo_DRV8874.drc.json
+    71d2674a8372f8dbdf649a8bde23c8fb048b116295519338f36606f91c4cf34b  fab/reports/MiniSumo_panel.drc.json
+    dff062a984fb6ddb1ecdb8e76cda85a314023dc5932547c0552c85d63ee098d6  fab/reports/MiniSumo_TA6586.drc.json
+    f52081efe4d02b9489414318fd1d0c40631c3042bb2201ef240bd2c72dc7e386  fab/reports/gerber_panel_bottom.png
+    4c2521abd71b9f8a42096f6ae1f19361239b180af27f43589156884180adaf39  fab/reports/gerber_panel_inner1.png
+    b641a12de3cc257921bd61431bb9b6c91be1c54144552071b9d562de6344b5ee  fab/reports/gerber_panel_inner2.png
+    8283133279f091a2c6b68535122030ea66ac206d8b56110dddff12ed6073983c  fab/reports/gerber_panel_outline.png
+    ba3437f8ffbcb8272e5f2a90fd1fa531fef6fa31b857eb6289cf502772affce2  fab/reports/gerber_panel_top.png
     001f2dccfd54bce8cfcd4a6dbfed61ea87f290ebb9858b6ca5c4e883a7f5cd3e  fab/make_assembly.py
-    470d4bc493169d6fe67be943038a81116218fdf04c8c11268d83720ad49b7a0e  panel/MiniSumo_panel.kicad_pcb
-    ad86fb15a1d45f5025b7c3f7744b08aad7fd88e4b88969df3096484d140d829f  boards/TA6586/MiniSumo_TA6586.kicad_pcb
-    7723a880540e26d8c189d4adc9a29f799bc3a6a0fe0fde9ef097f5f4a15782a1  boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+    0b4ab62ffab29f9e19186bbf2dd56abc2cf8ed9924a40bfa1593d2600d77a091  panel/MiniSumo_panel.kicad_pcb
+    2e17f0a4440df0c74c0a57bce6ba7a4029f2e66a609d3c906efbe75e7298da5f  boards/TA6586/MiniSumo_TA6586.kicad_pcb
+    806e6a408b70fa3054f98dccf6583b729e386ce4ae16a86aaea48b4c3d528102  boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
