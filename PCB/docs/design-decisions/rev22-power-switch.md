@@ -1,6 +1,6 @@
 # Rev 2.2: board power switch (proposal)
 
-Date: 2026-12-22. Status: study, not reviewed, not in the schematic or on the boards.
+Date: 2026-12-22. Status: implemented on both boards 2026-12-22, not independently reviewed; see [layout report](../../reports/review/2026-12-22-rev22-power-switch-layout.md).
 
 Labels: **datasheet** (AOS AO4447A Rev.5.1), **live** (JLCPCB parts API, read 2026-12-22), **calculated**, **simulated** (ngspice, own level-1 FET model, not a vendor model), **estimate**.
 
@@ -159,3 +159,7 @@ A 12 to 13 mm body and Q2 do not both fit on TOP in this corner. All SMD parts o
 - Panel: the 3.2 mm overhang is wider than the 2 mm gap between the boards in the panel, so the switch is soldered after depanelling.
 
 LCSC fallbacks if the shop part is unavailable (listing data only, drawings not studied): G-Switch SK-12F04-G050 C2848876 (right-angle, 12.2 x 4.9, 1 A 24 V, 693 pcs, 0.087 USD); C&K OS102011MA1QN1 C226259 (KiCad footprint exists, smaller, 100 mA 12 V, 4084 pcs, 0.83 USD).
+
+### As built (2026-12-22)
+
+Holes are opened because the drawing is unverified (no sample): pins 1.2 (was 1.1), pads 1.7 x 2.0; frame legs slot 1.8 x 2.1 (was 1.5 round), pads 2.2 x 2.5; legs are unnumbered and unconnected. Positions differ from the table above: see the layout report.
