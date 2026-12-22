@@ -67,7 +67,8 @@ Regenerate: `scripts/panelize.py`; work copies `.work/panel22/`, `.work/split_<B
 
 1. Independent check of this export and the JLCPCB preview (all CPL rotations of the moved ICs and the new switch are untested).
 2. Live Rev 2.2 quote; Economic acceptance of the two-design panel; shipping.
-3. `selfbuild/purchase_LCSC.csv` and the order recipe are Rev 2.1; no Rev 2.2 hand-parts purchase list exists (LCSC codes are in the hand lists).
+3. `selfbuild/purchase_LCSC.csv` and the order recipe are Rev 2.1. Rev 2.2 hand-parts purchase list: `selfbuild/purchase_rev22.csv` (`make_purchase_rev22.py`); most prices unknown, check the LCSC cart.
+4. Panel copper of TA6586 differs slightly from the single board in the motor area (overlapping equal-priority zones fill in a different order after the panel net prefix; DRC clean both ways). See `../reports/review/2026-12-22-rev22-export-verification.md`. Ordering the two boards separately avoids it.
 4. `reports/gerber_panel_*.png` are old renders, not of these files.
 
 ## SHA-256
