@@ -113,3 +113,49 @@ Actuator reach: bottom edge at x 181.2, y 120.48 (tip about y 121.2). Sketches: 
 4. An actuator overhanging the edge can be bumped in a match and cut power. Consider a chassis guard.
 5. Panel: the TA6586 bottom edge faces the 2 mm gap to the DRV8874 board and the DRV8874 bottom edge faces a rail. Check that no mouse-bite tab is at x about 181 and that JLCPCB accepts the overhang.
 6. Not done: schematic, ERC, layout, DRC, mechanical fit with chassis and XT30 mating plug, vendor SPICE model, bench measurement, independent review.
+
+## Sturdier switch options
+
+2026-12-22. The owner rejected MSK12C02 (breaks too easily) and named four switches sold by [belchip.by](https://belchip.by) in Minsk. This section **replaces SW1 and the "Placement" section above**. Circuit and values do not change.
+
+### The four shop parts
+
+All four are listed as ON-ON SPDT (shop page), KLS Electronic. Shape is from the shop photos. Stock and price: shop pages, 2026-12-22.
+
+| Rank | Shop name (code) | Shape | Stock, BYN | Drawing |
+|---|---|---|---|---|
+| 1, recommended | L-KLS7-SS04-12F23-EG4 (42982) | right-angle, 3 pins, 2 frame legs | 142, 0.26 | [KLS PDF](https://img.klsele.com/admin/product_upload/20120515151833KLS7-SS04-12F23.pdf), read |
+| 2 | L-KLS7-SS04-12F23EG7 (42983) | same, 7 mm knob | 3, 0.26 | same. Longer lever, sticks out 3 mm more |
+| 3 | L-KLS7-SS12F44-G5 SS12D01G4 (54591) | **straight**, knob on top | 66, 0.72 | no KLS drawing found; same-type drawings from other makers |
+| 4 | KHB1 06 2W2D42 (02653) | right-angle, 3 pins, 2 legs | 21, 0.29 | **no drawing found**. No dimensions, no footprint. Despite the code it is listed as SPDT, not 2P2T |
+
+**SS04-12F23** (KLS drawing): 0.5 A 50 V, 10000 cycles, 100 to 800 gf (range for the series), travel 3 mm along the edge. Body 13 wide x 6.7 deep x 5.7 high; knob 3 x 3 x L (4 for EG4, per the knob-height code). Pins 0.8 x 0.4, pitch 3.0, about 3 mm long, 5.9 behind the front face. Pin 2 (middle) is common. Frame legs 0.4 thick at 13 mm outer width; their depth position (about 6.15 behind the front) and width are **scaled from the drawing**: check a bought sample before ordering boards.
+
+**SS12F44** (drawings of [Hroparts C136718](https://www.lcsc.com/datasheet/C136718.pdf) and DEALON C2998807, **not KLS**): body 12.1 x 5.6..5.9 x 6, knob 3 x 3, travel 3.2, pins 3 x 3.0 pitch (hole 0.9), legs 11.6..11.7 apart (hole 1.5). The shop name carries both G5 and G4, so knob height is 5 or 4 mm: measure. SS12D01 in the KLS catalogue is a different, smaller part without legs; the photo does not match it. Needs an opening in the case top, and a finger load on it bends the board. No footprint was made.
+
+### Footprint (rank 1)
+
+`MiniSumo_Motor.pretty/SW_Slide_SPDT_Angled_KLS7-SS04-12F23.kicad_mod` (new; loads in KiCad). Origin at pin 2, +y to the actuator. Pins: hole 1.1, pad 1.8 x 2.2, x -3 / 0 / +3. Legs: hole 1.5, pad 2.0, at x +-6.3, y -0.25. Front face at y +5.9.
+
+### Placement: the switch takes the corner, Q2 moves to the bottom
+
+A 12 to 13 mm body and Q2 do not both fit on TOP in this corner. All SMD parts of the switch circuit go to the BOTTOM, hand-soldered. JLCPCB then places nothing for this circuit, so the two Extended fees disappear.
+
+| Ref | Side | x, y (board mm, centre) |
+|---|---|---|
+| SW1 | TOP (THT) | pin 2 at 178.0, 113.8; front face y 119.7; rotation 0 |
+| Q2 | BOTTOM | 170.3, 117.05 (S toward XT30 +) |
+| R31, R32, R33 | BOTTOM | 182.25 / 183.75 / 185.25, 116.4 |
+| C41 | BOTTOM | 183.3, 118.87 |
+| C40 | BOTTOM | 168.3, 112.9 |
+
+- Knob (EG4) reaches y 123.7: **3.2 mm past the board edge**, above the 2 mm target. Moving the switch further in puts the pins against the XT30 pads and the legs against the mounting hole. A 3 mm knob (EG-3, 2.2 mm overhang) is in the KLS series but was not seen at the shop.
+- TA6586: move TP10 (it sits where Q2 goes). DRV8874: move D1 by +0.25, +1.5 (the switch pins go through its old place).
+- `BAT_RAW`: B.Cu from the XT30 + lead to Q2 source. `BAT_IN`: B.Cu from Q2 drain up to the existing `BAT_IN` vias at (173.0, 107.7) and (174.3, 107.7); add two or more vias there. Keep 2.6 mm or wider.
+- Do not run live F.Cu pours under the metal frame. Connect the frame legs to GND or leave them unconnected.
+- Q2 courtyard overlaps the left leg courtyard by 0.2 mm; copper gap is 0.3 mm. The left leg is near Q2: trim it after soldering.
+- Sketch check covered courtyards and THT pads, not B.Cu copper or the enclosure. The right leg is about 2.85 mm from the hole centre: check the screw head.
+- Sketches (red = SW1 on top, blue = bottom parts): [TA6586](../../reports/review/img/rev22-power-switch-kls-TA6586.png), [DRV8874](../../reports/review/img/rev22-power-switch-kls-DRV8874.png).
+- Panel: the 3.2 mm overhang is wider than the 2 mm gap between the boards in the panel, so the switch is soldered after depanelling.
+
+LCSC fallbacks if the shop part is unavailable (listing data only, drawings not studied): G-Switch SK-12F04-G050 C2848876 (right-angle, 12.2 x 4.9, 1 A 24 V, 693 pcs, 0.087 USD); C&K OS102011MA1QN1 C226259 (KiCad footprint exists, smaller, 100 mA 12 V, 4084 pcs, 0.83 USD).
