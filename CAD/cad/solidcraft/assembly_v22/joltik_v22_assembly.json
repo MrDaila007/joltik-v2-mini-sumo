@@ -443,6 +443,99 @@
   }
  },
  {
+  "command": "component.insert_design",
+  "params": {
+   "path": "../ballast_v22/ballast_floor.sc",
+   "name": "ballast_floor",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0,
+    0.0,
+    1.0,
+    0.0,
+    0,
+    0.0,
+    0.0,
+    1.0,
+    0
+   ]
+  }
+ },
+ {
+  "command": "component.insert_design",
+  "params": {
+   "path": "../ballast_v22/ballast_block.sc",
+   "name": "ballast_block",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0,
+    0.0,
+    1.0,
+    0.0,
+    0,
+    0.0,
+    0.0,
+    1.0,
+    0
+   ]
+  }
+ },
+ {
+  "command": "component.insert_design",
+  "params": {
+   "path": "../ballast_v22/weight_shim.sc",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    16.75,
+    0.0,
+    1.0,
+    0.0,
+    37.75844444369343,
+    0.0,
+    0.0,
+    -1.0,
+    18.87881872732271
+   ],
+   "name": "weight_shim"
+  }
+ },
+ {
+  "command": "component.insert_design",
+  "params": {
+   "path": "../ballast_v22/weight_shim.sc",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    81.25,
+    0.0,
+    1.0,
+    0.0,
+    37.75844444364727,
+    0.0,
+    0.0,
+    1.0,
+    14.87881872732305
+   ],
+   "reuse": true
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "/media/user/D/Robots/joltik-v2-mini-sumo/CAD/cad/solidcraft/assembly_v22/front_sensors.step",
+   "name": "front_sensors",
+   "link": false,
+   "flatten": true
+  }
+ },
+ {
   "command": "appearance.assign",
   "params": {
    "components": [

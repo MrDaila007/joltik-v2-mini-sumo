@@ -1,0 +1,52 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    42.5,
+    9.8660254,
+    4.8788187273000005
+   ],
+   "length": 13.0,
+   "width": 17.0,
+   "height": 8.0,
+   "operation": "new",
+   "name": "ballast_block"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    45.5,
+    14.8660254,
+    3.8788187273000005
+   ],
+   "diameter": 2.5,
+   "height": 10.0,
+   "operation": "cut",
+   "name": "tap_0"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    52.5,
+    14.8660254,
+    3.8788187273000005
+   ],
+   "diameter": 2.5,
+   "height": 10.0,
+   "operation": "cut",
+   "name": "tap_1"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body1",
+   "name": "ballast_block"
+  }
+ }
+]

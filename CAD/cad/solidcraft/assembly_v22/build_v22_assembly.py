@@ -25,8 +25,19 @@ for name, path in (("electronics_cover", "../top_cover_v22/electronics_cover.sc"
     cmds.append({"command": "component.insert_design", "params": {"path": path, "name": name, "matrix": mat3x4(I3, [0, 0, 0])}})
 cmds.append({"command": "file.insert_step", "params": {"path": str(BOARD), "name": "pcb_drv8874", "link": False,
              "flatten": True, "matrix": mat3x4([[-1, 0, 0], [0, -1, 0], [0, 0, 1]], [195.11, -61.973, 24.993])}})
+# ballast: parts are built in the robot frame; shims copy the weight boost poses, 4 mm (its thickness -> 10) higher
+for name in ("ballast_floor", "ballast_block"):
+    cmds.append({"command": "component.insert_design", "params": {"path": f"../ballast_v22/{name}.sc", "name": name, "matrix": mat3x4(I3, [0, 0, 0])}})
+for p in PLACEMENTS:
+    if p["part"] == "weight_boost":
+        flipped = p["R"][2][2] < 0
+        t = [p["t"][0], p["t"][1], p["t"][2] + (4.0 if flipped else 10.0)]
+        params = {"path": "../ballast_v22/weight_shim.sc", "matrix": mat3x4(p["R"], t)}
+        params.update({"reuse": True} if p["reuse"] else {"name": "weight_shim"})
+        cmds.append({"command": "component.insert_design", "params": params})
+cmds.append({"command": "file.insert_step", "params": {"path": str(HERE / "front_sensors.step"), "name": "front_sensors", "link": False, "flatten": True}})
 cmds.append({"command": "appearance.assign", "params": {"components": PLASTIC_COMPONENTS + ["logo_backing", "top_deck", "electronics_cover"], "appearance": "ABS - Yellow"}})
 (HERE / "joltik_v22_assembly.json").write_text(json.dumps(cmds, indent=1))
-r = subprocess.run(CLI + ["run", str(HERE / "joltik_v22_assembly.json"), "--save", str(HERE / "joltik_v22_assembly.sc")], cwd=HERE, capture_output=True, text=True)
+r = subprocess.run(CLI + ["run", str(HERE / "joltik_v22_assembly.json"), "--save", str(HERE / "joltik_v22_assembly.sc")] + sys.argv[1:], cwd=HERE, capture_output=True, text=True)
 print(r.returncode, (r.stdout + r.stderr)[-2500:])
 sys.exit(r.returncode)

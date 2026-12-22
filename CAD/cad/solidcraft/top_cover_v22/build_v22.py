@@ -10,6 +10,8 @@ from pathlib import Path
 SC = Path(__file__).resolve().parents[1]
 CLI = ["flatpak", "run", f"--filesystem={SC.parents[2]}", "--command=solidcraft-cli", "io.tangencylabs.solidcraft"]
 FAR = 60  # cut-through overshoot
+sys.path.insert(0, str(SC / "chassis_v22"))
+import chassis_features  # noqa: E402
 
 
 def part(t=(0, 0, 0)):
@@ -92,7 +94,8 @@ def cover():
 
 
 def chassis():
-    c, box, cyl = part((1.0, 0.8660254, 3.0))
+    c, box, cyl = part(chassis_features.ORIGIN)
+    c.extend(chassis_features.commands())
     ledge = 22.993
     for x in (11.5, 86.5):
         for y in (22.75, 47.76):
@@ -100,9 +103,9 @@ def chassis():
             cyl(x, y, ledge - 1, ledge + 3, 3.0, "cut", f"pcb_hole_{int(x)}_{int(y)}")
     box(8.7, 9.02, 19.7, 57, ledge, 28, "cut", "board_clearance_left")
     box(88.98, 89.3, 19.7, 57, ledge, 28, "cut", "board_clearance_right")
-    box(36, 60, 14, 20, 12, 28, "cut", "sensor_cable_notch")
+    box(42.5, 55.5, 14, 20, 12, 28, "cut", "sensor_cable_notch")  # narrowed: tunnels moved inboard
     box(9.0, 16.9, 40.5, 45.8, ledge - 0.5, ledge + 0.01, "cut", "d1_relief")  # DRV8874 D1 hangs 2.24 below
-    return c, SC / "main_chassis/main_chassis.sc", []
+    return c, None, []
 
 
 def logo_backing():
@@ -115,6 +118,38 @@ def charger_port():
     c, box, _ = part((20.5, 56.30067, 17.99282))
     box(19, 79, 54, 81.2, 16, 29, "cut", "arms_off_option_B")
     return c, SC / "charger_port/charger_port.sc", []
+
+
+def ballast_floor():
+    """Steel (or tungsten) plate under the chassis floor, inside the base plate front opening."""
+    c, box, cyl = part()
+    box(33.5, 64.5, 4, 21.5, 0, 3, "new", "ballast_floor")
+    y = chassis_features.BALLAST_SCREW_Y + chassis_features.ORIGIN[1]
+    for n, x in enumerate((49 - chassis_features.BALLAST_SCREW_DX, 49 + chassis_features.BALLAST_SCREW_DX)):
+        cyl(x, y, -1, 4, 3.4, "cut", f"screw_{n}")
+        c.append({"command": "solid.cone", "params": {"base": [x, y, -0.01], "diameter": 6.4, "top_diameter": 3.4,
+                  "height": 1.51, "operation": "cut", "name": f"countersink_{n}"}})
+    c.append({"command": "body.rename", "params": {"body": "Body1", "name": "ballast_floor"}})
+    return c, None, []
+
+
+def ballast_block():
+    """Block on the floor between the front sensors; tapped M3, clamps the floor to ballast_floor."""
+    c, box, cyl = part()
+    y0 = 9 + chassis_features.ORIGIN[1]
+    z0 = chassis_features.ORIGIN[2] + chassis_features.native.FLOOR
+    box(42.5, 55.5, y0, y0 + 17, z0, z0 + 8, "new", "ballast_block")
+    y = chassis_features.BALLAST_SCREW_Y + chassis_features.ORIGIN[1]
+    for n, x in enumerate((49 - chassis_features.BALLAST_SCREW_DX, 49 + chassis_features.BALLAST_SCREW_DX)):
+        cyl(x, y, z0 - 1, z0 + 9, 2.5, "cut", f"tap_{n}")
+    c.append({"command": "body.rename", "params": {"body": "Body1", "name": "ballast_block"}})
+    return c, None, []
+
+
+def weight_shim():
+    """Same outline and screw holes as the weight boost, 4 mm, stacked on it under longer screws."""
+    rename = [{"command": "body.rename", "params": {"body": "weight_boost", "name": "weight_shim"}}]
+    return rename, SC / "weight_boost/weight_boost.sc", ["--param", "thickness=4 mm"]
 
 
 def board_proxies():
@@ -138,13 +173,16 @@ def board_proxies():
 
 PARTS = {"board_proxies": (board_proxies, "assembly_v22"), "top_deck": (top_deck, "top_cover_v22"), "electronics_cover": (cover, "top_cover_v22"),
          "main_chassis": (chassis, "chassis_v22"), "logo_backing": (logo_backing, "chassis_v22"),
-         "charger_port": (charger_port, "chassis_v22")}
+         "charger_port": (charger_port, "chassis_v22"),
+         "ballast_floor": (ballast_floor, "ballast_v22"), "ballast_block": (ballast_block, "ballast_v22"),
+         "weight_shim": (weight_shim, "ballast_v22")}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or PARTS:
         fn, folder = PARTS[name]
         cmds, base, extra = fn()
         out = SC / folder
+        out.mkdir(exist_ok=True)
         (out / f"{name}.json").write_text(json.dumps(cmds, indent=1))
         args = CLI + ["run", str(out / f"{name}.json")] + (["--in", str(base)] if base else []) + extra
         args += ["--save", str(out / f"{name}.sc"), "--out", str(out / f"{name}.step"), "--out", str(out / f"{name}.stl")]

@@ -1,0 +1,9 @@
+[
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "weight_boost",
+   "name": "weight_shim"
+  }
+ }
+]

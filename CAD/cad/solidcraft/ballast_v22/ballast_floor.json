@@ -1,0 +1,82 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    33.5,
+    4,
+    0
+   ],
+   "length": 31.0,
+   "width": 17.5,
+   "height": 3,
+   "operation": "new",
+   "name": "ballast_floor"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    45.5,
+    14.8660254,
+    -1
+   ],
+   "diameter": 3.4,
+   "height": 5,
+   "operation": "cut",
+   "name": "screw_0"
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "base": [
+    45.5,
+    14.8660254,
+    -0.01
+   ],
+   "diameter": 6.4,
+   "top_diameter": 3.4,
+   "height": 1.51,
+   "operation": "cut",
+   "name": "countersink_0"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    52.5,
+    14.8660254,
+    -1
+   ],
+   "diameter": 3.4,
+   "height": 5,
+   "operation": "cut",
+   "name": "screw_1"
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "base": [
+    52.5,
+    14.8660254,
+    -0.01
+   ],
+   "diameter": 6.4,
+   "top_diameter": 3.4,
+   "height": 1.51,
+   "operation": "cut",
+   "name": "countersink_1"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body1",
+   "name": "ballast_floor"
+  }
+ }
+]

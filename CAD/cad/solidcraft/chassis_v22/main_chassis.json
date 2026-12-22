@@ -1,5 +1,5108 @@
 [
  {
+  "command": "parameters.add",
+  "params": {
+   "name": "chassis_width",
+   "expression": "96.0 mm",
+   "comment": "Overall left-to-right width"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "chassis_depth",
+   "expression": "55.4285320975 mm",
+   "comment": "Overall front-to-rear depth"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "chassis_height",
+   "expression": "23.9928187273 mm",
+   "comment": "Overall height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "floor_thickness",
+   "expression": "1.8788187273 mm",
+   "comment": "Nominal bottom floor thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rear_floor_hole_d",
+   "expression": "2.5 mm",
+   "comment": "Rear floor mounting holes"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "front_floor_hole_d",
+   "expression": "2.5 mm",
+   "comment": "Front floor mounting holes"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ledge_hole_d",
+   "expression": "3.0 mm",
+   "comment": "Rail ledge mounting holes"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "post_hole_d",
+   "expression": "3.0 mm",
+   "comment": "Corner post mounting holes"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pin_hole_d",
+   "expression": "2.0 mm",
+   "comment": "Front side-pocket vertical pin holes"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "front_angled_hole_d",
+   "expression": "3.0 mm",
+   "comment": "Front 60-degree ramp mounting holes"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rail_cross_hole_d",
+   "expression": "3.0 mm",
+   "comment": "Side-wall transverse holes"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "chassis_side_profile",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     0,
+     1,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     55.4285320975,
+     0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     55.4285320975,
+     0
+    ],
+    [
+     55.4285320975,
+     23.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     55.4285320975,
+     23.9928187273
+    ],
+    [
+     43.3865997586,
+     23.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     43.3865997586,
+     23.9928187273
+    ],
+    [
+     43.3865997586,
+     20.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    43.3865997586,
+    20.9928187273
+   ],
+   "through": [
+    43.093706539786545,
+    20.285711946113455
+   ],
+   "end": [
+    42.3865997586,
+    19.9928187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     42.3865997586,
+     19.9928187273
+    ],
+    [
+     18.85226035082455,
+     19.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l5"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.85226035082455,
+     19.9928187273
+    ],
+    [
+     18.85226035082455,
+     23.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l6"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.85226035082455,
+     23.9928187273
+    ],
+    [
+     13.852260350824551,
+     23.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l7"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     13.852260350824551,
+     23.9928187273
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l8"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "chassis_blank",
+   "sketch": "chassis_side_profile",
+   "distance": "chassis_width",
+   "body_name": "main_chassis"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "interior_cavity_section",
+   "plane": {
+    "origin": [
+     0,
+     18.85226035082455,
+     0
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     24.9928187273
+    ],
+    [
+     88.0,
+     24.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.0,
+     24.9928187273
+    ],
+    [
+     88.0,
+     1.542818727300002
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    88.0,
+    1.542818727300002
+   ],
+   "through": [
+    87.8389087296526,
+    1.1539099976474008
+   ],
+   "end": [
+    87.45,
+    0.992818727300002
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.45,
+     0.992818727300002
+    ],
+    [
+     87.45,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.45,
+     1.8788187273
+    ],
+    [
+     8.55,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.55,
+     1.8788187273
+    ],
+    [
+     8.55,
+     0.992818727300002
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l5"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.55,
+    0.992818727300002
+   ],
+   "through": [
+    8.1610912703474,
+    1.1539099976474008
+   ],
+   "end": [
+    8.0,
+    1.542818727300002
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     1.542818727300002
+    ],
+    [
+     8.0,
+     24.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l6"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "interior_cavity",
+   "sketch": "interior_cavity_section",
+   "distance": "chassis_depth - 18.85226035082455 + 2 mm",
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_side_chamber_hi_sec",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     1.8788187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     15.5732
+    ],
+    [
+     20.20788295992763,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     20.20788295992763,
+     15.5732
+    ],
+    [
+     22.10104933616521,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     22.10104933616521,
+     18.90226035082455
+    ],
+    [
+     8.0,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     18.90226035082455
+    ],
+    [
+     8.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_side_chamber_hi",
+   "sketch": "left_side_chamber_hi_sec",
+   "distance": 15.114,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_side_chamber_ch_sec",
+   "plane": {
+    "origin": [
+     0,
+     15.5732,
+     0
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     1.8788187273
+    ],
+    [
+     8.55,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.55,
+     1.8788187273
+    ],
+    [
+     8.55,
+     0.992818727300002
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.55,
+    0.992818727300002
+   ],
+   "through": [
+    8.1610912703474,
+    1.1539099976474008
+   ],
+   "end": [
+    8.0,
+    1.542818727300002
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     1.542818727300002
+    ],
+    [
+     8.0,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_side_chamber_ch",
+   "sketch": "left_side_chamber_ch_sec",
+   "distance": 3.329060350824551,
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_side_chamber_hi_sec",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     1.8788187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.0,
+     18.90226035082455
+    ],
+    [
+     73.8989506638348,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     73.8989506638348,
+     18.90226035082455
+    ],
+    [
+     75.79211704007237,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     75.79211704007237,
+     15.5732
+    ],
+    [
+     88.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.0,
+     15.5732
+    ],
+    [
+     88.0,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_side_chamber_hi",
+   "sketch": "right_side_chamber_hi_sec",
+   "distance": 15.114,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_side_chamber_ch_sec",
+   "plane": {
+    "origin": [
+     0,
+     15.5732,
+     0
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    88.0,
+    1.542818727300002
+   ],
+   "through": [
+    87.8389087296526,
+    1.1539099976474008
+   ],
+   "end": [
+    87.45,
+    0.992818727300002
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.45,
+     0.992818727300002
+    ],
+    [
+     87.45,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.45,
+     1.8788187273
+    ],
+    [
+     88.0,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.0,
+     1.8788187273
+    ],
+    [
+     88.0,
+     1.542818727300002
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_side_chamber_ch",
+   "sketch": "right_side_chamber_ch_sec",
+   "distance": 3.329060350824551,
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "center_bulkhead_sec",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     1.8788187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     41.83136823822544,
+     18.3948712011
+    ],
+    [
+     54.16863176177456,
+     18.3948712011
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     54.16863176177456,
+     18.3948712011
+    ],
+    [
+     54.30458625469996,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     54.30458625469996,
+     18.90226035082455
+    ],
+    [
+     41.69541374530004,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     41.69541374530004,
+     18.90226035082455
+    ],
+    [
+     41.83136823822544,
+     18.3948712011
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "center_bulkhead_recess",
+   "sketch": "center_bulkhead_sec",
+   "distance": 15.114,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_upper_rear_relief_sec",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     14.3788187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     26.801219800911642,
+     15.5732
+    ],
+    [
+     36.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     36.0,
+     15.5732
+    ],
+    [
+     36.0,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     36.0,
+     18.90226035082455
+    ],
+    [
+     26.48483783978018,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     26.48483783978018,
+     18.90226035082455
+    ],
+    [
+     27.15,
+     16.419841008581294
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     27.15,
+     16.419841008581294
+    ],
+    [
+     26.801219800911642,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l5"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_upper_rear_relief",
+   "sketch": "left_upper_rear_relief_sec",
+   "distance": 2.6140000000000008,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_upper_rear_relief_sec",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     14.3788187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     68.85,
+     16.419841008581294
+    ],
+    [
+     69.51516216021982,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     69.51516216021982,
+     18.90226035082455
+    ],
+    [
+     60.0,
+     18.90226035082455
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     60.0,
+     18.90226035082455
+    ],
+    [
+     60.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     60.0,
+     15.5732
+    ],
+    [
+     69.19878019908836,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     69.19878019908836,
+     15.5732
+    ],
+    [
+     68.85,
+     16.419841008581294
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l5"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_upper_rear_relief",
+   "sketch": "right_upper_rear_relief_sec",
+   "distance": 2.6140000000000008,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_front_ledge_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     16.9928187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.95,
+     18.3865997586
+    ],
+    [
+     10.5,
+     18.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    10.5,
+    18.3865997586
+   ],
+   "through": [
+    14.0,
+    21.8865997586
+   ],
+   "end": [
+    10.5,
+    25.3865997586
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.5,
+     25.3865997586
+    ],
+    [
+     7.95,
+     25.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.95,
+     25.3865997586
+    ],
+    [
+     7.95,
+     18.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_front_ledge",
+   "sketch": "left_front_ledge_section",
+   "distance": 3.0,
+   "operation": "join",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_front_ledge_hole",
+   "base": [
+    10.5,
+    21.8865997586,
+    16.8928187273
+   ],
+   "diameter": "ledge_hole_d",
+   "height": 3.2,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_rear_ledge_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     16.9928187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.95,
+     43.3865997586
+    ],
+    [
+     10.5,
+     43.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    10.5,
+    43.3865997586
+   ],
+   "through": [
+    14.0,
+    46.8865997586
+   ],
+   "end": [
+    10.5,
+    50.3865997586
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.5,
+     50.3865997586
+    ],
+    [
+     7.95,
+     50.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.95,
+     50.3865997586
+    ],
+    [
+     7.95,
+     43.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_rear_ledge",
+   "sketch": "left_rear_ledge_section",
+   "distance": 3.0,
+   "operation": "join",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_rear_ledge_hole",
+   "base": [
+    10.5,
+    46.8865997586,
+    16.8928187273
+   ],
+   "diameter": "ledge_hole_d",
+   "height": 3.2,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_front_ledge_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     16.9928187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.05,
+     18.3865997586
+    ],
+    [
+     85.5,
+     18.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    85.5,
+    18.3865997586
+   ],
+   "through": [
+    82.0,
+    21.8865997586
+   ],
+   "end": [
+    85.5,
+    25.3865997586
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     85.5,
+     25.3865997586
+    ],
+    [
+     88.05,
+     25.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.05,
+     25.3865997586
+    ],
+    [
+     88.05,
+     18.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_front_ledge",
+   "sketch": "right_front_ledge_section",
+   "distance": 3.0,
+   "operation": "join",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_front_ledge_hole",
+   "base": [
+    85.5,
+    21.8865997586,
+    16.8928187273
+   ],
+   "diameter": "ledge_hole_d",
+   "height": 3.2,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_rear_ledge_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     16.9928187273
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.05,
+     43.3865997586
+    ],
+    [
+     85.5,
+     43.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    85.5,
+    43.3865997586
+   ],
+   "through": [
+    82.0,
+    46.8865997586
+   ],
+   "end": [
+    85.5,
+    50.3865997586
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     85.5,
+     50.3865997586
+    ],
+    [
+     88.05,
+     50.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.05,
+     50.3865997586
+    ],
+    [
+     88.05,
+     43.3865997586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_rear_ledge",
+   "sketch": "right_rear_ledge_section",
+   "distance": 3.0,
+   "operation": "join",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_rear_ledge_hole",
+   "base": [
+    85.5,
+    46.8865997586,
+    16.8928187273
+   ],
+   "diameter": "ledge_hole_d",
+   "height": 3.2,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "left_front_fastener_pocket",
+   "corner": [
+    -1.0,
+    13.1022616471,
+    15.992818727300001
+   ],
+   "length": 8.0,
+   "width": 6.5,
+   "height": 3.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_front_post_hole",
+   "base": [
+    4.0,
+    16.3522616471,
+    8.992818727300001
+   ],
+   "diameter": "post_hole_d",
+   "height": 16.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "left_rear_fastener_pocket",
+   "corner": [
+    -1.0,
+    "chassis_depth-6.0209661695-3.25",
+    15.992818727300001
+   ],
+   "length": 8.0,
+   "width": 6.5,
+   "height": 3.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_rear_post_hole",
+   "base": [
+    4.0,
+    "chassis_depth-6.0209661695",
+    8.992818727300001
+   ],
+   "diameter": "post_hole_d",
+   "height": 16.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "right_front_fastener_pocket",
+   "corner": [
+    89.0,
+    13.1022616471,
+    15.992818727300001
+   ],
+   "length": 8.0,
+   "width": 6.5,
+   "height": 3.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_front_post_hole",
+   "base": [
+    92.0,
+    16.3522616471,
+    8.992818727300001
+   ],
+   "diameter": "post_hole_d",
+   "height": 16.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "right_rear_fastener_pocket",
+   "corner": [
+    89.0,
+    "chassis_depth-6.0209661695-3.25",
+    15.992818727300001
+   ],
+   "length": 8.0,
+   "width": 6.5,
+   "height": 3.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_rear_post_hole",
+   "base": [
+    92.0,
+    "chassis_depth-6.0209661695",
+    8.992818727300001
+   ],
+   "diameter": "post_hole_d",
+   "height": 16.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "side_window_section",
+   "plane": {
+    "origin": [
+     -1,
+     0,
+     0
+    ],
+    "x_dir": [
+     0,
+     1,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     26.0867986706,
+     1.9928187273
+    ],
+    [
+     42.2704948609,
+     1.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    42.2704948609,
+    1.9928187273
+   ],
+   "through": [
+    43.1658436719,
+    2.3976966143
+   ],
+   "end": [
+    43.4585320975,
+    3.3357313101
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     43.4585320975,
+     3.3357313101
+    ],
+    [
+     43.4585320975,
+     13.3610415616
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    43.4585320975,
+    13.3610415616
+   ],
+   "through": [
+    43.1671461052,
+    14.3008596648
+   ],
+   "end": [
+    42.2708419665,
+    14.7068187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     42.2708419665,
+     14.7068187273
+    ],
+    [
+     26.0871457762,
+     14.7068187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    26.0871457762,
+    14.7068187273
+   ],
+   "through": [
+    25.2430450824,
+    14.3529433543
+   ],
+   "end": [
+    24.8939893453,
+    13.5068382418
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    24.8939893453,
+    13.5068382418
+   ],
+   "through": [
+    24.8961269372,
+    13.4352445878
+   ],
+   "end": [
+    24.9025320975,
+    13.3639059972
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     24.9025320975,
+     13.3639059972
+    ],
+    [
+     24.9025320975,
+     3.3385957457
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    24.9025320975,
+    3.3385957457
+   ],
+   "through": [
+    24.8958667661,
+    3.265832867
+   ],
+   "end": [
+    24.8936422397,
+    3.1927992128
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a5"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    24.8936422397,
+    3.1927992128
+   ],
+   "through": [
+    25.2426979734,
+    2.3466941038
+   ],
+   "end": [
+    26.0867986706,
+    1.9928187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a6"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "side_windows",
+   "sketch": "side_window_section",
+   "distance": 98.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "left_window_upper_relief",
+   "corner": [
+    4.0,
+    28.5997284362,
+    14.592818727300001
+   ],
+   "length": 4.1,
+   "width": 11.828803661300004,
+   "height": 2.9,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "right_window_upper_relief",
+   "corner": [
+    87.9,
+    28.5997284362,
+    14.592818727300001
+   ],
+   "length": 5.1,
+   "width": 11.828803661300004,
+   "height": 2.9,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "front_rail_cross_holes",
+   "base": [
+    -1,
+    28.5997284362,
+    17.4928187273
+   ],
+   "diameter": "rail_cross_hole_d",
+   "height": 98.0,
+   "axis": "X",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "rear_rail_cross_holes",
+   "base": [
+    -1,
+    40.4285320975,
+    17.4928187273
+   ],
+   "diameter": "rail_cross_hole_d",
+   "height": 98.0,
+   "axis": "X",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "left_lower_side_pocket",
+   "corner": [
+    -0.5,
+    9.64,
+    3.5
+   ],
+   "length": 10.5,
+   "width": 5.0,
+   "height": 3.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "left_lower_pocket_fillet",
+   "body": "main_chassis",
+   "radius": "0.55 mm",
+   "tangent_chain": true,
+   "edges": [
+    [
+     0.0,
+     9.64,
+     5.0
+    ],
+    [
+     0.0,
+     14.64,
+     5.0
+    ],
+    [
+     0.0,
+     12.14,
+     3.5
+    ],
+    [
+     0.0,
+     12.14,
+     6.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_front_pin_hole",
+   "base": [
+    5.0,
+    12.1298,
+    0.5
+   ],
+   "diameter": "pin_hole_d",
+   "height": 8.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "right_lower_side_pocket",
+   "corner": [
+    86.0,
+    9.64,
+    3.5
+   ],
+   "length": 10.5,
+   "width": 5.0,
+   "height": 3.0,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "right_lower_pocket_fillet",
+   "body": "main_chassis",
+   "radius": "0.55 mm",
+   "tangent_chain": true,
+   "edges": [
+    [
+     96.0,
+     9.64,
+     5.0
+    ],
+    [
+     96.0,
+     14.64,
+     5.0
+    ],
+    [
+     96.0,
+     12.14,
+     3.5
+    ],
+    [
+     96.0,
+     12.14,
+     6.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_front_pin_hole",
+   "base": [
+    91.0,
+    12.1298,
+    0.5
+   ],
+   "diameter": "pin_hole_d",
+   "height": 8.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_front_floor_hole",
+   "base": [
+    20.0,
+    23.573188,
+    -0.5
+   ],
+   "diameter": "front_floor_hole_d",
+   "height": 3.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_front_floor_hole",
+   "base": [
+    76.0,
+    23.573188,
+    -0.5
+   ],
+   "diameter": "front_floor_hole_d",
+   "height": 3.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_rear_floor_hole",
+   "base": [
+    13.0,
+    "chassis_depth-5 mm",
+    -0.5
+   ],
+   "diameter": "rear_floor_hole_d",
+   "height": 3.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_rear_floor_hole",
+   "base": [
+    83.0,
+    "chassis_depth-5 mm",
+    -0.5
+   ],
+   "diameter": "rear_floor_hole_d",
+   "height": 3.0,
+   "axis": "Z",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "left_bottom_shallow_slot",
+   "corner": [
+    0.9,
+    1.0298,
+    -0.1
+   ],
+   "length": 8.2,
+   "width": 13.2,
+   "height": 0.6,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_front_slot_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0.4
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.0,
+     1.1298
+    ],
+    [
+     8.0,
+     1.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.0,
+    1.1298
+   ],
+   "through": [
+    8.707106781186548,
+    1.4226932188134525
+   ],
+   "end": [
+    9.0,
+    2.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.0,
+     2.1298
+    ],
+    [
+     9.0,
+     8.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    9.0,
+    8.1298
+   ],
+   "through": [
+    8.707106781186548,
+    8.836906781186547
+   ],
+   "end": [
+    8.0,
+    9.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.0,
+     9.1298
+    ],
+    [
+     2.0,
+     9.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    2.0,
+    9.1298
+   ],
+   "through": [
+    1.2928932188134525,
+    8.836906781186547
+   ],
+   "end": [
+    1.0,
+    8.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.0,
+     8.1298
+    ],
+    [
+     1.0,
+     2.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    1.0,
+    2.1298
+   ],
+   "through": [
+    1.2928932188134525,
+    1.4226932188134525
+   ],
+   "end": [
+    2.0,
+    1.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_front_slot_cut",
+   "sketch": "left_front_slot_section",
+   "distance": 2.6,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_floor_l_slot_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     -0.1
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     12.0,
+     4.1298
+    ],
+    [
+     15.0,
+     4.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    15.0,
+    4.1298
+   ],
+   "through": [
+    15.707106781186548,
+    4.422693218813453
+   ],
+   "end": [
+    16.0,
+    5.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     16.0,
+     5.1298
+    ],
+    [
+     16.0,
+     23.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    16.0,
+    23.1298
+   ],
+   "through": [
+    15.707106781186548,
+    23.836906781186546
+   ],
+   "end": [
+    15.0,
+    24.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     15.0,
+     24.1298
+    ],
+    [
+     12.0,
+     24.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    12.0,
+    24.1298
+   ],
+   "through": [
+    11.292893218813452,
+    23.836906781186546
+   ],
+   "end": [
+    11.0,
+    23.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     11.0,
+     23.1298
+    ],
+    [
+     11.0,
+     5.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    11.0,
+    5.1298
+   ],
+   "through": [
+    11.292893218813452,
+    4.422693218813453
+   ],
+   "end": [
+    12.0,
+    4.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_floor_l_slot_cut",
+   "sketch": "left_floor_l_slot_section",
+   "distance": 2.0788187273000003,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_front_l_pocket_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     -0.1
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    9.0,
+    3.1298
+   ],
+   "through": [
+    9.292893218813452,
+    3.8369067811865474
+   ],
+   "end": [
+    10.0,
+    4.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.0,
+     4.1298
+    ],
+    [
+     15.0,
+     4.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    15.0,
+    4.1298
+   ],
+   "through": [
+    15.707106781186548,
+    4.422693218813453
+   ],
+   "end": [
+    16.0,
+    5.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     16.0,
+     5.1298
+    ],
+    [
+     16.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     16.0,
+     15.5732
+    ],
+    [
+     11.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     11.0,
+     15.5732
+    ],
+    [
+     11.0,
+     10.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    11.0,
+    10.1298
+   ],
+   "through": [
+    10.707106781186548,
+    9.422693218813452
+   ],
+   "end": [
+    10.0,
+    9.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.0,
+     9.1298
+    ],
+    [
+     9.0,
+     9.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l5"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.0,
+     9.1298
+    ],
+    [
+     9.0,
+     3.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l6"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_front_l_pocket_cut",
+   "sketch": "left_front_l_pocket_section",
+   "distance": 3.1,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "left_l_pocket_roof_fillet",
+   "body": "main_chassis",
+   "radius": "0.55 mm",
+   "tangent_chain": true,
+   "edges": [
+    [
+     16.0,
+     10.0,
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "right_bottom_shallow_slot",
+   "corner": [
+    86.9,
+    1.0298,
+    -0.1
+   ],
+   "length": 8.199999999999989,
+   "width": 13.2,
+   "height": 0.6,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_front_slot_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0.4
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     88.0,
+     1.1298
+    ],
+    [
+     94.0,
+     1.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    94.0,
+    1.1298
+   ],
+   "through": [
+    94.70710678118655,
+    1.4226932188134525
+   ],
+   "end": [
+    95.0,
+    2.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     95.0,
+     2.1298
+    ],
+    [
+     95.0,
+     8.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    95.0,
+    8.1298
+   ],
+   "through": [
+    94.70710678118655,
+    8.836906781186547
+   ],
+   "end": [
+    94.0,
+    9.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     94.0,
+     9.1298
+    ],
+    [
+     88.0,
+     9.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    88.0,
+    9.1298
+   ],
+   "through": [
+    87.29289321881345,
+    8.836906781186547
+   ],
+   "end": [
+    87.0,
+    8.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.0,
+     8.1298
+    ],
+    [
+     87.0,
+     2.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    87.0,
+    2.1298
+   ],
+   "through": [
+    87.29289321881345,
+    1.4226932188134525
+   ],
+   "end": [
+    88.0,
+    1.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_front_slot_cut",
+   "sketch": "right_front_slot_section",
+   "distance": 2.6,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_floor_l_slot_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     -0.1
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     81.0,
+     4.1298
+    ],
+    [
+     84.0,
+     4.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    84.0,
+    4.1298
+   ],
+   "through": [
+    84.70710678118655,
+    4.422693218813453
+   ],
+   "end": [
+    85.0,
+    5.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     85.0,
+     5.1298
+    ],
+    [
+     85.0,
+     23.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    85.0,
+    23.1298
+   ],
+   "through": [
+    84.70710678118655,
+    23.836906781186546
+   ],
+   "end": [
+    84.0,
+    24.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     84.0,
+     24.1298
+    ],
+    [
+     81.0,
+     24.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    81.0,
+    24.1298
+   ],
+   "through": [
+    80.29289321881345,
+    23.836906781186546
+   ],
+   "end": [
+    80.0,
+    23.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     80.0,
+     23.1298
+    ],
+    [
+     80.0,
+     5.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    80.0,
+    5.1298
+   ],
+   "through": [
+    80.29289321881345,
+    4.422693218813453
+   ],
+   "end": [
+    81.0,
+    4.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_floor_l_slot_cut",
+   "sketch": "right_floor_l_slot_section",
+   "distance": 2.0788187273000003,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_front_l_pocket_section",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     -0.1
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.0,
+     3.1298
+    ],
+    [
+     87.0,
+     9.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     87.0,
+     9.1298
+    ],
+    [
+     86.0,
+     9.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    86.0,
+    9.1298
+   ],
+   "through": [
+    85.29289321881345,
+    9.422693218813452
+   ],
+   "end": [
+    85.0,
+    10.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     85.0,
+     10.1298
+    ],
+    [
+     85.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     85.0,
+     15.5732
+    ],
+    [
+     80.0,
+     15.5732
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     80.0,
+     15.5732
+    ],
+    [
+     80.0,
+     5.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l5"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    80.0,
+    5.1298
+   ],
+   "through": [
+    80.29289321881345,
+    4.422693218813453
+   ],
+   "end": [
+    81.0,
+    4.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     81.0,
+     4.1298
+    ],
+    [
+     86.0,
+     4.1298
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l6"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    86.0,
+    4.1298
+   ],
+   "through": [
+    86.70710678118655,
+    3.8369067811865474
+   ],
+   "end": [
+    87.0,
+    3.1298
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_front_l_pocket_cut",
+   "sketch": "right_front_l_pocket_section",
+   "distance": 3.1,
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "right_l_pocket_roof_fillet",
+   "body": "main_chassis",
+   "radius": "0.55 mm",
+   "tangent_chain": true,
+   "edges": [
+    [
+     80.0,
+     10.0,
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_sensor_tunnel_sec",
+   "plane": {
+    "origin": [
+     29.779819601532786,
+     -4.446725773284438,
+     0.0
+    ],
+    "x_dir": [
+     0.9961946980917455,
+     -0.08715574274765817,
+     0.0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.05,
+     1.8788187273
+    ],
+    [
+     8.05,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.05,
+    1.8788187273
+   ],
+   "through": [
+    8.898528137423856,
+    2.230290589876143
+   ],
+   "end": [
+    9.25,
+    3.0788187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.25,
+     3.0788187273
+    ],
+    [
+     9.25,
+     13.3
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    9.25,
+    13.3
+   ],
+   "through": [
+    8.898528137423856,
+    14.148528137423856
+   ],
+   "end": [
+    8.05,
+    14.5
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.05,
+     14.5
+    ],
+    [
+     -8.05,
+     14.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -8.05,
+    14.5
+   ],
+   "through": [
+    -8.898528137423856,
+    14.148528137423856
+   ],
+   "end": [
+    -9.25,
+    13.3
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.25,
+     13.3
+    ],
+    [
+     -9.25,
+     3.0788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -9.25,
+    3.0788187273
+   ],
+   "through": [
+    -8.898528137423856,
+    2.230290589876143
+   ],
+   "end": [
+    -8.05,
+    1.8788187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_sensor_tunnel",
+   "sketch": "left_sensor_tunnel_sec",
+   "distance": 33.0,
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "left_sensor_top_pocket_sec",
+   "plane": {
+    "origin": [
+     31.56651232785978,
+     15.975265537596346,
+     0.0
+    ],
+    "x_dir": [
+     0.9961946980917455,
+     -0.08715574274765817,
+     0.0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.25,
+     14.4
+    ],
+    [
+     8.25,
+     14.4
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.25,
+    14.4
+   ],
+   "through": [
+    8.285355339059327,
+    14.414644660940674
+   ],
+   "end": [
+    8.3,
+    14.450000000000001
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.3,
+     14.450000000000001
+    ],
+    [
+     8.3,
+     18.9428187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.3,
+    18.9428187273
+   ],
+   "through": [
+    8.285355339059327,
+    18.97817406635933
+   ],
+   "end": [
+    8.25,
+    18.9928187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.25,
+     18.9928187273
+    ],
+    [
+     -8.25,
+     18.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -8.25,
+    18.9928187273
+   ],
+   "through": [
+    -8.285355339059327,
+    18.97817406635933
+   ],
+   "end": [
+    -8.3,
+    18.9428187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.3,
+     18.9428187273
+    ],
+    [
+     -8.3,
+     14.450000000000001
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -8.3,
+    14.450000000000001
+   ],
+   "through": [
+    -8.285355339059327,
+    14.414644660940674
+   ],
+   "end": [
+    -8.25,
+    14.4
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "left_sensor_top_pocket",
+   "sketch": "left_sensor_top_pocket_sec",
+   "distance": 14.5,
+   "direction": "negative",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "left_front_angled_hole",
+   "base": [
+    12.0,
+    16.323,
+    7.887
+   ],
+   "diameter": "front_angled_hole_d",
+   "height": 14.0,
+   "axis": [
+    0.0,
+    -0.8660254037844386,
+    0.5
+   ],
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_sensor_tunnel_sec",
+   "plane": {
+    "origin": [
+     66.22018039846722,
+     -4.446725773284438,
+     0.0
+    ],
+    "x_dir": [
+     -0.9961946980917455,
+     -0.08715574274765817,
+     0.0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.05,
+     1.8788187273
+    ],
+    [
+     8.05,
+     1.8788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.05,
+    1.8788187273
+   ],
+   "through": [
+    8.898528137423856,
+    2.230290589876143
+   ],
+   "end": [
+    9.25,
+    3.0788187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.25,
+     3.0788187273
+    ],
+    [
+     9.25,
+     13.3
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    9.25,
+    13.3
+   ],
+   "through": [
+    8.898528137423856,
+    14.148528137423856
+   ],
+   "end": [
+    8.05,
+    14.5
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.05,
+     14.5
+    ],
+    [
+     -8.05,
+     14.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -8.05,
+    14.5
+   ],
+   "through": [
+    -8.898528137423856,
+    14.148528137423856
+   ],
+   "end": [
+    -9.25,
+    13.3
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.25,
+     13.3
+    ],
+    [
+     -9.25,
+     3.0788187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -9.25,
+    3.0788187273
+   ],
+   "through": [
+    -8.898528137423856,
+    2.230290589876143
+   ],
+   "end": [
+    -8.05,
+    1.8788187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_sensor_tunnel",
+   "sketch": "right_sensor_tunnel_sec",
+   "distance": 33.0,
+   "direction": "positive",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "name": "right_sensor_top_pocket_sec",
+   "plane": {
+    "origin": [
+     64.43348767214022,
+     15.975265537596346,
+     0.0
+    ],
+    "x_dir": [
+     -0.9961946980917455,
+     -0.08715574274765817,
+     0.0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.25,
+     14.4
+    ],
+    [
+     8.25,
+     14.4
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l1"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.25,
+    14.4
+   ],
+   "through": [
+    8.285355339059327,
+    14.414644660940674
+   ],
+   "end": [
+    8.3,
+    14.450000000000001
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a1"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.3,
+     14.450000000000001
+    ],
+    [
+     8.3,
+     18.9428187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l2"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    8.3,
+    18.9428187273
+   ],
+   "through": [
+    8.285355339059327,
+    18.97817406635933
+   ],
+   "end": [
+    8.25,
+    18.9928187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a2"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     8.25,
+     18.9928187273
+    ],
+    [
+     -8.25,
+     18.9928187273
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l3"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -8.25,
+    18.9928187273
+   ],
+   "through": [
+    -8.285355339059327,
+    18.97817406635933
+   ],
+   "end": [
+    -8.3,
+    18.9428187273
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a3"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.3,
+     18.9428187273
+    ],
+    [
+     -8.3,
+     14.450000000000001
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "l4"
+  }
+ },
+ {
+  "command": "sketch.arc.three_point",
+  "params": {
+   "start": [
+    -8.3,
+    14.450000000000001
+   ],
+   "through": [
+    -8.285355339059327,
+    14.414644660940674
+   ],
+   "end": [
+    -8.25,
+    14.4
+   ]
+  }
+ },
+ {
+  "command": "sketch.constraint.fix",
+  "params": {
+   "entity": "a4"
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "name": "right_sensor_top_pocket",
+   "sketch": "right_sensor_top_pocket_sec",
+   "distance": 14.5,
+   "direction": "positive",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "right_front_angled_hole",
+   "base": [
+    84.0,
+    16.323,
+    7.887
+   ],
+   "diameter": "front_angled_hole_d",
+   "height": 14.0,
+   "axis": [
+    0.0,
+    -0.8660254037844386,
+    0.5
+   ],
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ]
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_block_w",
+   "expression": "13 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_block_l",
+   "expression": "17 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_block_h",
+   "expression": "8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_y0",
+   "expression": "9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_screw_dx",
+   "expression": "3.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_screw_y",
+   "expression": "14 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_hole_d",
+   "expression": "3.4 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ballast_gap",
+   "expression": "0.1 mm"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "ballast_pocket",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ],
+   "corner": [
+    "chassis_width/2 - ballast_block_w/2 - ballast_gap",
+    "ballast_y0 - ballast_gap",
+    "floor_thickness"
+   ],
+   "length": "ballast_block_w + 2*ballast_gap",
+   "width": "ballast_block_l + 2*ballast_gap",
+   "height": "ballast_block_h + ballast_gap"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "ballast_hole_1",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ],
+   "base": [
+    "chassis_width/2 - ballast_screw_dx",
+    "ballast_screw_y",
+    -1
+   ],
+   "diameter": "ballast_hole_d",
+   "height": "floor_thickness + 2 mm"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "ballast_hole_2",
+   "operation": "cut",
+   "targets": [
+    "main_chassis"
+   ],
+   "base": [
+    "chassis_width/2 + ballast_screw_dx",
+    "ballast_screw_y",
+    -1
+   ],
+   "diameter": "ballast_hole_d",
+   "height": "floor_thickness + 2 mm"
+  }
+ },
+ {
   "command": "solid.cylinder",
   "params": {
    "base": [
@@ -145,11 +5248,11 @@
   "command": "solid.box",
   "params": {
    "corner": [
-    35.0,
+    41.5,
     13.1339746,
     9.0
    ],
-   "length": 24,
+   "length": 13.0,
    "width": 6,
    "height": 16,
    "operation": "cut",
