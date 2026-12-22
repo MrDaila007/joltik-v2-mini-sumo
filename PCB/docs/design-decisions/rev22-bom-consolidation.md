@@ -171,3 +171,7 @@ Datasheets of the new candidate parts (C13585, C1729, C19077569, C20526, C318884
 - DRV8874 board: U6/U7 not placed by JLCPCB; owner hand-solders (DRV8874 when available, DRV8876 + R18/R19 1.0k as stand-in).
 - KEY switches -> Basic C318884 (new footprint); 470 uF cans C11/C13 hand-soldered (not in JLCPCB BOM); value/package consolidation as proposed (all 100 nF -> C14663 0603, R2/R8 -> 0603 10k, C32 -> C13585, C18/C20 -> C1729, D1 -> C19077569, Q1 -> C20526).
 - Coordinator decisions from the one-side study: no SMD under the RP2040-Zero (mounting not confirmed; keep-out). TA6586 C9/C10 (motor-supply decoupling at the DIP driver pins) stay on the bottom as owner hand-soldered parts, so the decoupling distance does not get worse; all other SMD go to the top.
+
+## Scope change (owner, 2026-12-22, 02:48)
+
+Only the ICs move to the top: TA6586 U16, U17, U20-U23; DRV8874 U16, U20-U24. All passives, Q1 (TA6586) and D1 (DRV8874) stay on the bottom and are hand-soldered by the owner; JLCPCB assembles the top side only (assembly scripts: bottom side = hand). Bottom decoupling caps stay under/near their ICs, connected through vias. This replaces the coordinator's "all SMD to top" plan; C9/C10 need no special marking.
