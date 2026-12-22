@@ -108,6 +108,12 @@ def build():
             hint = {c for s in hints for c in s}
             notes.append("no LCSC code in hand list" + (f"; old list hint {', '.join(sorted(hint))} (price not used)" if hint else "")
                          + "; price unknown" if not pkg.startswith("Wire_PTH") else "no LCSC code in hand list")
+        if g["value"] == "SW_PWR":
+            notes = ["KLS7-SS04-12F23-EG4, bought locally (not at LCSC); price unknown"]
+        if code == R1K_CODE:
+            notes = ["R33 (power switch); the same reel covers the optional R18/R19 rework; price unknown"]
+        if code == "C125867":
+            notes = ["AO4447A power switch P-FET; price unknown"]
         line = round(unit * order_qty, 4) if unit is not None else None
         rows.append({
             "LCSC": code, "Value": g["value"], "Package": pkg,
@@ -131,7 +137,7 @@ def build():
     r1k = old[R1K_CODE] if R1K_CODE in old else None
     rows.append({
         "LCSC": R1K_CODE, "Value": "1.0k", "Package": "R_0603_1608Metric",
-        "Qty_TA6586": 0, "Qty_DRV8874": 2, "Order_qty": PASSIVE_MOQ,
+        "Qty_TA6586": 0, "Qty_DRV8874": 2, "Order_qty": 0 if any(r["LCSC"] == R1K_CODE for r in rows) else PASSIVE_MOQ,
         "Unit_USD": "", "Line_USD": "",
         "Refs_TA6586": "", "Refs_DRV8874": "R18 R19",
         "Note": "R18/R19 rework to 1.0k, only with DRV8876 (owner choice); not a hand-list ref; price unknown. "

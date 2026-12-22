@@ -150,6 +150,9 @@ def build(board):
              "Regenerate instead of editing.", "",
              f"Parts: {len(bom)} BOM rows. " + ", ".join(f"{s}: {counts[s]}" for s in SECTIONS), ""]
     lines += [f"## {S_BOTTOM}", "", *smd_table(sec[S_BOTTOM]), ""]
+    lines += ["**R31 470k and R32 47k must not be swapped** (swapped, the power switch Q2 stays off or partly on and overheats). "
+              f"Find them by reference on `assembly_{board}_bottom.pdf`. Solder Q2 and C40 before fitting SW1, "
+              "put Kapton tape under SW1, and check that the SW1 frame has no continuity to BAT_IN or GND.", ""]
     lines += [f"## {S_TOP_HAND}", "", *smd_table(sec[S_TOP_HAND]), ""]
     if board == "DRV8874":
         lines += ["R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.0k (LCSC C21190).", ""]

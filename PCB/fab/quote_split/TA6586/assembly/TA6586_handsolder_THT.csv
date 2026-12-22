@@ -14,10 +14,13 @@ C27,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or As
 C28,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 C29,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 C37,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C40,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C41,4.7uF 25V,C_0805_2012Metric,CL21A475KAQNNNE,C1779,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 DP0,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,,,F,module/connector/header: owner hand-solders
 M1,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
 M2,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
 Q1,MMBT3904,SOT-23,MMBT3904,C20526,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+Q2,AO4447A,SOIC-8_3.9x4.9mm_P1.27mm,AO4447A,C125867,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R16,0,R_0603_1608Metric,,C21189,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R18,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R19,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
@@ -26,7 +29,11 @@ R21,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Asse
 R22,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R23,100k,R_0603_1608Metric,,C25803,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R24,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R31,470k,R_0603_1608Metric,0603WAF4703T5E,C23178,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R32,47k,R_0603_1608Metric,0603WAF4702T5E,C25819,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R33,1k,R_0603_1608Metric,0603WAF1001T5E,C21190,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 START_MODULE,START,HDR-M-2.54_1X4,,,F,module/connector/header: owner hand-solders
+SW1,SW_PWR,SW_Slide_SPDT_Angled_KLS7-SS04-12F23,L-KLS7-SS04-12F23-EG4,,F,module/connector/header: owner hand-solders
 TSOP,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,module/connector/header: owner hand-solders
 U6,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,module/connector/header: owner hand-solders
 U7,TA6586,DIP-8_W7.62mm,TA6586,C128851,F,module/connector/header: owner hand-solders

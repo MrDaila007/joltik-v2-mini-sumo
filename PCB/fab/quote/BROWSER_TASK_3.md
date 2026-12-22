@@ -15,7 +15,7 @@ You drive the owner's browser; the owner has already signed in to JLCPCB.
 Files are in `PCB/fab/` (also packed in `MiniSumo_Rev22_quote_package.zip`).
 
 ## Quote A: panel (one order)
-`quote/MiniSumo_panel_gerber_drill.zip` (80.02 x 88.10 mm), Panel by Customer, **Different Design 2**, tooling holes "Added by Customer" (the panel has its own holes and fiducials). BOM `quote/panel_JLCPCB_BOM_SMD.csv` (18 lines), CPL `quote/panel_JLCPCB_CPL_SMD.csv` (59 parts). Also record whether Economic is selectable with Different Design 2; if not, quote the reason text and give the Standard top-only price.
+`quote/MiniSumo_panel_gerber_drill.zip` (80.02 x 98.10 mm), Panel by Customer, **Different Design 2**, tooling holes "Added by Customer" (the panel has its own holes and fiducials). BOM `quote/panel_JLCPCB_BOM_SMD.csv` (18 lines), CPL `quote/panel_JLCPCB_CPL_SMD.csv` (59 parts). Also record whether Economic is selectable with Different Design 2; if not, quote the reason text and give the Standard top-only price.
 
 ## Quote B: two separate boards (two orders)
 For TA6586 and for DRV8874: `quote_split/<B>/MiniSumo_<B>_gerber_drill.zip` (80.02 x 38.05 mm), Single PCB, BOM `quote_split/<B>/assembly/<B>_JLCPCB_BOM_SMD.csv` (16 lines each), CPL `..._JLCPCB_CPL_SMD.csv` (TA6586 29 parts, DRV8874 30 parts). Record what the site says about tooling holes, edge rails or a size change, and any price for them.

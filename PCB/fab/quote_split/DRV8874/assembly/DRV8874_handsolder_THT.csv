@@ -16,10 +16,13 @@ C29,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or As
 C31,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 C37,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 C39,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C40,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C41,4.7uF 25V,C_0805_2012Metric,CL21A475KAQNNNE,C1779,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 D1,SMBJ15A,D_SMB,SMBJ15A,C19077569,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 DP0,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,,,F,module/connector/header: owner hand-solders
 M1,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
 M2,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
+Q2,AO4447A,SOIC-8_3.9x4.9mm_P1.27mm,AO4447A,C125867,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R1,39k,R_0603_1608Metric,0603WAF3902T5E,C23153,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R3,10k,R_0603_1608Metric,0603WAF1002T5E,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R16,0,R_0603_1608Metric,,C21189,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
@@ -27,7 +30,11 @@ R20,12k,R_0603_1608Metric,,C22790,B,SMD: owner hand-solders (bottom side or Asse
 R21,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R22,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 R23,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R31,470k,R_0603_1608Metric,0603WAF4703T5E,C23178,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R32,47k,R_0603_1608Metric,0603WAF4702T5E,C25819,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R33,1k,R_0603_1608Metric,0603WAF1001T5E,C21190,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 START_MODULE,START,HDR-M-2.54_1X4,,,F,module/connector/header: owner hand-solders
+SW1,SW_PWR,SW_Slide_SPDT_Angled_KLS7-SS04-12F23,L-KLS7-SS04-12F23-EG4,,F,module/connector/header: owner hand-solders
 TSOP,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,module/connector/header: owner hand-solders
 U6,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
 U7,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"

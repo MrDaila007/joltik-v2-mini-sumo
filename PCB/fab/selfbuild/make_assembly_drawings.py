@@ -5,6 +5,37 @@ import pathlib, re, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORK = ROOT / "fab/.work/selfbuild"
 BOARDS = ("TA6586", "DRV8874")
+# power-switch area is too crowded to label in place: shown enlarged below the board
+SWITCH = ("Q2", "R31", "R32", "R33", "C40", "C41")
+
+def detail(b, box, line, text, mm, k=1.8):
+    import pcbnew
+    parts = [f for f in b.GetFootprints() if f.GetReference() in SWITCH]
+    assert len(parts) == len(SWITCH), [f.GetReference() for f in parts]
+    rects = [p.GetBoundingBox() for f in parts for p in f.Pads()]
+    x0, x1 = min(r.GetLeft() for r in rects), max(r.GetRight() for r in rects)
+    y0 = min(r.GetTop() for r in rects)
+    ax, ay = min(x0, box.GetRight() - int(k * (x1 - x0))), box.GetBottom() + mm(4.5)
+    at = lambda x, y: (ax + int(k * (x - x0)), ay + int(k * (y - y0)))
+    for f in parts:
+        pads = []
+        for p in f.Pads():
+            r = p.GetBoundingBox()
+            (l, t), (rr, bt) = at(r.GetLeft(), r.GetTop()), at(r.GetRight(), r.GetBottom())
+            pads.append((l, t, rr, bt))
+            c = [pcbnew.VECTOR2I(*v) for v in ((l, t), (rr, t), (rr, bt), (l, bt))]
+            for i in range(4):
+                line(pcbnew.B_Fab, c[i], c[(i + 1) % 4], 0.05)
+            if f.GetReference() == "Q2" and p.GetNumber() == "1":
+                s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_RECT)
+                s.SetStart(c[0]); s.SetEnd(c[2]); s.SetLayer(pcbnew.B_Fab); s.SetFilled(True); b.Add(s)
+        l, t = min(v[0] for v in pads), min(v[1] for v in pads)
+        rr, bt = max(v[2] for v in pads), max(v[3] for v in pads)
+        passive = f.GetReference() != "Q2"
+        text(pcbnew.B_Fab, f"{f.GetReference()} {f.GetValue().split()[0]}", (l + rr) // 2, (t + bt) // 2,
+             0.7 if passive else 0.9, passive and bt - t > rr - l, True)
+    text(pcbnew.B_Fab, "Switch parts, enlarged:", ax - mm(11), ay + mm(2), 0.9, False, True)
+
 
 def annotate(src, dst, stats):
     import pcbnew
@@ -59,7 +90,9 @@ def annotate(src, dst, stats):
         vert = h > w
         long, short = max(w, h), min(w, h)
         m = re.match(r"[CR]_(\d{4})_", str(f.GetFPID().GetLibItemName()))
-        if back and m:  # small hand-soldered passive: label beside it, placed after all pads are known
+        if ref in SWITCH:
+            pass  # labelled in the enlarged detail
+        elif back and m:  # small hand-soldered passive: label beside it, placed after all pads are known
             passives.append((f"{ref} {m[1]}", (x0, y0, x1, y1)))
         else:
             size = max(0.4, min(1.4, long / (len(ref) * 0.95), short * 0.75))
@@ -70,7 +103,7 @@ def annotate(src, dst, stats):
         if f.IsDNP():
             line(layer, V(x0, y0), V(x1, y1), 0.15); line(layer, V(x0, y1), V(x1, y0), 0.15)
     box = b.GetBoardEdgesBoundingBox()
-    size = 0.75
+    detail(b, box, line, text, mm)
     for label, (x0, y0, x1, y1) in passives:
         cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
         w, h = mm(len(label) * size * 0.9), mm(size * 1.2)

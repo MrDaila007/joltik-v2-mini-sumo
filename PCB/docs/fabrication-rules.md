@@ -20,7 +20,7 @@
 
 ## Panel
 
-Both variants in one panel ([`panelize.py`](../scripts/panelize.py)): 5 mm rails, 2 mm gap between boards, mouse bites 0.5 mm NPTH holes at 1.0 mm pitch (2 tabs, 28 holes), 2 mm tooling holes, 1 mm fiducials, at most 100 × 100 mm. Limits behind it: JLCPCB 5 mm tooling edge, 2 mm tooling, 1 mm fiducials; tab routing gap at least 1.6 mm, tab at least 4 mm (JLCPCB); PCBWay stamp holes at least 0.45 mm, 2 mm tabs. Assembly files need unique designators, so DRV8874 references are renumbered +100 in the panel.
+Both variants in one panel ([`panelize.py`](../scripts/panelize.py)): 5 mm rails, 4 mm gap between boards and between each board and rail (the SW1 knob overhangs the edge), two 5 mm tabs per edge with mouse bites of 0.5 mm NPTH holes at 1.0 mm pitch (48 holes), 2 mm tooling holes, 1 mm fiducials, at most 100 × 100 mm. Limits behind it: JLCPCB 5 mm tooling edge, 2 mm tooling, 1 mm fiducials; tab routing gap at least 1.6 mm, tab at least 4 mm (JLCPCB); PCBWay stamp holes at least 0.45 mm, 2 mm tabs. Assembly files need unique designators, so DRV8874 references are renumbered +100 in the panel.
 
 ## Assembly
 
