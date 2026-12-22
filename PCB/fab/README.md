@@ -229,3 +229,5 @@ gerbv and a kicad-cli Gerber renderer are not installed. `gerber_panel/` was par
     24ff00bb0d00f91a772b1a2f57b4fdd3583c60332d0e24e623746fdd79950905  fab/.work/panel6/MiniSumo_panel.kicad_pcb
     27d69c87a70b748db49c7a6be11d33f702ff4609d787fe0834eaadc09d0d94cc  boards/TA6586/MiniSumo_TA6586.kicad_pcb
     e269009fdeb64ba187447ea00a45e7c0c1b2bb2f9e2c1272add7560dbdabc993  boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+
+> **WARNING (2026-12-22): do not order the Rev 2.1 PANEL.** `MiniSumo_panel_gerber_drill.zip` has no cut between the outer board edges and the top/bottom rails (x 3..77 mm): the boards cannot be broken out. Order the two boards as separate Single PCB files, or use the fixed panel on branch `rev2.2` (`PCB/reports/review/2026-12-22-rev22-panel-fix-export.md`).
