@@ -124,3 +124,7 @@ Other lines on both quotes: PCB build 3 days 0.00; assembly 3–4 days 0.00 or 2
 - (a) Yes. The KEY warning is gone after the merge: one BOM line, qty 13, Extended, selected, no "Do not place". It is orderable in this quote.
 - (b) U18 and U118 (AP63205WU, TSOT-23-6) look rotated wrong: the model's pin 1 is not on the silk pin-1 pad. All other checked parts match their silk polarity and pin-1 marks.
 - (c) Top-only costs 121.61 against 173.71 for both sides, 52.10 USD less. Setup and stencil are half (25.75 vs 51.50, 8.27 vs 16.54), feeders cost 10.85 less and components 6.24 less. The bottom parts would then have to be soldered by hand.
+
+## Correction (2026-12-22, coordinator)
+
+The panel holds two different designs, so the honest bare-panel price is the "Different Design 2" quote, **56.14 USD**, not 39.60 (Different Design 1) and not 18.20 (Single PCB). The 39.60 and 18.20 lines are kept above as seen on the site but must not be used for ordering. Without factory assembly the cheapest bare-board options are two Single PCB orders (2 x 18.10) or TA6586 only (18.10); see `../selfbuild/order_recipe_JLCPCB.md`.

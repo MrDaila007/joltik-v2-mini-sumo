@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Generate hand-soldering placement checklists per board.
+
+Run from PCB/fab:  python3 selfbuild/make_checklists.py
+Reads quote_split/<B>/assembly/ (BOM_full, JLCPCB_CPL_SMD, handsolder_THT, DNP)
+and writes selfbuild/checklist_<B>.md. Every BOM_full row lands in exactly one section.
+"""
+import csv
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+FAB = Path(__file__).resolve().parent.parent
+QUOTE = FAB / "quote_split"
+OUT = FAB / "selfbuild"
+BOARDS = ["TA6586", "DRV8874"]
+
+S_BOTTOM = "Bottom side SMD"
+S_TOP = "Top side SMD"
+S_THT = "Through-hole / modules / hand parts"
+S_DNP = "Do not populate"
+S_UNCL = "Unclassified - check"
+SECTIONS = [S_BOTTOM, S_TOP, S_THT, S_DNP, S_UNCL]
+
+POLARITY_RE = re.compile(r"^(D|LED|Q|U)\d")  # diodes, LEDs, transistors, ICs
+
+
+def die(msg):
+    print(f"ERROR: {msg}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def read_csv(path, required):
+    if not path.is_file():
+        die(f"missing file {path}")
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in required if c not in (reader.fieldnames or [])]
+        if missing:
+            die(f"{path.name}: missing columns {missing}; header is {reader.fieldnames}")
+        return [{k: (v or "").strip() for k, v in row.items()} for row in reader]
+
+
+def nat(s):
+    """Natural sort key: R2 < R10, and '3.3V_SEN' sorts by its number parts."""
+    return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in re.split(r"(\d+)", s) if p]
+
+
+def esc(s):
+    return s.replace("|", "\\|") if s else ""
+
+
+def classify(bom, cpl, hand, dnp, board):
+    out = {s: [] for s in SECTIONS}
+    for row in bom:
+        d = row["Designator"]
+        cls = row["Class"].upper()
+        if d in dnp or cls == "DNP":
+            sec = S_DNP
+        elif d in hand or cls == "HAND":
+            sec = S_THT
+        elif d in cpl:
+            layer = cpl[d]["Layer"].lower()
+            if layer not in ("top", "bottom"):
+                die(f"{board}: {d} has unknown CPL Layer '{cpl[d]['Layer']}'")
+            sec = S_TOP if layer == "top" else S_BOTTOM
+            side_bom = {"F": "top", "B": "bottom"}.get(row["Side"].upper())
+            if side_bom and side_bom != layer:
+                print(f"WARN {board}: {d} BOM Side={row['Side']} but CPL Layer={cpl[d]['Layer']}; CPL used")
+        else:
+            sec = S_UNCL
+        if d in cpl and sec != S_TOP and sec != S_BOTTOM:
+            print(f"WARN {board}: {d} is in CPL but classified as {sec} (DNP/hand list wins)")
+        out[sec].append(row)
+    return out
+
+
+def is_polarized(row):
+    d, v, fp = row["Designator"], row["Value"], row["Footprint"]
+    return bool(POLARITY_RE.match(d) or "CP_Elec" in fp or "LED" in v.upper() or "LED" in fp.upper())
+
+
+def smd_table(rows):
+    groups = defaultdict(list)
+    for r in rows:
+        groups[(r["Value"], r["Footprint"])].append(r)
+    lines = ["| Done | Value | Package | Qty | Designators | LCSC | Polarity |",
+             "|---|---|---|---|---|---|---|"]
+    entries = []
+    for (value, fp), grp in groups.items():
+        ds = sorted((r["Designator"] for r in grp), key=nat)
+        lcsc = "/".join(sorted({r["LCSC"] for r in grp if r["LCSC"]})) or "-"
+        pol = "YES" if any(is_polarized(r) for r in grp) else ""
+        entries.append((nat(ds[0]), value, fp, ds, lcsc, pol))
+    for _, value, fp, ds, lcsc, pol in sorted(entries, key=lambda e: e[0]):
+        lines.append(f"| [ ] | {esc(value)} | {esc(fp)} | {len(ds)} | {', '.join(ds)} | {esc(lcsc)} | {pol} |")
+    return lines
+
+
+def part_table(rows, hand, extra_cols=False):
+    if extra_cols:
+        lines = ["| Done | Designator | Value | Package | Class | LCSC | Side |",
+                 "|---|---|---|---|---|---|---|"]
+    else:
+        lines = ["| Done | Designator | Value | Package | LCSC | Note |",
+                 "|---|---|---|---|---|---|"]
+    for r in sorted(rows, key=lambda r: nat(r["Designator"])):
+        if extra_cols:
+            lines.append(f"| [ ] | {r['Designator']} | {esc(r['Value'])} | {esc(r['Footprint'])} | "
+                         f"{r['Class']} | {esc(r['LCSC']) or '-'} | {r['Side']} |")
+        else:
+            note = hand.get(r["Designator"], {}).get("Note", "")
+            lines.append(f"| [ ] | {r['Designator']} | {esc(r['Value'])} | {esc(r['Footprint'])} | "
+                         f"{esc(r['LCSC']) or '-'} | {esc(note)} |")
+    return lines
+
+
+def dnp_table(rows):
+    lines = ["| Designator | Value | Package | LCSC |", "|---|---|---|---|"]
+    for r in sorted(rows, key=lambda r: nat(r["Designator"])):
+        lines.append(f"| {r['Designator']} | {esc(r['Value'])} | {esc(r['Footprint'])} | {esc(r['LCSC']) or '-'} |")
+    return lines
+
+
+def build(board):
+    asm = QUOTE / board / "assembly"
+    bom = read_csv(asm / f"{board}_BOM_full.csv", ["Designator", "Class", "Value", "Footprint", "LCSC", "Side"])
+    cpl_rows = read_csv(asm / f"{board}_JLCPCB_CPL_SMD.csv", ["Designator", "Layer"])
+    hand_rows = read_csv(asm / f"{board}_handsolder_THT.csv", ["Designator", "Value", "Footprint", "Note"])
+    dnp_rows = read_csv(asm / f"{board}_DNP.csv", ["Designator", "Value", "Footprint", "LCSC"])
+    cpl = {r["Designator"]: r for r in cpl_rows}
+    hand = {r["Designator"]: r for r in hand_rows}
+    dnp = {r["Designator"] for r in dnp_rows}
+
+    sec = classify(bom, cpl, hand, dnp, board)
+    counts = {s: len(sec[s]) for s in SECTIONS}
+    total = sum(counts.values())
+    if total != len(bom):
+        die(f"{board}: section total {total} != BOM_full rows {len(bom)} ({counts})")
+
+    lines = [f"# Hand-soldering checklist: {board}", "",
+             f"Generated by `PCB/fab/selfbuild/make_checklists.py` from `quote_split/{board}/assembly/`. "
+             "Regenerate instead of editing.", "",
+             f"Parts: {len(bom)} BOM rows. " + ", ".join(f"{s}: {counts[s]}" for s in SECTIONS), ""]
+    lines += [f"## {S_BOTTOM}", "", *smd_table(sec[S_BOTTOM]), ""]
+    lines += [f"## {S_TOP}", "", *smd_table(sec[S_TOP]), ""]
+    lines += [f"## {S_THT}", "", *part_table(sec[S_THT], hand), ""]
+    lines += [f"## {S_DNP}", "", *dnp_table(sec[S_DNP]), ""]
+    lines += [f"## {S_UNCL}", ""]
+    lines += part_table(sec[S_UNCL], hand, extra_cols=True) if sec[S_UNCL] else ["None.", ""]
+    lines += [""] if sec[S_UNCL] else []
+
+    OUT.mkdir(exist_ok=True)
+    path = OUT / f"checklist_{board}.md"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path, counts, len(bom)
+
+
+def main():
+    for board in BOARDS:
+        path, counts, n_bom = build(board)
+        print(f"{board} -> {path}")
+        for s in SECTIONS:
+            print(f"  {s}: {counts[s]}")
+        print(f"  total: {sum(counts.values())} (BOM_full rows: {n_bom}) OK")
+
+
+if __name__ == "__main__":
+    main()
