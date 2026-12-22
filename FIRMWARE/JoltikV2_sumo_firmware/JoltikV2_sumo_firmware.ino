@@ -129,8 +129,9 @@ void drive(int left, int right) {
     digitalWrite(AIN_2, LOW);
     analogWrite(AIN_1, abs(left));
   } else {
+    // Other input HIGH: PWM high = brake, low = reverse, so invert duty.
     digitalWrite(AIN_2, HIGH);
-    analogWrite(AIN_1, abs(left));
+    analogWrite(AIN_1, 255 - abs(left));
   }
 
   if (right >= 0) {
@@ -138,7 +139,7 @@ void drive(int left, int right) {
     analogWrite(BIN_2, abs(right));
   } else {
     digitalWrite(BIN_1, HIGH);
-    analogWrite(BIN_2, abs(right));
+    analogWrite(BIN_2, 255 - abs(right));
   }
 }
 
@@ -160,9 +161,19 @@ void startRoutine() {
   delay(50);
 
   // Briefly search for opponent
-  uint32_t startTimestamp = millis();
-  while (!statusFront()) {
-    if (millis() - startTimestamp > 200) {
+  waitForFront(millis());
+}
+
+// Wait up to 200 ms for either front sensor; an edge preempts the wait.
+void waitForFront(uint32_t since) {
+  while (!statusFL() && !statusFR()) {
+    if (millis() - since > 200) break;
+    if (!lineSensL()) {
+      backoff(RIGHT);
+      break;
+    }
+    if (!lineSensR()) {
+      backoff(LEFT);
       break;
     }
   }
@@ -257,22 +268,23 @@ void attack() {
     return;
   }
 
-  // Priority 1: All four sensors - full speed ram
-  if (statusFront() && statusL() && statusR()) {
+  // Decision table (front pair is 5 deg toe-out, lenses 24 mm apart):
+  //   FL + FR      -> straight, full push (side sensors ignored)
+  //   FL only      -> push, steer left
+  //   FR only      -> push, steer right
+  //   no front, L  -> spin left until a front sensor sees the target
+  //   no front, R  -> spin right until a front sensor sees the target
+  // An edge always wins: it is checked above and inside the spin wait.
+
+  // Priority 1: Both front sensors - full speed ram
+  if (statusFront()) {
     drive(MAX_SPEED + count, MAX_SPEED + count);
     count++;
 #ifdef DEBUG_ENABLE
-    Serial.println("Attack ALL Max Speed");
+    Serial.println("Attack Front Max Speed");
 #endif
   }
-  // Priority 2: Both front sensors - straight attack
-  else if (statusFront()) {
-    drive(ATTACK_SPEED, ATTACK_SPEED);
-#ifdef DEBUG_ENABLE
-    Serial.println("Attack Front");
-#endif
-  }
-  // Priority 3: Front-left only - slight left turn
+  // Priority 2: Front-left only - slight left turn
   else if (statusFL()) {
     searchDir = LEFT;
     drive(ATTACK_SPEED - 30, ATTACK_SPEED + 10);
@@ -280,7 +292,7 @@ void attack() {
     Serial.println("Attack Front-Left");
 #endif
   }
-  // Priority 4: Front-right only - slight right turn
+  // Priority 3: Front-right only - slight right turn
   else if (statusFR()) {
     searchDir = RIGHT;
     drive(ATTACK_SPEED + 10, ATTACK_SPEED - 30);
@@ -288,27 +300,23 @@ void attack() {
     Serial.println("Attack Front-Right");
 #endif
   }
-  // Priority 5: Side-left only - rotate left
+  // Priority 4: Side-left only - rotate left
   else if (statusL()) {
     searchDir = LEFT;
     drive(-ROTATE_SPEED, ROTATE_SPEED);
 #ifdef DEBUG_ENABLE
     Serial.println("Attack Side-Left");
 #endif
-    while (!statusFront()) {
-      if (millis() - attackTimestamp > 200) break;
-    }
+    waitForFront(attackTimestamp);
   }
-  // Priority 6: Side-right only - rotate right
+  // Priority 5: Side-right only - rotate right
   else if (statusR()) {
     searchDir = RIGHT;
     drive(ROTATE_SPEED, -ROTATE_SPEED);
 #ifdef DEBUG_ENABLE
     Serial.println("Attack Side-Right");
 #endif
-    while (!statusFront()) {
-      if (millis() - attackTimestamp > 200) break;
-    }
+    waitForFront(attackTimestamp);
   }
 }
 
