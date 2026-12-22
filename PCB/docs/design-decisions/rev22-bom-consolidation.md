@@ -164,3 +164,10 @@ Next step: upload a top-only, green, single-board set to the live quote and conf
 ## Not checked
 
 Datasheets of the new candidate parts (C13585, C1729, C19077569, C20526, C318884, C14663); second sources and lifecycle; whether the moved parts fit on the top side; the live Economic quote itself; DC bias of the MLCCs.
+
+## Owner decisions (2026-12-22, 02:47)
+
+- Solder mask GREEN (for JLCPCB Economic, 4 layers), silkscreen white. Assembly: Economic, top side only.
+- DRV8874 board: U6/U7 not placed by JLCPCB; owner hand-solders (DRV8874 when available, DRV8876 + R18/R19 1.0k as stand-in).
+- KEY switches -> Basic C318884 (new footprint); 470 uF cans C11/C13 hand-soldered (not in JLCPCB BOM); value/package consolidation as proposed (all 100 nF -> C14663 0603, R2/R8 -> 0603 10k, C32 -> C13585, C18/C20 -> C1729, D1 -> C19077569, Q1 -> C20526).
+- Coordinator decisions from the one-side study: no SMD under the RP2040-Zero (mounting not confirmed; keep-out). TA6586 C9/C10 (motor-supply decoupling at the DIP driver pins) stay on the bottom as owner hand-soldered parts, so the decoupling distance does not get worse; all other SMD go to the top.
