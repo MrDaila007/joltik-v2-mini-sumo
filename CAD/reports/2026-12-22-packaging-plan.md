@@ -211,3 +211,12 @@ Work on copies under `CAD/cad/solidcraft/_plan_v22/` or new revisions, as the ow
 5. May the TSOP be soldered bent with the lens up?
 6. Is an 8 mm steel rail with a printed cover acceptable for the top plate, or would you rather have a thicker (1.5 mm) plate?
 7. Which opponent sensors are fitted (needed for width and connectors)? Ask the organisers about active IR sensors.
+
+## 7. Owner decisions (2026-12-22, afternoon)
+
+- Change the case, not the PCB. Steel top frame with rear crossbar + printed PETG electronics cover (windows for keys, OLED, USB, TSOP, recessed power-switch pocket).
+- RP2040-Zero on 2.54 mm pin headers. HC-06 is debug-only and removable.
+- TSOP soldered with bent leads, lens up, seen through a cover window.
+- Charger port: option B of `2026-12-22-charger-port-redesign.md` (cut the side arms, keep the rear block on the same 4 screws). It holds the battery XT30 and the balance JST-XH for charging in the case; the battery feeds the board XT30U and the rear port through a Y-lead, so the rear XT30 stays live with the power switch OFF: cap it during matches.
+- Flag servo stays: servo header on GP9 (front-centre sensor OR servo per robot, R16 selects), servo powered from a separate supply (see `journal/decisions/2026-12-22-rev22-servo-gp9.md`).
+- Coordinator note: a 4-pin JST-XH balance lead means a 3S pack. The TA6586 board is 2S ONLY (PCB rule); a 3S pack is allowed only with the DRV8874 board. A 2S pack has a 3-pin balance lead.
