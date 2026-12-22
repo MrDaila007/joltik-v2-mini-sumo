@@ -26,6 +26,7 @@ rows.sort(key=lambda r: (re.sub(r"\d+.*", "", r["ref"]), int((re.search(r"\d+", 
 # Rev 2.2 owner decisions 2026-12-22: the factory places top SMD only. Bottom-side parts and top parts with the field Assembly=HAND
 # (470 uF cans, DRV8874 U6/U7) are hand-soldered: listed in the hand file, not in BOM/CPL.
 assembly = {f["ref"]: f["props"].get("Assembly", "") for f in fps}
+DRV_NOTE = "R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
 WIRE = re.compile(r"^Wire_PTH_")  # M1/M2/M101/M102 motor wire pads: hand-soldered, no LCSC part, not in factory BOM/CPL
 for r in rows:
     if r["cls"] == "SMD" and (assembly[r["ref"]] == "HAND" or r["side"] == "B"): r["cls"] = "HAND"; r["hold"] = True
@@ -70,7 +71,7 @@ for r in smd:
 # TSOT-23 270, not KiBot 180: JLCPCB preview 2026-12-22 showed the C2071056 (U18) model 90 deg off at 180; see assembly/CPL_rotation_audit.md
 JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 270), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270)]  # CP_Elec_ removed 2026-12-22: the JLCPCB preview of C3445246 showed the negative stripe on our + pad with KiBot +180, so no offset; re-check in the preview
 # Oriented families with NO published rule: left raw (offset 0) and flagged in the audit. shortcut: no JLC rule known, check placement preview.
-UNKNOWN = re.compile(r"^(D_SMB|SW_SMD_|L_APV_)")
+UNKNOWN = re.compile(r"^(D_SMB|SW_SMD_|SW_Push_|L_APV_)")
 # Per fabricator: (offset table, bottom handling). JLCPCB bottom: rot = 180 - kicad_rot + offset (KiBot mirror_bottom). PCBWay/Elecrow: no published convention found -> raw.
 PROFILES = {"JLCPCB": (JLC_OFFSETS, True), "PCBWay": ([], False), "Elecrow": ([], False)}
 fpname = {r["uid"]: r["pkg"] for r in smd}
@@ -84,7 +85,7 @@ for n, (table, mirror) in PROFILES.items():
 flag = sorted({r["pkg"] for r in smd if UNKNOWN.match(r["pkg"])})
 print("oriented families without a published rule (raw):", flag)
 write("panel_handsolder_THT.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side", "Board", "Note"],
-      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("SMD: owner hand-solders (bottom side or Assembly=HAND)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders")] for r in hand])
+      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("SMD: owner hand-solders (bottom side or Assembly=HAND)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders") + ("; " + DRV_NOTE if r["val"] == "DRV8874PWPR" else "")] for r in hand])
 write("panel_DNP.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side"], [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"]] for r in dnp])
 write("panel_BOM_full.csv", ["Designator", "Class", "Value", "Footprint", "MPN", "Manufacturer", "LCSC", "Side"],
       [[r["uid"], r["cls"], r["val"], r["pkg"], r["mpn"], r["mfr"], r["lcsc"], r["side"]] for r in rows])

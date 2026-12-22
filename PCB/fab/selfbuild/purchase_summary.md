@@ -1,3 +1,5 @@
+> **Rev 2.2 note (2026-12-22):** only `assembly_*.pdf` and `checklist_*.md` here are updated for Rev 2.2 (JLCPCB places the top SMD; see `../README.md`). The order recipe, `ORDER_NOW.md`, `purchase_LCSC.csv` and `purchase_summary.md` are **Rev 2.1** (bare boards, all parts by hand, white mask): do not buy or order from them.
+
 # Self-build parts purchase (LCSC prices seen 2026-12-22, USD)
 
 | Plan | LCSC merchandise |

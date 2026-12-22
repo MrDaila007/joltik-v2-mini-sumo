@@ -16,6 +16,7 @@ B = sys.argv[1]; assert B in ("TA6586", "DRV8874")
 fps = json.load(open(H/f".work/split_{B}/fp.json")); pos = {p["Ref"]: p for p in csv.DictReader(open(H/f".work/split_{B}/pos_raw.csv"))}
 OUT = H/"quote_split"/B/"assembly"; OUT.mkdir(parents=True, exist_ok=True)
 SKIP = re.compile(r"^(TP\d+|JP\d+|REF\*\*|KiKit_TO_\d+|KiKit_MB_.*|Hole_.*)$")
+DRV_NOTE = "R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
 WIRE = re.compile(r"^Wire_PTH_")
 # picks file is keyed by PANEL designators (DRV8874 = +100 on the number)
 def panel_uid(ref): return re.sub(r"\d+", lambda m: str(int(m.group()) + 100), ref, 1) if B == "DRV8874" else ref
@@ -49,7 +50,7 @@ for r in smd:
     cpl.append([r["ref"], f'{float(p["PosX"]):.4f}mm', f'{float(p["PosY"]):.4f}mm', "Bottom" if bot else "Top", f"{out:g}"])
 write(f"{B}_JLCPCB_CPL_SMD.csv", ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"], cpl)
 write(f"{B}_handsolder_THT.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side", "Note"],
-      [[r["ref"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "SMD: owner hand-solders (bottom side or Assembly=HAND)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders"] for r in hand])
+      [[r["ref"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], ("SMD: owner hand-solders (bottom side or Assembly=HAND)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders") + ("; " + DRV_NOTE if r["val"] == "DRV8874PWPR" else "")] for r in hand])
 write(f"{B}_DNP.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side"], [[r["ref"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"]] for r in dnp])
 write(f"{B}_BOM_full.csv", ["Designator", "Class", "Value", "Footprint", "MPN", "Manufacturer", "LCSC", "Side"], [[r["ref"], r["cls"], r["val"], r["pkg"], r["mpn"], r["mfr"], r["lcsc"], r["side"]] for r in rows])
 nolcsc = [r["ref"] for r in smd if not r["lcsc"]]

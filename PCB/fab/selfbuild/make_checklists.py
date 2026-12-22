@@ -16,12 +16,13 @@ QUOTE = FAB / "quote_split"
 OUT = FAB / "selfbuild"
 BOARDS = ["TA6586", "DRV8874"]
 
-S_BOTTOM = "Bottom side SMD"
-S_TOP = "Top side SMD"
+S_BOTTOM = "Bottom side SMD (solder by hand)"
+S_TOP_HAND = "Top side SMD (solder by hand)"
+S_TOP = "Top side SMD placed by JLCPCB (do not solder, inspect only)"
 S_THT = "Through-hole / modules / hand parts"
 S_DNP = "Do not populate"
 S_UNCL = "Unclassified - check"
-SECTIONS = [S_BOTTOM, S_TOP, S_THT, S_DNP, S_UNCL]
+SECTIONS = [S_BOTTOM, S_TOP_HAND, S_THT, S_TOP, S_DNP, S_UNCL]
 
 POLARITY_RE = re.compile(r"^(D|LED|Q|U)\d")  # diodes, LEDs, transistors, ICs
 
@@ -59,18 +60,23 @@ def classify(bom, cpl, hand, dnp, board):
         if d in dnp or cls == "DNP":
             sec = S_DNP
         elif d in hand or cls == "HAND":
-            sec = S_THT
+            if hand.get(d, {}).get("Note", "").startswith("SMD:"):
+                sec = S_BOTTOM if row["Side"].upper() == "B" else S_TOP_HAND
+            else:
+                sec = S_THT
         elif d in cpl:
             layer = cpl[d]["Layer"].lower()
             if layer not in ("top", "bottom"):
                 die(f"{board}: {d} has unknown CPL Layer '{cpl[d]['Layer']}'")
-            sec = S_TOP if layer == "top" else S_BOTTOM
+            if layer != "top":
+                die(f"{board}: {d} is factory-placed on the bottom; Rev 2.2 is top-only")
+            sec = S_TOP
             side_bom = {"F": "top", "B": "bottom"}.get(row["Side"].upper())
             if side_bom and side_bom != layer:
                 print(f"WARN {board}: {d} BOM Side={row['Side']} but CPL Layer={cpl[d]['Layer']}; CPL used")
         else:
             sec = S_UNCL
-        if d in cpl and sec != S_TOP and sec != S_BOTTOM:
+        if d in cpl and sec != S_TOP:
             print(f"WARN {board}: {d} is in CPL but classified as {sec} (DNP/hand list wins)")
         out[sec].append(row)
     return out
@@ -144,8 +150,11 @@ def build(board):
              "Regenerate instead of editing.", "",
              f"Parts: {len(bom)} BOM rows. " + ", ".join(f"{s}: {counts[s]}" for s in SECTIONS), ""]
     lines += [f"## {S_BOTTOM}", "", *smd_table(sec[S_BOTTOM]), ""]
-    lines += [f"## {S_TOP}", "", *smd_table(sec[S_TOP]), ""]
+    lines += [f"## {S_TOP_HAND}", "", *smd_table(sec[S_TOP_HAND]), ""]
+    if board == "DRV8874":
+        lines += ["R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.0k (LCSC C21190).", ""]
     lines += [f"## {S_THT}", "", *part_table(sec[S_THT], hand), ""]
+    lines += [f"## {S_TOP}", "", *smd_table(sec[S_TOP]), ""]
     lines += [f"## {S_DNP}", "", *dnp_table(sec[S_DNP]), ""]
     lines += [f"## {S_UNCL}", ""]
     lines += part_table(sec[S_UNCL], hand, extra_cols=True) if sec[S_UNCL] else ["None.", ""]

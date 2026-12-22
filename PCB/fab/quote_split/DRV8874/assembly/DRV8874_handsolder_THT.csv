@@ -1,13 +1,36 @@
 Designator,Value,Footprint,MPN,LCSC,Side,Note
 3.3V_SEN,LINE,HDR-M-2.54_1X6,,,F,module/connector/header: owner hand-solders
 5V_SEN,OPPONENT,HDR-F-2.54_1X15,,,F,module/connector/header: owner hand-solders
+C9,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C10,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C11,470uF 25V,CP_Elec_10x10.5,FZ470UF25V90RV0113,C3445246,F,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C13,470uF 25V,CP_Elec_10x10.5,FZ470UF25V90RV0113,C3445246,F,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C15,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C16,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C17,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C22,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C26,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C27,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C28,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C29,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C31,100nF,C_0805_2012Metric,,C49678,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C37,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+C39,100nF 50V,C_0603_1608Metric,CC0603KRX7R9BB104,C14663,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+D1,SMBJ15A,D_SMB,SMBJ15A,C19077569,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 DP0,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,,,F,module/connector/header: owner hand-solders
 M1,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
 M2,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,,,F,"wire pads, owner solders wire/connector"
+R1,39k,R_0603_1608Metric,0603WAF3902T5E,C23153,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R3,10k,R_0603_1608Metric,0603WAF1002T5E,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R16,0,R_0603_1608Metric,,C21189,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R20,12k,R_0603_1608Metric,,C22790,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R21,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R22,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
+R23,10k,R_0603_1608Metric,,C25804,B,SMD: owner hand-solders (bottom side or Assembly=HAND)
 START_MODULE,START,HDR-M-2.54_1X4,,,F,module/connector/header: owner hand-solders
 TSOP,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,module/connector/header: owner hand-solders
-U6,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)
-U7,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)
+U6,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
+U7,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
 U13,HC-06,HC-06 EASY,HC-06,,F,module/connector/header: owner hand-solders
 U15,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,module/connector/header: owner hand-solders
 XT30U,XT30U-M,XT30U-M,XT30U-M,,F,module/connector/header: owner hand-solders

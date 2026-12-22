@@ -1,3 +1,100 @@
+# Joltik V2 Rev 2.2 fabrication outputs (DRAFT export, not a production release)
+
+Exported 2026-12-22 from branch `rev2.2`, HEAD 6ad89a4 (board layouts 3ed068b TA6586, 3961111 DRV8874; board and schematic files unchanged by the export). Nothing was ordered. Gerbers carry revision 2.2.
+
+**Status: DRAFT.** The layouts have independent verification (`../reports/review/2026-12-22-rev22-verification-*.md`); these exported files do not yet. No fabricator viewer or CAM check, no placement preview.
+
+## Order model
+
+JLCPCB **Economic** PCBA, **top side only**; 4 layers, 1.6 mm, 1 oz outer / 0.5 oz inner, **green** mask, white silk, LeadFree HASL, Plugged vias. JLCPCB places every top SMD part except `Assembly=HAND` (C11, C13, DRV8874 U6/U7). Owner hand-solders all bottom parts, those HAND parts, THT, modules and wires. DNP: C14, R9, R10.
+
+How to order: upload the Gerber zip; select green mask; enable PCB Assembly, Economic, Top Side, PCBA qty 2; upload the matching BOM and CPL; check every IC and switch in the placement preview. Panel: Panel by Customer, Different Design 2, tooling holes "Added by Customer" (whether Economic accepts a two-design panel is unconfirmed). Step-by-step read-only quote: `quote/BROWSER_TASK_3.md`.
+
+**DRV8874 option:** R18/R19 are factory-placed 2.2k for DRV8874 (not in stock). If DRV8876 is fitted to U6/U7, rework R18/R19 to 1.0k (C21190).
+
+## Counts
+
+| | Panel | TA6586 | DRV8874 |
+| --- | ---: | ---: | ---: |
+| Placed by JLCPCB (top) | 59 | 29 | 30 |
+| BOM lines | 18 | 16 | 16 |
+| Basic part types | 11 | 9 | 10 |
+| Extended part types | 7 | 7 | 6 |
+| Hand-solder: bottom SMD | 41 | 20 | 21 |
+| Hand-solder: top SMD (C11, C13, U6, U7) | 6 | 2 | 4 |
+| Hand-solder: THT, modules, wire pads | 22 | 12 | 10 |
+| DNP | 6 | 3 | 3 |
+
+Extended: C54620127 (L1), C728306 (R4), C7394021 (74LVC1G17), C128416 (TS5A3167), C2071056 (buck), C2864837 (INA237), and on TA6586 C90755 (SN74LV4T125, stock was 926). Types from `../docs/design-decisions/rev22-bom-consolidation.md`.
+
+## Gates (measured)
+
+`kicad-cli pcb drc --severity-all --all-track-errors --refill-zones` (boards also `--schematic-parity`), reports in `reports/*.drc.json`:
+
+| Board | Errors | Unconnected | Parity | Warnings | Rev 2.1 warnings |
+| --- | ---: | ---: | ---: | --- | --- |
+| panel work copy | 0 | 0 | n/a | 43: 38 lib_footprint_issues, 2 lib_footprint_mismatch, 2 silk_overlap, 1 silk_over_copper | 44: 42 + 2 |
+| TA6586 | 0 | 0 | 0 | 9 lib_footprint_mismatch, 2 silk_overlap | 9 |
+| DRV8874 | 0 | 0 | 0 | 9 lib_footprint_mismatch | 9 |
+
+The new silk warnings are cosmetic: DP0 outline/text against U22 and C11, JP101 reference clipped. `check_assembly.py`: placed set = top SMD - HAND - DNP, BOM and CPL designator sets equal, panel rows equal the board rows (rotation and footprint). ERC not rerun here (0 in the verification reports).
+
+## Gerber check (gerbonara 1.5.0)
+
+Outline centreline: panel 80.02 x 88.10 mm, each board 80.02 x 38.05 mm. 4 copper layers. Copper regions (pours and teardrops), after `--check-zones`:
+
+| | F.Cu | Inner1 | Inner2 | B.Cu |
+| --- | ---: | ---: | ---: | ---: |
+| panel | 289 | 2 | 73 | 200 |
+| TA6586 | 186 | 1 | 31 | 139 |
+| DRV8874 | 103 | 1 | 42 | 61 |
+
+Panel F.Cu/B.Cu equal the sum of the boards (stored fills, without refill: 220 / 154). Drill: panel 630 PTH + 40 NPTH, TA6586 296 + 4, DRV8874 334 + 4.
+
+## Files
+
+| Path | Content |
+| --- | --- |
+| `MiniSumo_Rev22_quote_package.zip` | Panel + both split sets + browser task |
+| `MiniSumo_{panel,TA6586,DRV8874}_gerber_drill.zip`, `gerber_*/` | Gerber + drill, 15 files per zip (panel zip also in `quote/`) |
+| `assembly/panel_*`, copies in `quote/` | Panel BOM/CPL (JLCPCB; PCBWay and Elecrow are raw and unverified), hand, DNP lists |
+| `quote_split/<B>/` | Per-board sets |
+| `selfbuild/assembly_*.pdf`, `selfbuild/checklist_*.md` | Hand-soldering drawings and checklists |
+
+Regenerate: `scripts/panelize.py`; work copies `.work/panel22/`, `.work/split_<B>/` (stackup with colours, aux origin at the outline lower-left, revision 2.2); `.work/regen.sh` (rename In1/In2 to Inner1/Inner2, rerun `.work/mkjob.py`); `.work/dump.py` and `kicad-cli pcb export pos --use-drill-file-origin`; `make_assembly.py`; `make_assembly_split.py <B>`; `check_assembly.py`; `selfbuild/make_assembly_drawings.py` (from `PCB/`); `selfbuild/make_checklists.py`.
+
+## Open
+
+1. Independent check of this export and the JLCPCB preview (all CPL rotations of the moved ICs and the new switch are untested).
+2. Live Rev 2.2 quote; Economic acceptance of the two-design panel; shipping.
+3. `selfbuild/purchase_LCSC.csv` and the order recipe are Rev 2.1; no Rev 2.2 hand-parts purchase list exists (LCSC codes are in the hand lists).
+4. `reports/gerber_panel_*.png` are old renders, not of these files.
+
+## SHA-256
+
+    2fd874e48b85ce68d946d08a0880be8876d74fcec47899eacb166c25872ca6a6  MiniSumo_Rev22_quote_package.zip
+    b82aaae4ad8e703f2ab9dda2f60e693809c030cf4f4413c4fcbbcce3964d7633  MiniSumo_panel_gerber_drill.zip
+    b82aaae4ad8e703f2ab9dda2f60e693809c030cf4f4413c4fcbbcce3964d7633  quote/MiniSumo_panel_gerber_drill.zip
+    2c9265f2af61d134e06e9e455f471affca66937cbe8bb9e2f44f494cd48759fc  MiniSumo_TA6586_gerber_drill.zip
+    1eb4677ab6ff464392498b4753ecfb4bc2b07afdfa22717b391f725c2eb1592e  MiniSumo_DRV8874_gerber_drill.zip
+    35d5b438835389dbb235a9869331a913f6d2471a2833fb5c6d9c7feb748f38d0  quote_split/MiniSumo_TA6586_quote.zip
+    63b21726e4a861faaff1aed98ba5f8ae940c98313f316f06cd94408596ad0484  quote_split/MiniSumo_DRV8874_quote.zip
+    d955b432da042e3637d21e2887759ffdc8107539b6503c2dc880dd94a2f28bdb  assembly/panel_JLCPCB_BOM_SMD.csv
+    3b5bf28ef45cfc246f5e64ed88bf5403ad302a11fc8a294170067e31c2f90820  assembly/panel_JLCPCB_CPL_SMD.csv
+    174f333fb60a398686451e62305616b763e604688e3861cc28e9cc2454bd3d08  quote_split/TA6586/assembly/TA6586_JLCPCB_BOM_SMD.csv
+    c8e5d9aeaf59496a4f2785091accc2ae9f86f518a78ee43d000fa8e8953dcdc5  quote_split/TA6586/assembly/TA6586_JLCPCB_CPL_SMD.csv
+    12b6b18787f9755788b66b1edd39aa15e0c9146c3efe70f7eeb93dc5642d5fd9  quote_split/DRV8874/assembly/DRV8874_JLCPCB_BOM_SMD.csv
+    f0419a6b486d2e987f553893da424055feb372b40c2edfd53f38945d6d78e7e9  quote_split/DRV8874/assembly/DRV8874_JLCPCB_CPL_SMD.csv
+    b43698fd2f573d3c6d57a62c07581d68e2c39e1545377a648fa4d2f0a59f88ff  ../panel/MiniSumo_panel.kicad_pcb
+    4aabe2237f89dbf0903df26c762028905ffa389245266ae60da322f82f70e155  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb
+    218b49b7b07f223fe7040b710c5ee4558a1f60ef7e7f607d91fa349819435d53  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+
+---
+
+# Historic: Rev 2.1 notes
+
+The files described below were overwritten by Rev 2.2 (tag `rev2.1-order` and `MiniSumo_Rev21_quote_package.zip` keep Rev 2.1). Do not use its hashes or counts for Rev 2.2.
+
 # Joltik V2 Rev 2.1 fabrication outputs (DRAFT export, not a production release)
 
 Generated 2026-12-21 (evening, after rounds 5 and 6) by the Manufacturing Engineer role from the git HEAD files: boards `boards/TA6586` and `boards/DRV8874` at commit 00de36a, and `panel/MiniSumo_panel.kicad_pcb` rebuilt by `scripts/panelize.py` at 21:56:46 (newer than both boards, which are 21:54:25 and 21:56:23). The panel file is **untracked in git** (`panel/` is `??`), so its hash below is the only record of what was exported. No `.kicad_pcb`/`.kicad_pro`/`.kicad_sch` was edited and nothing was ordered. Labels: **[M]** measured from files or tool output, **[U]** unverified, **[D]** owner decision.
