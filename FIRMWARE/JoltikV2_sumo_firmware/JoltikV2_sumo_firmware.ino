@@ -6,7 +6,6 @@
 #include <RC5.h>
 #include "GyverButton.h"
 #include <Adafruit_NeoPixel.h>
-#include <Servo.h>
 #include <Wire.h>
 
 // Uncomment to enable OLED display (I2C 0.91" 128x32 SSD1306, SDA=GPIO2, SCL=GPIO3)
@@ -14,6 +13,10 @@
 
 // Uncomment to enable serial debug output
 //#define DEBUG_ENABLE
+
+// GP9 is either the front-centre opponent sensor (R16 fitted; supply 3.3 V or 5 V
+// set by solder jumper JP1 FC_VSEL, level-shifted by U16) or the flag servo (R16 not fitted).
+//#define GP9_CENTRE_SENSOR
 
 #ifdef USE_DISPLAY
   #include <GyverOLED.h>
@@ -60,7 +63,10 @@
 Adafruit_NeoPixel pixels(1, RGB_LED, NEO_GRB + NEO_KHZ800);
 RC5 rc5(IR_PIN);
 GButton butt1(BTN_PIN);
+#ifndef GP9_CENTRE_SENSOR
+#include <Servo.h>
 Servo plow;
+#endif
 
 // ==================== Colors ====================
 #define COLOR_OFF     pixels.Color(0, 0, 0)
@@ -101,14 +107,22 @@ bool statusL() {
   return !digitalRead(SEN_L);
 }
 
-// "Front" = both front sensors see opponent
+bool statusC() {
+#ifdef GP9_CENTRE_SENSOR
+  return !digitalRead(SERVO_PIN);
+#else
+  return false;
+#endif
+}
+
+// "Front" = opponent dead ahead: both front sensors, or the centre sensor
 bool statusFront() {
-  return statusFL() && statusFR();
+  return (statusFL() && statusFR()) || statusC();
 }
 
 // Any opponent sensor triggered
 bool opponentDetected() {
-  return statusFL() || statusFR() || statusL() || statusR();
+  return statusFL() || statusFR() || statusC() || statusL() || statusR();
 }
 
 // Line sensors: return true if on ring (dark surface, high reading)
@@ -166,7 +180,7 @@ void startRoutine() {
 
 // Wait up to 200 ms for either front sensor; an edge preempts the wait.
 void waitForFront(uint32_t since) {
-  while (!statusFL() && !statusFR()) {
+  while (!statusFL() && !statusFR() && !statusC()) {
     if (millis() - since > 200) break;
     if (!lineSensL()) {
       backoff(RIGHT);
@@ -500,8 +514,12 @@ void setup() {
   setLED(COLOR_WHITE);
 
   // Servo
+#ifdef GP9_CENTRE_SENSOR
+  pinMode(SERVO_PIN, INPUT);
+#else
   plow.attach(SERVO_PIN);
   plow.write(90); // neutral position
+#endif
 
   // OLED
 #ifdef USE_DISPLAY
