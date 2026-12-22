@@ -128,3 +128,18 @@ Other lines on both quotes: PCB build 3 days 0.00; assembly 3–4 days 0.00 or 2
 ## Correction (2026-12-22, coordinator)
 
 The panel holds two different designs, so the honest bare-panel price is the "Different Design 2" quote, **56.14 USD**, not 39.60 (Different Design 1) and not 18.20 (Single PCB). The 39.60 and 18.20 lines are kept above as seen on the site but must not be used for ordering. Without factory assembly the cheapest bare-board options are two Single PCB orders (2 x 18.10) or TA6586 only (18.10); see `../selfbuild/order_recipe_JLCPCB.md`.
+
+**U18 follow-up (2026-12-22):** KiCad has U18/U118 at rotation 0 with pads in two vertical columns and pad 1 top-left. With the CPL value 180, the JLCPCB model for C2071056 lies horizontal across those pads (leads up and down), with its pin-1 dot at the top right. That is a 90° error, not 180°. The correct JLCPCB rotation is 270 (KiCad 0 + 270, instead of the KiBot TSOT-23 offset of +180), assuming JLCPCB counts counter-clockwise like KiCad. Confirm this in the preview after regenerating. Details are in `assembly/CPL_rotation_audit.md`.
+Fixed: the TSOT-23 offset is now 270 in `make_assembly.py` and `make_assembly_split.py`. Regenerated files: panel JLCPCB CPL (in `assembly/` and `quote/`), `panel_JLCPCB_CPL_TOPONLY.csv` (top rows of the panel CPL), and the TA6586/DRV8874 JLCPCB CPLs. Only the U18/U118 rows changed (180 → 270). Re-checked in the JLCPCB preview with the top-only upload: U18/U118 now sit vertical, with pin 1 on the silk pin-1 pad.
+
+## Economic PCBA with green mask (2026-12-22, read-only)
+
+Same panel quote. Changes: mask Green (the site switched silkscreen to White by itself), PCBA Type Economic, Top Side, PCBA qty 2 (Economic preselects 5), Tooling holes "Added by Customer" (the panel has KiKit tooling holes TO_1..4 and 3 fiducials; Economic preselects "Added by JLCPCB"). TOPONLY BOM and the fixed CPL (U18/U118 at 270): 19 detected, 19 confirmed, no warnings.
+
+- **With white mask, Economic is greyed out. With green mask it becomes selectable.** Under Economic, Both Sides is greyed and Stencil/Fixture Storage "Yes" are greyed.
+- PCB 34.60: Engineering 25.00, Via Covering 0.00, Surface Finish 5.20, Board 4.40. The Color line (5.00 for white) is gone.
+- Economic PCBA 68.37: Setup 8.24, Stencil 1.55, Panel 0.00, Large Size 0.00, Components (19 items) 28.94, Extended components fee 27.81, SMT Assembly 0.97, Nitrogen reflow soldering 0.86. Assembly 3–4 days 0.00. No 2–3 days option was listed on the summary.
+- **Total 102.97.** Standard top-only with white mask: 121.61, so 18.64 less. Weight 644.70 g.
+- As shown: components cost 28.94 here against 17.00 in the Standard quote for the same 19 lines, and a Nitrogen reflow line appears although that option is "No" on the form. Reason not shown on the page.
+- Not quoted: Standard with green mask. Shipping still not visible before the cart.
+- The JLCPCB draft is left in this state (green, Economic, top only).

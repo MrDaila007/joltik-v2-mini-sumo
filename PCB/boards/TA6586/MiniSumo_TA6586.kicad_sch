@@ -5,9 +5,9 @@
 	(uuid 52b33603-3d5c-4002-be55-e23e85748c59)
 	(paper "A1")
 	(title_block
-		(title "MiniSumo TA6586 Rev 2.1")
+		(title "MiniSumo TA6586 Rev 2.2")
 		(date "2026-12-20")
-		(rev "2.1")
+		(rev "2.2")
 		(comment 1 "Battery-only power, INA237 telemetry, AP63205 5 V buck")
 		(comment 2 "GP2 SDA, GP3 SCL, GP4 START")
 	)
@@ -6821,6 +6821,11 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "Assembly" "HAND"
+			(at 243.84 132.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
 		(pin "1" (uuid "0418bf32-92cb-4f0c-8e83-95d5c29c0c24"))
 		(pin "2" (uuid "c67bba61-8cfa-4c1e-b321-57db493842f8"))
 		(instances
@@ -6877,6 +6882,11 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "LCSC" "C3445246"
+			(at 294.64 132.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Assembly" "HAND"
 			(at 294.64 132.08 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7507,11 +7517,11 @@
 			(at 243.84 210.82 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF 50V"
 			(at 243.84 236.22 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 243.84 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7521,22 +7531,22 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" ""
+		(property "Description" "CC0603KRX7R9BB104"
 			(at 243.84 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" ""
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 243.84 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 243.84 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C14663"
 			(at 243.84 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7581,12 +7591,12 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "CL31B106KBHNNNE"
+		(property "Description" "CL31A106KBHNNNE"
 			(at 294.64 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" "CL31B106KBHNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 294.64 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7596,7 +7606,7 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C89632"
+		(property "LCSC" "C13585"
 			(at 294.64 223.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8294,7 +8304,7 @@
 			(at 294.64 327.66 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "MiniSumo_Motor:SW_SMD_Hanxia_HX-3x4x2-2P_4.0x3.0mm_H2.0mm"
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 			(at 294.64 314.96 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8304,22 +8314,22 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "HX 3x4x2-2P-1.6N"
+		(property "Description" "TS-1187A-B-A-B"
 			(at 294.64 314.96 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" "HX 3x4x2-2P-1.6N"
+		(property "MPN" "TS-1187A-B-A-B"
 			(at 294.64 314.96 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" "hanxia"
+		(property "Manufacturer" "XKB Connection"
 			(at 294.64 314.96 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C49234124"
+		(property "LCSC" "C318884"
 			(at 294.64 314.96 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8354,7 +8364,7 @@
 			(at 40.64 373.38 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "MiniSumo_Motor:SW_SMD_Hanxia_HX-3x4x2-2P_4.0x3.0mm_H2.0mm"
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 			(at 40.64 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8364,22 +8374,22 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "HX 3x4x2-2P-1.6N"
+		(property "Description" "TS-1187A-B-A-B"
 			(at 40.64 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" "HX 3x4x2-2P-1.6N"
+		(property "MPN" "TS-1187A-B-A-B"
 			(at 40.64 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" "hanxia"
+		(property "Manufacturer" "XKB Connection"
 			(at 40.64 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C49234124"
+		(property "LCSC" "C318884"
 			(at 40.64 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8604,22 +8614,22 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "MMBT3904LT1G"
+		(property "Description" "MMBT3904"
 			(at 243.84 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" "MMBT3904LT1G"
+		(property "MPN" "MMBT3904"
 			(at 243.84 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "JSCJ"
 			(at 243.84 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C20526"
 			(at 243.84 360.68 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8955,7 +8965,7 @@
 			(at 243.84 419.10 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 243.84 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8965,22 +8975,22 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" ""
+		(property "Description" "0603WAF1002T5E"
 			(at 243.84 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" ""
+		(property "MPN" "0603WAF1002T5E"
 			(at 243.84 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 243.84 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C25804"
 			(at 243.84 406.40 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9615,7 +9625,7 @@
 			(at 193.04 510.54 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 193.04 497.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9625,22 +9635,22 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" ""
+		(property "Description" "0603WAF1002T5E"
 			(at 193.04 497.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "MPN" ""
+		(property "MPN" "0603WAF1002T5E"
 			(at 193.04 497.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 193.04 497.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C25804"
 			(at 193.04 497.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))

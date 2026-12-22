@@ -26,7 +26,7 @@ Counts are top/bottom. "Raw" = KiCad value kept (JLCPCB file still gets the bott
 | --- | --- | --- | --- | --- |
 | SOT-23-5 (U16-U24, U116-U124) | 1 top / 11 bottom | +180 | KiBot DB `^SOT-23`; jlcpcb skill table | CONFIRMED (third-party) top; bottom DERIVED from the bottom formula, check preview |
 | SOT-23 (Q1) | 0 / 1 | +180 | same | as above |
-| TSOT-23-6 (U18, U118) | 2 / 0 | +180 | KiBot DB `^TSOT-23` | CONFIRMED (third-party); the skill lists SOT-23-6 +180 too |
+| TSOT-23-6 (U18, U118) | 2 / 0 | +270 (was +180 until 2026-12-22) | KiBot DB `^TSOT-23` | **WRONG in the JLCPCB preview, 2026-12-22**: with 180 the C2071056 model lies horizontal (leads up/down) on vertical pads, pin-1 dot top-right; KiCad pad 1 is top-left (rot 0). Model native = pin 1 bottom-left, horizontal, so it needs -90 = 270. Fixed in make_assembly.py / make_assembly_split.py (U18, U118 now 270). **CONFIRMED in the JLCPCB preview 2026-12-22** (top-only panel upload): body vertical, pin-1 dot on the top-left pad under the silk triangle |
 | TSSOP-14 (U17) | 0 / 1 | +270 | KiBot DB `^TSSOP-` | CONFIRMED (third-party) offset; bottom DERIVED |
 | VSSOP-10 DGS0010A (U19, U119) | 2 / 0 | +270 | KiBot DB `^VSSOP-10_` | CONFIRMED (third-party) |
 | HTSSOP-16-1EP PWP0016J (U106, U107) | 0 / 0 | (+270 if ever placed by the factory) | KiBot DB `^HTSSOP-` | NOT IN CPL: out of stock, hand-soldered by the owner; the rule is kept in `JLC_OFFSETS` |

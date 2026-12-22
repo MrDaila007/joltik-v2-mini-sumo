@@ -23,14 +23,12 @@ picks = {d.strip(): r["lcsc"] for r in csv.DictReader(open(H/"assembly/lcsc_pick
 for r in rows:
     if not r["lcsc"]: r["lcsc"] = picks.get(r["uid"], "")
 rows.sort(key=lambda r: (re.sub(r"\d+.*", "", r["ref"]), int((re.search(r"\d+", r["ref"]) or [0])[0]) if re.search(r"\d+", r["ref"]) else 0, r["uid"]))
-# Owner decisions 2026-12-21: C89632 has 0 stock at LCSC, use drop-in C5449000; DRV8874PWPR (U106/U107) is out of stock everywhere,
-# so the factory skips them and the owner buys and hot-air solders them (moved from SMD to the hand list; not in BOM/CPL).
-LCSC_OVERRIDE = {"C32": "C5449000", "C132": "C5449000"}
-HOLD = {"U106", "U107"}
+# Rev 2.2 owner decisions 2026-12-22: the factory places top SMD only. Bottom-side parts and top parts with the field Assembly=HAND
+# (470 uF cans, DRV8874 U6/U7) are hand-soldered: listed in the hand file, not in BOM/CPL.
+assembly = {f["ref"]: f["props"].get("Assembly", "") for f in fps}
 WIRE = re.compile(r"^Wire_PTH_")  # M1/M2/M101/M102 motor wire pads: hand-soldered, no LCSC part, not in factory BOM/CPL
 for r in rows:
-    r["lcsc"] = LCSC_OVERRIDE.get(r["uid"], r["lcsc"])
-    if r["uid"] in HOLD and r["cls"] == "SMD": r["cls"] = "HAND"; r["hold"] = True
+    if r["cls"] == "SMD" and (assembly[r["ref"]] == "HAND" or r["side"] == "B"): r["cls"] = "HAND"; r["hold"] = True
 smd = [r for r in rows if r["cls"] == "SMD"]
 hand = [r for r in rows if r["cls"] == "HAND"]
 dnp = [r for r in rows if r["cls"] == "DNP"]
@@ -69,7 +67,8 @@ for r in smd:
 # Sources: KiBot DEFAULT_ROTATIONS (derived from JLCKicadTools DB), https://github.com/INTI-CMNB/KiBot/blob/master/kibot/misc.py ;
 # KiBot JLCPCB template: mirror_bottom=true, negative_bottom=false, https://kibot.readthedocs.io/en/master/notes_position.html ;
 # project skill jlcpcb/SKILL.md "Rotation Offsets" (SOT-23* +180). Details and confidence: assembly/CPL_rotation_audit.md
-JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 180), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270)]  # CP_Elec_ removed 2026-12-22: the JLCPCB preview of C3445246 showed the negative stripe on our + pad with KiBot +180, so no offset; re-check in the preview
+# TSOT-23 270, not KiBot 180: JLCPCB preview 2026-12-22 showed the C2071056 (U18) model 90 deg off at 180; see assembly/CPL_rotation_audit.md
+JLC_OFFSETS = [(r"^SOT-23", 180), (r"^TSOT-23", 270), (r"^TSSOP-", 270), (r"^HTSSOP-", 270), (r"^VSSOP-10_", 270)]  # CP_Elec_ removed 2026-12-22: the JLCPCB preview of C3445246 showed the negative stripe on our + pad with KiBot +180, so no offset; re-check in the preview
 # Oriented families with NO published rule: left raw (offset 0) and flagged in the audit. shortcut: no JLC rule known, check placement preview.
 UNKNOWN = re.compile(r"^(D_SMB|SW_SMD_|L_APV_)")
 # Per fabricator: (offset table, bottom handling). JLCPCB bottom: rot = 180 - kicad_rot + offset (KiBot mirror_bottom). PCBWay/Elecrow: no published convention found -> raw.
@@ -85,7 +84,7 @@ for n, (table, mirror) in PROFILES.items():
 flag = sorted({r["pkg"] for r in smd if UNKNOWN.match(r["pkg"])})
 print("oriented families without a published rule (raw):", flag)
 write("panel_handsolder_THT.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side", "Board", "Note"],
-      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("DRV8874PWPR out of stock everywhere: owner buys and hot-air solders (HTSSOP-16 exposed pad)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders")] for r in hand])
+      [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"], "TA6586" if r["y"] < 39.05 else "DRV8874", ("SMD: owner hand-solders (bottom side or Assembly=HAND)" if r.get("hold") else "wire pads, owner solders wire/connector" if WIRE.match(r["pkg"]) else "module/connector/header: owner hand-solders")] for r in hand])
 write("panel_DNP.csv", ["Designator", "Value", "Footprint", "MPN", "LCSC", "Side"], [[r["uid"], r["val"], r["pkg"], r["mpn"], r["lcsc"], r["side"]] for r in dnp])
 write("panel_BOM_full.csv", ["Designator", "Class", "Value", "Footprint", "MPN", "Manufacturer", "LCSC", "Side"],
       [[r["uid"], r["cls"], r["val"], r["pkg"], r["mpn"], r["mfr"], r["lcsc"], r["side"]] for r in rows])
