@@ -143,10 +143,12 @@ int main(void)
 		LOG_ERR("LED init failed: %d", ret);
 	}
 
+#ifdef CONFIG_JOLTIK_GP9_SERVO
 	ret = servo_init();
 	if (ret) {
 		LOG_ERR("Servo init failed: %d", ret);
 	}
+#endif
 
 	ret = button_init();
 	if (ret) {

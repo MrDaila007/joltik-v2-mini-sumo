@@ -10,7 +10,10 @@ void attack(void);
 void backoff(uint8_t dir);
 void search(void);
 
-/* Speed ramping counter for full-sensor attack */
+/* Wait until 200 ms after `since` for a front sensor; an edge preempts */
+void wait_for_front(int64_t since);
+
+/* Speed ramping counter for front attack */
 void combat_reset_count(void);
 
 #endif

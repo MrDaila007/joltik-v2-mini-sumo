@@ -7,8 +7,11 @@ Modular rewrite of the Arduino competition firmware with multi-threading, persis
 ## Quick Start
 
 ```bash
-# Build
+# Build (GP9 = flag servo, default)
 make
+
+# Build with GP9 = front-centre opponent sensor (R16 fitted)
+make GP9=sensor
 
 # Flash (hold BOOTSEL, plug USB, release)
 make flash
@@ -23,10 +26,10 @@ make display
 ## Features
 
 - **Combat state machine** — search / attack / backoff with 4 configurable start tactics
-- **4 opponent sensors** (IR, active-low) + **2 line sensors** (ADC)
+- **4 opponent sensors** (IR, active-low), plus an optional front-centre one on GP9 + **2 line sensors** (ADC)
 - **WS2812 LED** — color-coded robot state
 - **RC5 IR remote** — tactic selection and start/stop (dedicated thread)
-- **Servo** — plow deployment (0-180 degrees)
+- **Servo** — plow deployment (0-180 degrees); not available with `GP9=sensor`
 - **Button** — single click start/stop, double click cycle tactics
 - **Persistent settings** — speeds, tactic, line threshold saved to flash (NVS)
 - **USB shell** — live sensor readout, motor test, config tuning (115200 baud)

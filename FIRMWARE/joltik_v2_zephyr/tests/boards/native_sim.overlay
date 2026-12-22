@@ -94,6 +94,8 @@
 /* ADC emulator with line sensor channels */
 &adc0 {
 	status = "okay";
+	/* 12-bit full scale in mV, so emulated mV == raw code */
+	ref-vdd-mv = <4095>;
 	#address-cells = <1>;
 	#size-cells = <0>;
 

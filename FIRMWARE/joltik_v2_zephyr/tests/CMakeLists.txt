@@ -12,7 +12,6 @@ target_sources(app PRIVATE
     src/test_rc5.c
     src/test_motors.c
     src/test_sensors.c
-    src/test_servo.c
     src/test_settings.c
     src/test_led.c
     src/test_combat.c
@@ -21,7 +20,6 @@ target_sources(app PRIVATE
     ${APP_SRC}/rc5.c
     ${APP_SRC}/motors.c
     ${APP_SRC}/sensors.c
-    ${APP_SRC}/servo.c
     ${APP_SRC}/settings.c
     ${APP_SRC}/combat.c
     ${APP_SRC}/tactics.c
@@ -29,6 +27,11 @@ target_sources(app PRIVATE
 
     # Fakes
     src/fake_led_strip.c
+)
+
+target_sources_ifdef(CONFIG_JOLTIK_GP9_SERVO app PRIVATE
+    src/test_servo.c
+    ${APP_SRC}/servo.c
 )
 
 target_include_directories(app PRIVATE ${APP_SRC})

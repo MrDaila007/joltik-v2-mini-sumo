@@ -1,0 +1,23 @@
+/*
+ * GP9 = front-centre opponent sensor (R16 fitted) instead of the flag servo.
+ * Use together with gp9_centre_sensor.conf (make GP9=sensor).
+ * GP8 (motor R) keeps PWM slice 4A; GP9 is not muxed to PWM.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
+
+/delete-node/ &servo_node;
+
+/ {
+	zephyr,user {
+		sensor-c-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&pwm_default {
+	group1 {
+		pinmux = <PWM_2B_P5>,   /* Motor L speed */
+			 <PWM_4A_P8>;   /* Motor R speed */
+	};
+};

@@ -70,6 +70,24 @@ void backoff(uint8_t dir)
 	k_msleep(100);
 }
 
+void wait_for_front(int64_t since)
+{
+	while (!sensor_fl() && !sensor_fr() && !sensor_c()) {
+		if (k_uptime_get() - since > 200) {
+			break;
+		}
+		if (!line_on_ring_left()) {
+			backoff(DIR_RIGHT);
+			break;
+		}
+		if (!line_on_ring_right()) {
+			backoff(DIR_LEFT);
+			break;
+		}
+		k_sleep(K_MSEC(1));
+	}
+}
+
 void attack(void)
 {
 	led_set_state(STATE_ATTACKING);
@@ -92,52 +110,43 @@ void attack(void)
 		return;
 	}
 
-	/* Priority 1: All four sensors - full speed ram */
-	if (sensor_front() && sensor_l() && sensor_r()) {
+	/*
+	 * Front dead ahead (FL+FR or centre) -> full push, side sensors ignored;
+	 * FL / FR only -> push and steer; side only -> spin until a front sensor
+	 * sees the target. An edge always wins.
+	 */
+
+	/* Priority 1: Front - full speed ram */
+	if (sensor_front()) {
 		int spd = g_settings.max_speed + count;
 		drive(spd, spd);
 		count++;
-		LOG_DBG("Attack ALL max speed");
+		LOG_DBG("Attack front max speed");
 	}
-	/* Priority 2: Both front sensors - straight attack */
-	else if (sensor_front()) {
-		drive(g_settings.attack_speed, g_settings.attack_speed);
-		LOG_DBG("Attack front");
-	}
-	/* Priority 3: Front-left only - slight left turn */
+	/* Priority 2: Front-left only - slight left turn */
 	else if (sensor_fl()) {
 		search_dir = DIR_LEFT;
 		drive(g_settings.attack_speed - 30, g_settings.attack_speed + 10);
 		LOG_DBG("Attack front-left");
 	}
-	/* Priority 4: Front-right only - slight right turn */
+	/* Priority 3: Front-right only - slight right turn */
 	else if (sensor_fr()) {
 		search_dir = DIR_RIGHT;
 		drive(g_settings.attack_speed + 10, g_settings.attack_speed - 30);
 		LOG_DBG("Attack front-right");
 	}
-	/* Priority 5: Side-left only - rotate left */
+	/* Priority 4: Side-left only - rotate left */
 	else if (sensor_l()) {
 		search_dir = DIR_LEFT;
 		drive(-g_settings.rotate_speed, g_settings.rotate_speed);
 		LOG_DBG("Attack side-left");
-		while (!sensor_front()) {
-			if (k_uptime_get() - attack_start > 200) {
-				break;
-			}
-			k_sleep(K_MSEC(1));
-		}
+		wait_for_front(attack_start);
 	}
-	/* Priority 6: Side-right only - rotate right */
+	/* Priority 5: Side-right only - rotate right */
 	else if (sensor_r()) {
 		search_dir = DIR_RIGHT;
 		drive(g_settings.rotate_speed, -g_settings.rotate_speed);
 		LOG_DBG("Attack side-right");
-		while (!sensor_front()) {
-			if (k_uptime_get() - attack_start > 200) {
-				break;
-			}
-			k_sleep(K_MSEC(1));
-		}
+		wait_for_front(attack_start);
 	}
 }

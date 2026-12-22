@@ -10,7 +10,8 @@ RP2040-Zero pinout for the Joltik V2 sumo board. Defined in `boards/rp2040_zero.
 | Motor L direction | 6 | Output | 0 = forward, 1 = reverse |
 | Motor R direction | 7 | Output | 0 = forward, 1 = reverse |
 | Motor R speed | 8 | PWM (slice 4A) | 50 Hz, duty 0-100% |
-| Servo | 9 | PWM (slice 4B) | 50 Hz, 500-2500 us pulse |
+| Servo (default) | 9 | PWM (slice 4B) | 50 Hz, 500-2500 us pulse; R16 not fitted |
+| Opponent front-centre (`GP9=sensor`) | 9 | Input, active-low | R16 fitted; see below |
 | Opponent side-left | 10 | Input, active-low | IR distance sensor |
 | Opponent side-right | 11 | Input, active-low | IR distance sensor |
 | Opponent front-left | 12 | Input, active-low | IR distance sensor |
@@ -27,6 +28,15 @@ RP2040-Zero pinout for the Joltik V2 sumo board. Defined in `boards/rp2040_zero.
 - GPIO 5 (motor L) uses **PWM slice 2**
 - Motor PWM period: 20 ms (50 Hz)
 - Servo pulse: 500 us (0 deg) to 2500 us (180 deg)
+
+## GP9 Option
+
+GP9 has one function per build:
+
+- **Flag servo** (default, `CONFIG_JOLTIK_GP9_SERVO`): R16 not fitted.
+- **Front-centre opponent sensor** (`make GP9=sensor`, adds `gp9_centre_sensor.overlay` and `.conf`): R16 fitted. The sensor supply (3.3 V or 5 V) is selected by solder jumper JP1 `FC_VSEL`; U16 (SN74LVC1G17) level-shifts the output to 3.3 V. The servo PWM is not configured. GP8 motor PWM stays on slice 4A.
+
+Never fit R16 with the default servo build: the MCU would drive against U16.
 
 ## USB
 

@@ -2,8 +2,8 @@
 #include <zephyr/logging/log.h>
 
 #include "tactics.h"
+#include "combat.h"
 #include "motors.h"
-#include "sensors.h"
 #include "led.h"
 #include "settings.h"
 
@@ -21,13 +21,7 @@ static void start_routine(void)
 	k_msleep(50);
 
 	/* Briefly search for opponent */
-	int64_t deadline = k_uptime_get() + 200;
-	while (!sensor_front()) {
-		if (k_uptime_get() >= deadline) {
-			break;
-		}
-		k_sleep(K_MSEC(1));
-	}
+	wait_for_front(k_uptime_get());
 }
 
 void tactics_execute(uint8_t tactic_id)

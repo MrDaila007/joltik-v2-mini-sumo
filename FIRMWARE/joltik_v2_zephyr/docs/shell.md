@@ -16,7 +16,7 @@ Read all sensor values.
 
 ```
 uart:~$ sensors
-Opponent: FL=1 FR=0 L=0 R=0
+Opponent: FL=1 FR=0 C=0 L=0 R=0
 Line:     L=2850 R=3100  ring: L=yes R=yes
 ```
 
@@ -107,7 +107,7 @@ uart:~$ led 0 0 0          # off
 
 ### servo
 
-Set servo angle (for testing).
+Set servo angle (for testing). Absent in `GP9=sensor` builds.
 
 ```
 uart:~$ servo 0             # fully retracted

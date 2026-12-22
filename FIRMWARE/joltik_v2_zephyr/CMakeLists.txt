@@ -7,7 +7,6 @@ target_sources(app PRIVATE
     src/motors.c
     src/sensors.c
     src/led.c
-    src/servo.c
     src/combat.c
     src/tactics.c
     src/button.c
@@ -16,4 +15,5 @@ target_sources(app PRIVATE
     src/settings.c
 )
 
+target_sources_ifdef(CONFIG_JOLTIK_GP9_SERVO app PRIVATE src/servo.c)
 target_sources_ifdef(CONFIG_JOLTIK_DISPLAY app PRIVATE src/display.c)

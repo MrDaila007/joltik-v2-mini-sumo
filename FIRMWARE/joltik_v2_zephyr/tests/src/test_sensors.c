@@ -21,6 +21,11 @@ static const struct gpio_dt_spec sen_l =
 static const struct gpio_dt_spec sen_r =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, sensor_r_gpios);
 
+#ifdef CONFIG_JOLTIK_GP9_CENTRE_SENSOR
+static const struct gpio_dt_spec sen_c =
+	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, sensor_c_gpios);
+#endif
+
 static const struct device *adc_dev = DEVICE_DT_GET(DT_NODELABEL(adc0));
 
 /* Helper: set opponent sensor (active-low: 0 = detected, 1 = no opponent) */
@@ -53,6 +58,8 @@ static void sensors_before_each(void *fixture)
 	ARG_UNUSED(fixture);
 	clear_all_sensors();
 	line_set_threshold(2000);
+	adc_emul_const_value_set(adc_dev, 0, 0);
+	adc_emul_const_value_set(adc_dev, 1, 0);
 }
 
 ZTEST_SUITE(sensors, NULL, sensors_suite_setup, sensors_before_each, NULL, NULL);
@@ -114,6 +121,25 @@ ZTEST(sensors, test_all_sensors)
 	zassert_true(opponent_detected(), "Opponent detected");
 }
 
+/* --- GP9 --- */
+
+ZTEST(sensors, test_gp9)
+{
+#ifdef CONFIG_JOLTIK_GP9_CENTRE_SENSOR
+	gpio_emul_input_set(sen_c.port, sen_c.pin, 0);
+	zassert_true(sensor_c());
+	zassert_true(sensor_front(), "Centre alone is dead ahead");
+	zassert_true(opponent_detected());
+	gpio_emul_input_set(sen_c.port, sen_c.pin, 1);
+	zassert_false(sensor_c());
+#else
+	/* Servo mode: GP9 level must be ignored */
+	gpio_emul_input_set(DEVICE_DT_GET(DT_NODELABEL(gpio0)), 9, 0);
+	zassert_false(sensor_c());
+	zassert_false(opponent_detected());
+#endif
+}
+
 /* --- Line sensor tests --- */
 
 ZTEST(sensors, test_line_threshold_default)
@@ -134,15 +160,6 @@ ZTEST(sensors, test_line_on_ring)
 	adc_emul_const_value_set(adc_dev, 0, 3000);
 	adc_emul_const_value_set(adc_dev, 1, 3000);
 
-	int left = line_read_left();
-	int right = line_read_right();
-
-	/* ADC emulator on native_sim may not support const_value_set for all configs */
-	if (left == 0 && right == 0) {
-		ztest_test_skip();
-		return;
-	}
-
 	zassert_true(line_on_ring_left(), "Left should be on ring (3000 > 2000)");
 	zassert_true(line_on_ring_right(), "Right should be on ring (3000 > 2000)");
 }
@@ -160,12 +177,6 @@ ZTEST(sensors, test_line_one_edge)
 	adc_emul_const_value_set(adc_dev, 1, 3000);
 	adc_emul_const_value_set(adc_dev, 0, 0);
 
-	int left = line_read_left();
-	if (left == 0) {
-		ztest_test_skip();
-		return;
-	}
-
 	zassert_true(line_on_ring_left(), "Left on ring");
 	zassert_false(line_on_ring_right(), "Right at edge");
 }
@@ -176,11 +187,6 @@ ZTEST(sensors, test_line_read_values)
 	adc_emul_const_value_set(adc_dev, 1, 4000);
 
 	int right = line_read_right();
-	if (right == 0) {
-		ztest_test_skip();
-		return;
-	}
-
 	int left = line_read_left();
 	zassert_equal(right, 1234, "Right ADC should read 1234, got %d", right);
 	zassert_equal(left, 4000, "Left ADC should read 4000, got %d", left);

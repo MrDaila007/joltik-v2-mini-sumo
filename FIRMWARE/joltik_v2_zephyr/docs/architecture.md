@@ -71,12 +71,13 @@ main.c ─────── State machine, init, main loop
 
 When opponent is detected, `attack()` checks sensors in this order:
 
-1. **All 4 sensors** — full ram at `max_speed` + ramp counter (accelerating)
-2. **Both front** (FL + FR) — straight at `attack_speed`
-3. **Front-left** — slight left turn
-4. **Front-right** — slight right turn
-5. **Side-left only** — tank rotate left (200ms timeout)
-6. **Side-right only** — tank rotate right (200ms timeout)
+1. **Both front** (FL + FR), or the GP9 centre sensor — straight ram at `max_speed` + ramp counter, side sensors ignored
+2. **Front-left** — push, steer left
+3. **Front-right** — push, steer right
+4. **Side-left only** — tank rotate left
+5. **Side-right only** — tank rotate right
+
+The rotation (and the wait in the start routine) ends when any front sensor sees the target, after 200 ms, or on a ring edge (which runs `backoff()`).
 
 ## Start Tactics
 
@@ -102,5 +103,5 @@ Line sensors (ADC) are checked every loop iteration:
 `drive(left, right)` accepts values from -255 to 255:
 - Positive = forward, negative = reverse
 - Direction pin set to 0 (forward) or 1 (reverse)
-- PWM duty: `pulse = period * abs(speed) / 255`
+- PWM duty: `pulse = period * abs(speed) / 255` forward; `period * (255 - abs(speed)) / 255` in reverse (PWM low drives, high brakes)
 - Both motors share 50Hz PWM (20ms period)

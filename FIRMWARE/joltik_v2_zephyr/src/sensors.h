@@ -11,6 +11,7 @@ bool sensor_fl(void);
 bool sensor_fr(void);
 bool sensor_l(void);
 bool sensor_r(void);
+bool sensor_c(void); /* false in GP9 servo mode */
 bool sensor_front(void);
 bool opponent_detected(void);
 

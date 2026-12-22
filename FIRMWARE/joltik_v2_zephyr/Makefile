@@ -11,8 +11,17 @@
 #   make ram_report   Show RAM usage breakdown
 #   make size         Show firmware size summary
 #   make test         Build and run unit tests (native_sim)
+#
+# GP9=sensor on any target builds for the front-centre sensor (R16 fitted)
+# instead of the flag servo, in its own build directory.
 
 BOARD         ?= rp2040_zero
+GP9           ?= servo
+ifeq ($(GP9),sensor)
+BUILD_DIR     ?= build_gp9
+GP9_ARGS      := -DEXTRA_DTC_OVERLAY_FILE=gp9_centre_sensor.overlay \
+                 -DEXTRA_CONF_FILE=gp9_centre_sensor.conf
+endif
 BUILD_DIR     ?= build
 ZEPHYR_BASE   ?= $(HOME)/SDK/zephyrproject-v4.3/zephyr
 ZEPHYR_SDK    ?= $(HOME)/SDK/zephyr-sdk-0.17.0
@@ -34,11 +43,11 @@ TEST_BUILD_DIR ?= build_tests
 all: build
 
 build:
-	$(WEST) build -b $(BOARD) . --build-dir $(BUILD_DIR)
+	$(WEST) build -b $(BOARD) . --build-dir $(BUILD_DIR) -- $(GP9_ARGS)
 
 # Build with OLED display support
 display:
-	$(WEST) build -b $(BOARD) . --build-dir $(BUILD_DIR) -- -DCONFIG_JOLTIK_DISPLAY=y
+	$(WEST) build -b $(BOARD) . --build-dir $(BUILD_DIR) -- -DCONFIG_JOLTIK_DISPLAY=y $(GP9_ARGS)
 
 # Flash UF2 to RP2040 in BOOTSEL mode
 flash: build
@@ -99,7 +108,7 @@ clean:
 
 # Full pristine rebuild
 pristine:
-	$(WEST) build -b $(BOARD) . --build-dir $(BUILD_DIR) --pristine always
+	$(WEST) build -b $(BOARD) . --build-dir $(BUILD_DIR) --pristine always -- $(GP9_ARGS)
 
 # Debug: show resolved DT and generated configs
 debug:

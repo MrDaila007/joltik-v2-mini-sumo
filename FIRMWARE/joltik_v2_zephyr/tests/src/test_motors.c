@@ -7,6 +7,7 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/gpio/gpio_emul.h>
 #include "motors.h"
+#include "motor_readback.h"
 
 #define ZEPHYR_USER_NODE DT_PATH(zephyr_user)
 
@@ -108,4 +109,26 @@ ZTEST(motors, test_drive_zero)
 
 	zassert_equal(left_dir, 0, "Zero speed: left dir should be 0");
 	zassert_equal(right_dir, 0, "Zero speed: right dir should be 0");
+}
+
+ZTEST(motors, test_drive_forward_duty)
+{
+	drive(100, 200);
+	assert_speeds(100, 200);
+}
+
+/* dir=1: PWM low = reverse, so the high time must be 255 - |v| */
+ZTEST(motors, test_drive_reverse_duty)
+{
+	drive(-100, -200);
+	assert_speeds(-100, -200);
+}
+
+/* Full scale must not overflow period * speed */
+ZTEST(motors, test_drive_full_scale)
+{
+	drive(255, 255);
+	assert_speeds(255, 255);
+	drive(-255, -255);
+	assert_speeds(-255, -255);
 }

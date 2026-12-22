@@ -2,7 +2,6 @@
 #include <zephyr/drivers/pwm.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
-#include <stdlib.h>
 
 #include "motors.h"
 
@@ -51,6 +50,17 @@ int motors_init(void)
 	return 0;
 }
 
+/*
+ * With dir=1 the other H-bridge input is high: PWM high = brake, low = reverse,
+ * so the duty is inverted. 64-bit: period_ns * 255 overflows 32 bits.
+ */
+static uint32_t motor_pulse(const struct pwm_dt_spec *pwm, int speed)
+{
+	uint32_t duty = speed < 0 ? 255 + speed : speed;
+
+	return (uint64_t)pwm->period * duty / 255;
+}
+
 void drive(int left, int right)
 {
 	left = CLAMP(left, -255, 255);
@@ -58,13 +68,11 @@ void drive(int left, int right)
 
 	/* Left motor: direction + PWM duty */
 	gpio_pin_set_dt(&motor_left_dir, left < 0 ? 1 : 0);
-	uint32_t left_pulse = (motor_left_pwm.period * (uint32_t)abs(left)) / 255;
-	pwm_set_pulse_dt(&motor_left_pwm, left_pulse);
+	pwm_set_pulse_dt(&motor_left_pwm, motor_pulse(&motor_left_pwm, left));
 
 	/* Right motor: direction + PWM duty */
 	gpio_pin_set_dt(&motor_right_dir, right < 0 ? 1 : 0);
-	uint32_t right_pulse = (motor_right_pwm.period * (uint32_t)abs(right)) / 255;
-	pwm_set_pulse_dt(&motor_right_pwm, right_pulse);
+	pwm_set_pulse_dt(&motor_right_pwm, motor_pulse(&motor_right_pwm, right));
 }
 
 void motors_stop(void)

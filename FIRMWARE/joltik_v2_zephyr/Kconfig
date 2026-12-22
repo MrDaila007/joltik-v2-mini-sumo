@@ -14,4 +14,22 @@ config JOLTIK_IR_REMOTE
 	help
 	  Enable RC5 infrared remote control for tactic selection and start/stop.
 
+choice JOLTIK_GP9
+	prompt "GP9 function"
+	default JOLTIK_GP9_SERVO
+	help
+	  GP9 is shared on the board. The centre sensor also needs
+	  gp9_centre_sensor.overlay (make GP9=sensor passes both).
+
+config JOLTIK_GP9_SERVO
+	bool "Flag servo (R16 not fitted)"
+
+config JOLTIK_GP9_CENTRE_SENSOR
+	bool "Front-centre opponent sensor (R16 fitted)"
+	help
+	  3.3 V active-low input from U16. Sensor supply (3.3 V or 5 V) is
+	  selected by solder jumper JP1 FC_VSEL.
+
+endchoice
+
 source "Kconfig.zephyr"

@@ -19,6 +19,17 @@ static const struct gpio_dt_spec sen_l =
 static const struct gpio_dt_spec sen_r =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, sensor_r_gpios);
 
+/* GP9 front-centre sensor; devicetree and Kconfig must agree */
+BUILD_ASSERT(DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, sensor_c_gpios) ==
+	     IS_ENABLED(CONFIG_JOLTIK_GP9_CENTRE_SENSOR) &&
+	     DT_NODE_EXISTS(DT_NODELABEL(servo_ch)) ==
+	     IS_ENABLED(CONFIG_JOLTIK_GP9_SERVO),
+	     "GP9: pass gp9_centre_sensor.overlay and .conf together");
+#ifdef CONFIG_JOLTIK_GP9_CENTRE_SENSOR
+static const struct gpio_dt_spec sen_c =
+	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, sensor_c_gpios);
+#endif
+
 /* Line sensors (ADC) */
 static const struct adc_dt_spec line_right_adc =
 	ADC_DT_SPEC_GET_BY_IDX(ZEPHYR_USER_NODE, 0);
@@ -52,6 +63,17 @@ int sensors_init(void)
 			return ret;
 		}
 	}
+
+#ifdef CONFIG_JOLTIK_GP9_CENTRE_SENSOR
+	if (!gpio_is_ready_dt(&sen_c)) {
+		LOG_ERR("Centre sensor GPIO not ready");
+		return -ENODEV;
+	}
+	ret = gpio_pin_configure_dt(&sen_c, GPIO_INPUT);
+	if (ret < 0) {
+		return ret;
+	}
+#endif
 
 	/* ADC setup */
 	if (!adc_is_ready_dt(&line_right_adc) ||
@@ -97,14 +119,25 @@ bool sensor_r(void)
 	return gpio_pin_get_dt(&sen_r) > 0;
 }
 
+bool sensor_c(void)
+{
+#ifdef CONFIG_JOLTIK_GP9_CENTRE_SENSOR
+	return gpio_pin_get_dt(&sen_c) > 0;
+#else
+	return false;
+#endif
+}
+
+/* Opponent dead ahead: both front sensors, or the centre sensor */
 bool sensor_front(void)
 {
-	return sensor_fl() && sensor_fr();
+	return (sensor_fl() && sensor_fr()) || sensor_c();
 }
 
 bool opponent_detected(void)
 {
-	return sensor_fl() || sensor_fr() || sensor_l() || sensor_r();
+	return sensor_fl() || sensor_fr() || sensor_c() || sensor_l() ||
+	       sensor_r();
 }
 
 /* Line sensors: read ADC value */

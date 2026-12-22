@@ -1,0 +1,9 @@
+/* native_sim variant of ../../gp9_centre_sensor.overlay */
+
+/delete-node/ &servo_node;
+
+/ {
+	zephyr,user {
+		sensor-c-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+	};
+};

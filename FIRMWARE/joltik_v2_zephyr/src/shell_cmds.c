@@ -12,8 +12,8 @@
 /* ---- sensors ---- */
 static int cmd_sensors(const struct shell *sh, size_t argc, char **argv)
 {
-	shell_print(sh, "Opponent: FL=%d FR=%d L=%d R=%d",
-		    sensor_fl(), sensor_fr(), sensor_l(), sensor_r());
+	shell_print(sh, "Opponent: FL=%d FR=%d C=%d L=%d R=%d",
+		    sensor_fl(), sensor_fr(), sensor_c(), sensor_l(), sensor_r());
 	shell_print(sh, "Line: L=%d R=%d (threshold=%u)",
 		    line_read_left(), line_read_right(), line_get_threshold());
 	shell_print(sh, "Ring: L=%s R=%s",
@@ -171,6 +171,7 @@ static int cmd_led(const struct shell *sh, size_t argc, char **argv)
 }
 SHELL_CMD_REGISTER(led, NULL, "led <r> <g> <b> - set LED color", cmd_led);
 
+#ifdef CONFIG_JOLTIK_GP9_SERVO
 /* ---- servo ---- */
 static int cmd_servo(const struct shell *sh, size_t argc, char **argv)
 {
@@ -184,3 +185,4 @@ static int cmd_servo(const struct shell *sh, size_t argc, char **argv)
 	return 0;
 }
 SHELL_CMD_REGISTER(servo, NULL, "servo <angle> - set servo angle", cmd_servo);
+#endif

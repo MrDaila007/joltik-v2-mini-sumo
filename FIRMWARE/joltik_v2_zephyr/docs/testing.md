@@ -8,7 +8,21 @@ Unit tests run on `native_sim` (Zephyr's hardware emulation) using the ztest fra
 make test
 ```
 
-This builds and executes all test suites. Expected output:
+This builds and executes all test suites.
+
+`native_sim` is 32-bit and needs `gcc-multilib`. Without it, use the 64-bit variant, and repeat with the GP9 sensor files to cover that mode (run from this directory's parent):
+
+```bash
+west build -p -b native_sim/native/64 tests -d build_tests -- \
+  -DDTC_OVERLAY_FILE=$PWD/tests/boards/native_sim.overlay
+build_tests/zephyr/zephyr.exe
+
+west build -p -b native_sim/native/64 tests -d build_tests -- \
+  -DDTC_OVERLAY_FILE=$PWD/tests/boards/native_sim.overlay \
+  -DEXTRA_DTC_OVERLAY_FILE=$PWD/tests/boards/gp9_centre_sensor.overlay \
+  -DEXTRA_CONF_FILE=$PWD/gp9_centre_sensor.conf
+build_tests/zephyr/zephyr.exe
+``` Expected output:
 
 ```
 START - test_rc5

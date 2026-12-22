@@ -8,5 +8,15 @@ tests:
   joltik.unit_tests:
     platform_allow:
       - native_sim
+      - native_sim/native/64
     integration_platforms:
       - native_sim
+  joltik.unit_tests.gp9_centre_sensor:
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE=boards/gp9_centre_sensor.overlay
+      - EXTRA_CONF_FILE=../gp9_centre_sensor.conf
