@@ -85,3 +85,42 @@ For the full deliverable with assembly, the only complete quotes are JLCPCB's. S
 - PCBWay assembly for A, component cost, and SMD-only policy; PCBWay prices for Poland.
 - Elecrow assembly, and Elecrow prices for Poland.
 - JLCPCB had already ticked the box "I agree to the Terms and Conditions of JLCPCB assembly Service" on the quote form; it was not clicked during this session.
+
+## Browser task 2: JLCPCB follow-up (2026-12-22, read-only)
+
+Panel settings as in task 1: Panel by Customer, Col 1 x Row 2, 4 layers, TG135, 1.6 mm, 1 oz / 0.5 oz, white mask, black silk, LeadFree HASL, Plugged, Remove Mark, 5 panels, PCBA qty 2, Standard, parts By Customer, edge rails Added by Customer. USD.
+
+Note: `panel_JLCPCB_CPL_SMD.csv` is dated 00:14. It is the same CPL file as in task 1 and was not regenerated. The BOM and both TOPONLY files are dated 00:43.
+
+| Step | Setting | PCB | Assembly lines | Parts | Shipping | Total | Warnings |
+|---|---|---|---|---|---|---|---|
+| 1 | Both Sides, new SMD BOM (26 lines) + CPL | 39.60 | Setup 51.50, Stencil 16.54, Panel 0.00, Large Size 0.00, Feeders 40.30, SMT 2.03, Packaging 0.50; PCBA 134.11 | Components (26 items) 23.24; 13 Basic / 13 Extended | not shown (see step 4) | 173.71 | none: 26 detected, 26 confirmed, no warning icons |
+| 3 | Top Side, TOPONLY BOM (19 lines) + CPL | 39.60 | Setup 25.75, Stencil 8.27, Panel 0.00, Large Size 0.00, Feeders 29.45, SMT 1.04, Packaging 0.50; PCBA 82.01 | Components (19 items) 17.00; 10 Basic / 9 Extended | not shown | 121.61 | none: 19 detected, 19 confirmed |
+| 4 | Plugged vs Epoxy (bare PCB) | 39.60 vs 60.41 | Via Covering +17.41, Via Plating Method +3.40 = +20.81 (confirmed) | – | DHL Express 22.23 estimate (0.24 kg, bare PCB only) | – | – |
+
+Other lines on both quotes: PCB build 3 days 0.00; assembly 3–4 days 0.00 or 2–3 days +49.63. Weight 615.30 g (both sides) and 585.90 g (top only).
+
+- KEY row (C49234124): one line, `KEY1,KEY101,KEY3,KEY103`, qty 13, unit cost 0.3289, Extended, selected. There is no warning icon and no "unselected parts" prompt.
+- Economic PCBA stays greyed with Top Side. Tooltip: "The PCB specs you chose are not supported for Economic PCBA, check the available PCB specs for Economic PCBA." The section also states "For Economic PCBA, it only supports single sided placement."
+- Hand soldering: the quote shows only "Manual Assembly: Manual placement of parts on the PCB. $0.02 assembly fee per solder joint." and an empty "Hand-soldering labor fee" line. No THT or DRV8874 hand-solder option appears, because those parts are not in the uploaded BOM. No price could be read for them.
+- Shipping for the assembled order: unknown. SAVE TO CART first requires a "Product Description" (customs declaration) selection. That choice was not covered by the brief, so I stopped there. Nothing was added to the cart.
+
+### Placement preview (both-sides quote, 2D)
+
+| Part | Side | Seen |
+|---|---|---|
+| C11, C13, C111, C113 | top | The model's "+" mark and the board's "+" silk are both at the lower pad (toward M1/M2). The dark minus stripe is on the upper pad (toward the RP2040 header). Model and silk agree. |
+| D101 | bottom | Model "−" (cathode) at the right end, where the board's double cathode bar is. Agree. |
+| U17 TSSOP-14 | bottom | Model pin-1 dot at the corner with the silk triangle (lower left). Agree. |
+| U16/U20–U23 SOT-23-5 | bottom | Pin-1 dots on the silk-triangle corner for U20–U23 and U120–U123. Agree. |
+| U19/U119 VSSOP-10 | top | Pin-1 dot at the upper-left pin, next to the silk mark. Agree. |
+| U24 SOT-23-5 | top | Pin-1 dot at the upper-left pin, under the silk triangle. Agree. |
+| **U18/U118 TSOT-23-6** | top | **Mismatch: the silk pin-1 triangle is at the upper-left pad, the model's pin-1 dot is at the upper-right pad, and the model's text is upside down.** Check the CPL rotation (180) and the JLCPCB DFM. |
+| L1/L101 | top | The model sits on both pads. Not polarised. |
+| KEY1/3/101/103 | top | Bodies centred on the pads. Not polarised. |
+
+### Answers
+
+- (a) Yes. The KEY warning is gone after the merge: one BOM line, qty 13, Extended, selected, no "Do not place". It is orderable in this quote.
+- (b) U18 and U118 (AP63205WU, TSOT-23-6) look rotated wrong: the model's pin 1 is not on the silk pin-1 pad. All other checked parts match their silk polarity and pin-1 marks.
+- (c) Top-only costs 121.61 against 173.71 for both sides, 52.10 USD less. Setup and stencil are half (25.75 vs 51.50, 8.27 vs 16.54), feeders cost 10.85 less and components 6.24 less. The bottom parts would then have to be soldered by hand.
