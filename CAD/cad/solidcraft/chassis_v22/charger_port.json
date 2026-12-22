@@ -1,0 +1,17 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    -1.5,
+    -2.3006699999999967,
+    -1.9928199999999983
+   ],
+   "length": 60,
+   "width": 27.200000000000003,
+   "height": 13,
+   "operation": "cut",
+   "name": "arms_off_option_B"
+  }
+ }
+]

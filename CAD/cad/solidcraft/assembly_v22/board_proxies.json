@@ -1,0 +1,332 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    66,
+    27,
+    26.6
+   ],
+   "length": 20,
+   "width": 2.5,
+   "height": 2.5,
+   "operation": "new",
+   "name": "rp2040_headers"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body1",
+   "name": "rp2040_headers"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    64,
+    26.6,
+    29.1
+   ],
+   "length": 23.5,
+   "width": 18.0,
+   "height": 1.0,
+   "operation": "new",
+   "name": "rp2040_pcb"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body2",
+   "name": "rp2040_pcb"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    82.7,
+    31,
+    30.1
+   ],
+   "length": 7.3999999999999915,
+   "width": 8.799999999999997,
+   "height": 3.1999999999999957,
+   "operation": "new",
+   "name": "rp2040_usbc"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body3",
+   "name": "rp2040_usbc"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    20.74,
+    26.3,
+    37.6
+   ],
+   "length": 35.25,
+   "width": 12.3,
+   "height": 2.8999999999999986,
+   "operation": "new",
+   "name": "oled"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body4",
+   "name": "oled"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    13.5,
+    45.4,
+    26.6
+   ],
+   "length": 10.3,
+   "width": 5.200000000000003,
+   "height": 12.0,
+   "operation": "new",
+   "name": "xt30"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body5",
+   "name": "xt30"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    13.5,
+    45.4,
+    38.6
+   ],
+   "length": 10.3,
+   "width": 5.200000000000003,
+   "height": 10.0,
+   "operation": "new",
+   "name": "xt30_plug"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body6",
+   "name": "xt30_plug"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    70.7,
+    50.7,
+    26.6
+   ],
+   "length": 6.0,
+   "width": 5.299999999999997,
+   "height": 7.0,
+   "operation": "new",
+   "name": "tsop"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body7",
+   "name": "tsop"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    28.5,
+    21.6,
+    26.6
+   ],
+   "length": 53.400000000000006,
+   "width": 2.3999999999999986,
+   "height": 8.5,
+   "operation": "new",
+   "name": "sensor_headers"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body8",
+   "name": "sensor_headers"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    16.7,
+    21.6,
+    26.6
+   ],
+   "length": 9.7,
+   "width": 2.3999999999999986,
+   "height": 8.5,
+   "operation": "new",
+   "name": "start_header"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body9",
+   "name": "start_header"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    10.7,
+    51,
+    26.6
+   ],
+   "length": 13.0,
+   "width": 6.700000000000003,
+   "height": 5.699999999999996,
+   "operation": "new",
+   "name": "switch_body"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body10",
+   "name": "switch_body"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    14.2,
+    57.7,
+    28
+   ],
+   "length": 6.0,
+   "width": 4.0,
+   "height": 3,
+   "operation": "new",
+   "name": "switch_knob_travel"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body11",
+   "name": "switch_knob_travel"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    78.6,
+    53,
+    26.6
+   ],
+   "length": 10.100000000000009,
+   "width": 2.3999999999999986,
+   "height": 8.5,
+   "operation": "new",
+   "name": "hc06_header"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body12",
+   "name": "hc06_header"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    60.68,
+    50.73,
+    26.6
+   ],
+   "length": 5.100000000000001,
+   "width": 5.100000000000001,
+   "height": 1.5,
+   "operation": "new",
+   "name": "key1"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body13",
+   "name": "key1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    51.03,
+    50.73,
+    26.6
+   ],
+   "length": 5.100000000000001,
+   "width": 5.100000000000001,
+   "height": 1.5,
+   "operation": "new",
+   "name": "key3"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body14",
+   "name": "key3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    74.1,
+    55.6,
+    26.6
+   ],
+   "length": 12.700000000000003,
+   "width": 2.5,
+   "height": 8.5,
+   "operation": "new",
+   "name": "servo_headers"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body15",
+   "name": "servo_headers"
+  }
+ }
+]

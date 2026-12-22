@@ -1,0 +1,288 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    0.0,
+    40.265,
+    0.0
+   ],
+   "length": 8,
+   "width": 6,
+   "height": 2.0,
+   "operation": "join",
+   "name": "rail_left"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    88.0,
+    40.265,
+    0.0
+   ],
+   "length": 8,
+   "width": 6,
+   "height": 2.0,
+   "operation": "join",
+   "name": "rail_right"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    0.0,
+    46.065,
+    0.0
+   ],
+   "length": 96,
+   "width": 7.200000000000003,
+   "height": 2.0,
+   "operation": "join",
+   "name": "rear_crossbar"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    26.603,
+    49.709999999999994,
+    -1.0
+   ],
+   "diameter": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "servo_screw_27"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    70.503,
+    49.709999999999994,
+    -1.0
+   ],
+   "diameter": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "servo_screw_71"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    32.753,
+    51.551,
+    -1.0
+   ],
+   "length": 8.0,
+   "width": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "servo_wire_slot"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    7.800000000000001,
+    5.465,
+    -1.0
+   ],
+   "length": 80.4,
+   "width": 40.599999999999994,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "board_opening"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    88.19,
+    15.265,
+    -1.0
+   ],
+   "length": 1.3100000000000023,
+   "width": 11,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "usb_overhang_notch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    9.0,
+    45.965,
+    -1.0
+   ],
+   "length": 12,
+   "width": 2.299999999999997,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "switch_knob_notch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    27.0,
+    45.965,
+    -1.0
+   ],
+   "length": 22,
+   "width": 1.7999999999999972,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "motor_wire_notch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    35.0,
+    1.7650000000000006,
+    -1.0
+   ],
+   "length": 24,
+   "width": 3.8000000000000007,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "sensor_cable_notch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    -1.0,
+    -4.734999999999999,
+    1.0
+   ],
+   "length": 98,
+   "width": 10.2,
+   "height": 2.0,
+   "operation": "cut",
+   "name": "front_strip_1mm"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    88.2,
+    13.765,
+    1.0
+   ],
+   "length": 8.799999999999997,
+   "width": 14.0,
+   "height": 2.0,
+   "operation": "cut",
+   "name": "usb_plug_recess"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    0.0,
+    39.465,
+    2.0
+   ],
+   "length": 2.5,
+   "width": 13.799999999999997,
+   "height": 3.9999999999999964,
+   "operation": "join",
+   "name": "rib_left"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    93.5,
+    39.465,
+    2.0
+   ],
+   "length": 2.5,
+   "width": 13.799999999999997,
+   "height": 3.9999999999999964,
+   "operation": "join",
+   "name": "rib_right"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    3.0,
+    9.265,
+    2.0
+   ],
+   "diameter": 5.6,
+   "height": 4.0070000000000014,
+   "operation": "join",
+   "name": "cover_boss_4"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    3.0,
+    9.265,
+    0.5070000000000014
+   ],
+   "diameter": 2.1,
+   "height": 5.600000000000001,
+   "operation": "cut",
+   "name": "cover_pilot_4"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    93.2,
+    9.265,
+    2.0
+   ],
+   "diameter": 5.6,
+   "height": 4.0070000000000014,
+   "operation": "join",
+   "name": "cover_boss_94"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    93.2,
+    9.265,
+    0.5070000000000014
+   ],
+   "diameter": 2.1,
+   "height": 5.600000000000001,
+   "operation": "cut",
+   "name": "cover_pilot_94"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "top_plate",
+   "name": "top_deck"
+  }
+ }
+]

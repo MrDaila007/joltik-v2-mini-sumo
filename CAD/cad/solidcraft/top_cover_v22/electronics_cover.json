@@ -1,0 +1,438 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.2,
+    20.2,
+    28.993
+   ],
+   "length": 81.89999999999999,
+   "width": 26.3,
+   "height": 15.007000000000001,
+   "operation": "new",
+   "name": "hump"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.2,
+    45,
+    28.993
+   ],
+   "length": 81.89999999999999,
+   "width": 16.5,
+   "height": 5.5070000000000014,
+   "operation": "join",
+   "name": "low_deck"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    9.4,
+    21.4,
+    27.993
+   ],
+   "length": 79.5,
+   "width": 23.6,
+   "height": 14.007000000000001,
+   "operation": "cut",
+   "name": "hump_cavity"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    9.4,
+    44.9,
+    27.993
+   ],
+   "length": 79.5,
+   "width": 15.100000000000001,
+   "height": 5.0070000000000014,
+   "operation": "cut",
+   "name": "low_cavity"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.2,
+    40,
+    34
+   ],
+   "length": 1.200000000000001,
+   "width": 14.5,
+   "height": 12,
+   "operation": "join",
+   "name": "xt30_wall_left"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    27,
+    40,
+    33
+   ],
+   "length": 1.5,
+   "width": 14.5,
+   "height": 13,
+   "operation": "join",
+   "name": "xt30_wall_right"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.2,
+    53,
+    33
+   ],
+   "length": 20.3,
+   "width": 1.5,
+   "height": 13,
+   "operation": "join",
+   "name": "xt30_wall_rear"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    9.4,
+    40,
+    32.9
+   ],
+   "length": 17.6,
+   "width": 13,
+   "height": 27.1,
+   "operation": "cut",
+   "name": "xt30_opening"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    36,
+    20,
+    27.993
+   ],
+   "length": 24,
+   "width": 1.6000000000000014,
+   "height": 10.007000000000001,
+   "operation": "cut",
+   "name": "cable_notch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    22.5,
+    27.5,
+    40
+   ],
+   "length": 32.0,
+   "width": 10.0,
+   "height": 20,
+   "operation": "cut",
+   "name": "oled_window"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    20.5,
+    25.5,
+    43
+   ],
+   "length": 36.0,
+   "width": 14.0,
+   "height": 17,
+   "operation": "cut",
+   "name": "oled_pane_recess"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    49,
+    49,
+    27.993
+   ],
+   "length": 19,
+   "width": 13,
+   "height": 32.007000000000005,
+   "operation": "cut",
+   "name": "key_slot"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    73.7,
+    53.8,
+    34.4
+   ],
+   "diameter": 10.8,
+   "height": 1.6000000000000014,
+   "operation": "join",
+   "name": "tsop_guard"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    73.7,
+    53.8,
+    32
+   ],
+   "diameter": 9.0,
+   "height": 28,
+   "operation": "cut",
+   "name": "tsop_window"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    78.5,
+    52,
+    32
+   ],
+   "length": 10.400000000000006,
+   "width": 4.5,
+   "height": 28,
+   "operation": "cut",
+   "name": "hc06_slot"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    74,
+    55.5,
+    32
+   ],
+   "length": 14.900000000000006,
+   "width": 4.5,
+   "height": 28,
+   "operation": "cut",
+   "name": "servo_header_slot"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    87,
+    28.5,
+    27.993
+   ],
+   "length": 5,
+   "width": 14.0,
+   "height": 8.007000000000001,
+   "operation": "cut",
+   "name": "usb_slot"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    9.4,
+    57.7,
+    27.993
+   ],
+   "length": 13.6,
+   "width": 4.299999999999997,
+   "height": 32.007000000000005,
+   "operation": "cut",
+   "name": "switch_pocket"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    23,
+    57.7,
+    28.993
+   ],
+   "length": 1.5,
+   "width": 6.799999999999997,
+   "height": 4.0070000000000014,
+   "operation": "join",
+   "name": "pocket_wall_right"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.2,
+    61,
+    28.993
+   ],
+   "length": 1.200000000000001,
+   "width": 3.5,
+   "height": 4.0070000000000014,
+   "operation": "join",
+   "name": "pocket_wall_left"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.2,
+    63,
+    28.993
+   ],
+   "length": 16.3,
+   "width": 1.5,
+   "height": 4.0070000000000014,
+   "operation": "join",
+   "name": "pocket_wall_rear"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    2,
+    46.5,
+    28.993
+   ],
+   "length": 6.4,
+   "width": 7.5,
+   "height": 2.0,
+   "operation": "join",
+   "name": "tab_rear_left"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    5.0,
+    50.27,
+    27.993
+   ],
+   "diameter": 3.2,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "tab_rear_left_hole"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    89.9,
+    46.5,
+    28.993
+   ],
+   "length": 6.099999999999994,
+   "width": 7.5,
+   "height": 2.0,
+   "operation": "join",
+   "name": "tab_rear_right"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    93.0,
+    50.27,
+    27.993
+   ],
+   "diameter": 3.2,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "tab_rear_right_hole"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    1.2,
+    21,
+    33
+   ],
+   "length": 7.2,
+   "width": 6,
+   "height": 2,
+   "operation": "join",
+   "name": "tab_front_left"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    4.0,
+    24,
+    32
+   ],
+   "diameter": 2.8,
+   "height": 4,
+   "operation": "cut",
+   "name": "tab_front_left_hole"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    89.9,
+    21,
+    33
+   ],
+   "length": 7.099999999999994,
+   "width": 6,
+   "height": 2,
+   "operation": "join",
+   "name": "tab_front_right"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    94.2,
+    24,
+    32
+   ],
+   "diameter": 2.8,
+   "height": 4,
+   "operation": "cut",
+   "name": "tab_front_right_hole"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "Body1",
+   "name": "electronics_cover"
+  }
+ }
+]

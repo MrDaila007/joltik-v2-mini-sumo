@@ -1,0 +1,174 @@
+[
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    10.5,
+    21.8839746,
+    19.982999999999997
+   ],
+   "diameter": 5.0,
+   "height": 2.0100000000000016,
+   "operation": "join",
+   "name": "pcb_boss_11_22"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    10.5,
+    21.8839746,
+    18.993
+   ],
+   "diameter": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "pcb_hole_11_22"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    10.5,
+    46.8939746,
+    19.982999999999997
+   ],
+   "diameter": 5.0,
+   "height": 2.0100000000000016,
+   "operation": "join",
+   "name": "pcb_boss_11_47"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    10.5,
+    46.8939746,
+    18.993
+   ],
+   "diameter": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "pcb_hole_11_47"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    85.5,
+    21.8839746,
+    19.982999999999997
+   ],
+   "diameter": 5.0,
+   "height": 2.0100000000000016,
+   "operation": "join",
+   "name": "pcb_boss_86_22"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    85.5,
+    21.8839746,
+    18.993
+   ],
+   "diameter": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "pcb_hole_86_22"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    85.5,
+    46.8939746,
+    19.982999999999997
+   ],
+   "diameter": 5.0,
+   "height": 2.0100000000000016,
+   "operation": "join",
+   "name": "pcb_boss_86_47"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "base": [
+    85.5,
+    46.8939746,
+    18.993
+   ],
+   "diameter": 3.0,
+   "height": 4.0,
+   "operation": "cut",
+   "name": "pcb_hole_86_47"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    7.699999999999999,
+    18.833974599999998,
+    19.993
+   ],
+   "length": 0.3200000000000003,
+   "width": 37.3,
+   "height": 5.0070000000000014,
+   "operation": "cut",
+   "name": "board_clearance_left"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    87.98,
+    18.833974599999998,
+    19.993
+   ],
+   "length": 0.3199999999999932,
+   "width": 37.3,
+   "height": 5.0070000000000014,
+   "operation": "cut",
+   "name": "board_clearance_right"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    35.0,
+    13.1339746,
+    9.0
+   ],
+   "length": 24,
+   "width": 6,
+   "height": 16,
+   "operation": "cut",
+   "name": "sensor_cable_notch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    8.0,
+    39.6339746,
+    19.493
+   ],
+   "length": 7.899999999999999,
+   "width": 5.299999999999997,
+   "height": 0.5100000000000016,
+   "operation": "cut",
+   "name": "d1_relief"
+  }
+ }
+]

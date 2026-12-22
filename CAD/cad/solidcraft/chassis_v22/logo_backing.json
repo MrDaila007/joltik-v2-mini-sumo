@@ -1,0 +1,17 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    31.0,
+    1.2043999999999997,
+    -0.992799999999999
+   ],
+   "length": 24,
+   "width": 5.5,
+   "height": 10,
+   "operation": "cut",
+   "name": "sensor_cable_notch"
+  }
+ }
+]
