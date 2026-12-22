@@ -1,5 +1,6 @@
 # Zephyr / CMake–Ninja build trees
 FIRMWARE/joltik_v2_zephyr/build/
+FIRMWARE/joltik_v2_zephyr/build_gp9/
 FIRMWARE/joltik_v2_zephyr/build_tests/
 FIRMWARE/joltik_v2_zephyr/.cache/
 build_zephyr/
