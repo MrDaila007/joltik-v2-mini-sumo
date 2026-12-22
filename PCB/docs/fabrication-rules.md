@@ -13,7 +13,7 @@
 | Mask bridge between IC pads | at least 0.25 mm | Elecrow | JLCPCB 0.13 and PCBWay 0.1 for white mask. Negative mask margin on fine-pitch ICs gives 0.26 mm |
 | Silkscreen text | at least 1.0 mm high, 0.15 mm thick | JLCPCB 1.0 mm | Elecrow and PCBWay 0.8 mm |
 | Silkscreen line | at least 0.15 mm | all | pad to silk 0.15 mm (JLCPCB) |
-| Mask and silk colour | white mask, black silkscreen | | Elecrow cannot choose silk colour, JLCPCB does not list silk colours: confirm when ordering |
+| Mask and silk colour | Rev 2.2: green mask, white silkscreen (JLCPCB Economic assembly needs green on 4 layers; owner decision 2026-12-22). Rev 2.1: white mask, black silk | | Economic availability with green confirmed on the live JLCPCB quote 2026-12-22 |
 | Outline tolerance | assume ±0.2 mm | Elecrow, JLCPCB | |
 | Finish | HASL lead-free (chosen by the owner 2026-12-21; ENIG is the alternative) | all | decided |
 | Files | RS-274X Gerber, Excellon drill, zip | all | Elecrow max 30 MB; inner layers named Inner1 / Inner2 |
