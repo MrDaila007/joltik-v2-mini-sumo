@@ -5,6 +5,8 @@ Source: docs/design-decisions/rev22-bom-consolidation.md + owner scope change of
 (passives, Q1 and D1 stay on the bottom: a bottom-only 0805 100nF is not swapped).
 Also adds the board power switch (docs/design-decisions/rev22-power-switch.md, all hand-soldered) to both variants
 and renames the XT30 + net to BAT_RAW.
+Also adds the flag-servo connectors on GP9 (journal/decisions/2026-12-22-rev22-servo-gp9.md): fit R16 (front-centre
+sensor) OR use the servo, never both.
 Do not rerun gen_rev21_schematic.py afterwards: it would drop these changes and relink the PCB.
 """
 from __future__ import annotations
@@ -63,6 +65,12 @@ SWITCH = {
     "C41": sw_part("4.7uF 25V", "Capacitor_SMD:C_0805_2012Metric", {"1": "PWR_G", "2": "BAT_RAW"},
                    "CL21A475KAQNNNE", "Samsung", "C1779"),
 }
+# Flag servo (GND, V+, SIG), its external supply input (V+, GND) and the series resistor from GP9.
+SERVO = {
+    "J_SERVO1": sw_part("SERVO", "MiniSumo_Motor:PinHeader_1x03_Servo", {"1": "GND", "2": "SERVO_V", "3": "SERVO_SIG"}),
+    "J_SERVO2": sw_part("SERVO_V IN", "MiniSumo_Motor:PinHeader_1x02_Servo", {"1": "SERVO_V", "2": "GND"}),
+    "R34": sw_part("330R", R0603, {"1": "Net_R16_2", "2": "SERVO_SIG"}, "0603WAF3300T5E", "UNI-ROYAL", "C23138"),
+}
 FONT = "(effects (font (size 1.27 1.27)))"
 
 
@@ -94,10 +102,16 @@ def add_switch(text, variant):
     pin1 = f'{float(xt[1]) - 10.16:.2f} {float(xt[2]):.2f}'
     text, n = re.subn(r'(\(global_label )"BAT_IN"(\s*\(shape bidirectional\)\s*\(at %s )' % re.escape(pin1), r'\1"BAT_RAW"\2', text)
     assert n == 1, "XT30U pin 1 label"
+    return add_parts(text, variant, SWITCH, 700.0)
+
+
+def add_parts(text, variant, parts, x0):
+    if f'(lib_id "MiniSumo:{next(iter(parts))}")' in text:
+        return text
     root = re.search(r'\(path "/([0-9a-f-]+)"', text)[1]
     out = []
-    for i, (ref, (fields, pins)) in enumerate(SWITCH.items()):
-        x, y = 700.0 + (i % 2) * 50.8, 50.8 + (i // 2) * 30.48
+    for i, (ref, (fields, pins)) in enumerate(parts.items()):
+        x, y = x0 + (i % 2) * 50.8, 50.8 + (i // 2) * 30.48
         x, y = round(x / 2.54) * 2.54, round(y / 2.54) * 2.54
         props = "".join(f'(property "{k}" "{v}" (at {x:.2f} {y + (-12.7 if k == "Reference" else 12.7):.2f} 0) '
                         f'{"" if k in ("Reference", "Value") else "(hide yes) "}{FONT})\n'
@@ -110,19 +124,19 @@ def add_switch(text, variant):
             side = "right" if dx < 0 else "left"
             out.append(f'(global_label "{pins[n]}" (shape bidirectional) (at {x + dx:.2f} {y - dy:.2f} {180 if dx < 0 else 0}) '
                        f'(effects (font (size 1.27 1.27)) (justify {side})) (uuid "{new_id(variant, ref, n, "label")}"))\n')
-    libs = "".join(lib_symbol(ref, "MiniSumo:", pins) for ref, (_, pins) in SWITCH.items())
+    libs = "".join(lib_symbol(ref, "MiniSumo:", pins) for ref, (_, pins) in parts.items())
     at = text.index("(lib_symbols") + len("(lib_symbols")
     text = text[:at] + "\n" + libs + text[at:]
     at = text.index("(sheet_instances")
     return text[:at] + "".join(out) + text[at:]
 
 
-def add_switch_library(lib):
+def add_library(lib, parts):
     text = lib.read_text()
-    if '(symbol "Q2"' in text:
+    if f'(symbol "{next(iter(parts))}"' in text:
         return
     at = text.rindex(")")
-    lib.write_text(text[:at] + "".join(lib_symbol(ref, "", pins) for ref, (_, pins) in SWITCH.items()) + text[at:])
+    lib.write_text(text[:at] + "".join(lib_symbol(ref, "", pins) for ref, (_, pins) in parts.items()) + text[at:])
 
 
 def block_end(text: str, start: int) -> int:
@@ -162,10 +176,12 @@ def main():
         text = text.replace('(rev "2.1")', '(rev "2.2")').replace(f'(title "MiniSumo {variant} Rev 2.1")', f'(title "MiniSumo {variant} Rev 2.2")')
         assert all(f'"{f["LCSC"]}"' in text for f in changes.values() if "LCSC" in f)
         text = add_switch(text, variant)
-        add_switch_library(sch.parent / "MiniSumo.kicad_sym")
-        hand = sum("Assembly" in f for f in changes.values()) + len(SWITCH)
+        text = add_parts(text, variant, SERVO, 800.0)
+        add_library(sch.parent / "MiniSumo.kicad_sym", SWITCH)
+        add_library(sch.parent / "MiniSumo.kicad_sym", SERVO)
+        hand = sum("Assembly" in f for f in changes.values()) + len(SWITCH) + len(SERVO)
         assert len(re.findall(r'\(property "Assembly" "HAND"', text)) == hand
-        assert all(f'(lib_id "MiniSumo:{r}")' in text for r in SWITCH)
+        assert all(f'(lib_id "MiniSumo:{r}")' in text for r in [*SWITCH, *SERVO])
         sch.write_text(text)
         print(f"{variant}: {len(changes)} symbols patched")
 
