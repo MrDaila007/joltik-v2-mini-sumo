@@ -73,8 +73,9 @@ def cover():
     box(49, 68, 49, 62, z - 1, FAR, "cut", "key_slot")
     cyl(73.7, 53.8, 34.4, 36, 10.8, "join", "tsop_guard")
     cyl(73.7, 53.8, 32, FAR, 9.0, "cut", "tsop_window")
-    box(78.5, 88.9, 52, 56.5, 32, FAR, "cut", "hc06_slot")
-    # flag-servo headers: position from the unrouted study in PCB/.work/servo, not from a committed board
+    # Y 49 (not 52) so the J_SERVO2 plug (Y 49.7..52.3) fits; board Y 113.5 -> robot Y 51.0
+    box(78.5, 88.9, 49, 56.5, 32, FAR, "cut", "hc06_slot")
+    # flag-servo headers: J_SERVO1 at robot X 79.7..87.7, Y 54.8..57.4 (routed board c07667d), covered with hc06_slot
     box(74, 88.9, 55.5, 60, 32, FAR, "cut", "servo_header_slot")
     box(87, 92, 28.5, 42.5, z - 1, 36, "cut", "usb_slot")
     # recessed power switch pocket, open from the top

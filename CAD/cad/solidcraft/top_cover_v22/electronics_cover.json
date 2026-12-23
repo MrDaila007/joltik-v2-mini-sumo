@@ -212,11 +212,11 @@
   "params": {
    "corner": [
     78.5,
-    52,
+    49,
     32
    ],
    "length": 10.400000000000006,
-   "width": 4.5,
+   "width": 7.5,
    "height": 28,
    "operation": "cut",
    "name": "hc06_slot"
