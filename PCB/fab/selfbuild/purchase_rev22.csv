@@ -6,6 +6,8 @@ C3445246,470uF 25V,CP_Elec_10x10.5,2,2,9,0.1711,1.5399,C11 C13,C11 C13,old list:
 C14663,100nF 50V,C_0603_1608Metric,2,3,100,0.0045,0.45,C37 C40,C37 C39 C40,
 C1779,4.7uF 25V,C_0805_2012Metric,1,1,100,,,C41,C41,price unknown
 ,OLED 128X32,OLED-TH-C128-R64-D0.91-I2C-SSD1306,1,1,5,,,DP0,DP0,no LCSC code in hand list; price unknown
+,SERVO,PinHeader_1x03_Servo,1,1,5,,,J_SERVO1,J_SERVO1,no LCSC code in hand list; price unknown
+,SERVO_V IN,PinHeader_1x02_Servo,1,1,5,,,J_SERVO2,J_SERVO2,no LCSC code in hand list; price unknown
 ,M1,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,1,1,0,,,M1,M1,"PCB wire pads, nothing to buy; no LCSC code in hand list"
 ,M2,Wire_PTH_2x_P5.00mm_D1.3mm_Pad2.4mm,1,1,0,,,M2,M2,"PCB wire pads, nothing to buy; no LCSC code in hand list"
 C20526,MMBT3904,SOT-23,1,0,3,,,Q1,,price unknown
@@ -16,6 +18,7 @@ C25803,100k,R_0603_1608Metric,1,0,100,0.002,0.2,R23,,
 C23178,470k,R_0603_1608Metric,1,1,100,,,R31,R31,price unknown
 C25819,47k,R_0603_1608Metric,1,1,100,,,R32,R32,price unknown
 C21190,1k,R_0603_1608Metric,1,1,100,,,R33,R33,R33 (power switch); the same reel covers the optional R18/R19 rework; price unknown
+C23138,330R,R_0603_1608Metric,1,1,100,,,R34,R34,price unknown
 ,START,HDR-M-2.54_1X4,1,1,5,,,START_MODULE,START_MODULE,no LCSC code in hand list; old list hint C2337 (price not used); price unknown
 ,SW_PWR,SW_Slide_SPDT_Angled_KLS7-SS04-12F23,1,1,5,,,SW1,SW1,"KLS7-SS04-12F23-EG4, bought locally (not at LCSC); price unknown"
 C44620,TSOP34838,SENSOR-TH_TSOP34838,1,1,5,,,TSOP,TSOP,price unknown

@@ -8,3 +8,5 @@ DRAFT export, not a production release. JLCPCB Economic PCBA, top side only, 4 l
 | `<BOARD>/assembly/*_JLCPCB_BOM_SMD.csv`, `*_CPL_SMD.csv` | factory set: TA6586 29 parts, DRV8874 30 parts, all top |
 | `<BOARD>/assembly/*_handsolder_THT.csv` | owner solders: bottom SMD, C11/C13, DRV8874 U6/U7, modules, headers, wires |
 | `<BOARD>/assembly/*_DNP.csv` | C14, R9, R10 |
+
+**GP9 fit rule (never both):** SERVO build (default firmware): fit R34, J_SERVO1, J_SERVO2, leave R16 open. CENTRE SENSOR build: fit R16, leave R34, J_SERVO1, J_SERVO2 open, and build the firmware with `#define GP9_CENTRE_SENSOR` (Arduino) or `make GP9=sensor` (Zephyr).

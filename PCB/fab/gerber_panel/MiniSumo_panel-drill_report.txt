@@ -1,5 +1,5 @@
 Drill report for MiniSumo_panel.kicad_pcb
-Created on 2026-12-22T15:09:42
+Created on 2026-12-23T04:57:04
 
 Copper Layer Stackup:
     =============================================================
@@ -12,20 +12,21 @@ Copper Layer Stackup:
 Drill file 'MiniSumo_panel-PTH.drl' contains
     plated through holes:
     =============================================================
-    T1  0.300mm  0.0118"  (368 holes))
+    T1  0.300mm  0.0118"  (380 holes))
     T2  0.400mm  0.0157"  (130 holes))
     T3  0.800mm  0.0315"  (16 holes))
     T4  0.889mm  0.0350"  (50 holes))
     T5  0.914mm  0.0360"  (8 holes))
     T6  0.914mm  0.0360"  (46 holes))
     T7  0.950mm  0.0374"  (8 holes))
-    T8  1.016mm  0.0400"  (6 holes))
-    T9  1.200mm  0.0472"  (6 holes))
-    T10  1.300mm  0.0512"  (8 holes))
-    T11  1.800mm  0.0709"  (4 holes)  (with 4 slots)
-    T12  2.500mm  0.0984"  (4 holes))
+    T8  1.000mm  0.0394"  (10 holes))
+    T9  1.016mm  0.0400"  (6 holes))
+    T10  1.200mm  0.0472"  (6 holes))
+    T11  1.300mm  0.0512"  (8 holes))
+    T12  1.800mm  0.0709"  (4 holes)  (with 4 slots)
+    T13  2.500mm  0.0984"  (4 holes))
 
-    Total plated holes count 654
+    Total plated holes count 676
 
 
 Drill file 'MiniSumo_panel-NPTH.drl' contains

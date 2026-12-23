@@ -121,6 +121,15 @@ def annotate(src, dst, stats):
         text(pcbnew.B_Fab, label, x, y, size, vert, True)
         if gap > 0.5:
             line(pcbnew.B_Fab, V(cx, cy), V(x, y), 0.04)
+    refs = {f.GetReference() for f in b.GetFootprints()}
+    assert {"R16", "R34", "J_SERVO1", "J_SERVO2"} <= refs
+    for back in (False, True):  # GP9 fit rule, above the board on both views
+        for k, s in enumerate((
+                "GP9: fit ONE build, never both.",
+                "SERVO (default fw): fit R34, J_SERVO1, J_SERVO2; R16 OPEN.",
+                "CENTRE SENSOR: fit R16; R34, J_SERVO1, J_SERVO2 OPEN.",
+                "Sensor fw: #define GP9_CENTRE_SENSOR / make GP9=sensor")):
+            text(fab[back], s, box.Centre().x, box.GetTop() - mm(6.5 - 1.5 * k), 0.9, False, back)
     for i, (back, text) in enumerate((
             (True, "Rev 2.2 BOTTOM (mirrored view): hand solder. Label = reference + package. Cross = DNP. Filled pad = pin 1 / cathode / plus."),
             (False, "Rev 2.2 TOP: JLCPCB places SMD except C11, C13 and DRV8874 U6, U7 (hand)."))):

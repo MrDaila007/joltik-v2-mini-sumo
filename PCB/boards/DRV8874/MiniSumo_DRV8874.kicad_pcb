@@ -28051,10 +28051,21 @@
 			)
 		)
 	)
-	(gr_text "GVS"
-		(at 116.2 118.57 90)
+	(gr_text "S"
+		(at 116.2 118.57 0)
 		(layer "F.SilkS")
 		(uuid "31dc96d2-9efd-4adb-a7fe-9a9c786f7ee2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "G"
+		(at 106.9 118.57 0)
+		(layer "F.SilkS")
+		(uuid "c5cdd891-0ee4-5d41-8229-4b937cf03d8a")
 		(effects
 			(font
 				(size 1 1)
