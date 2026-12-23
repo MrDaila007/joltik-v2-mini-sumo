@@ -282,7 +282,7 @@ void attack() {
     return;
   }
 
-  // Decision table (front pair is 5 deg toe-out, lenses 24 mm apart):
+  // Decision table (front pair is 5 deg toe-out, sensor centres 34 mm apart):
   //   FL + FR      -> straight, full push (side sensors ignored)
   //   FL only      -> push, steer left
   //   FR only      -> push, steer right
