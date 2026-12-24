@@ -1,6 +1,6 @@
 # Joltik V2.2 design pack
 
-Date: 2026-12-24. Branch `rev2.2`, model state at commit `1862147`. Units: mm.
+Date: 2026-12-24. Branch `rev2.2`, model state at commit `d6babd4`. Units: mm.
 Assembly frame: base plate bounding-box minimum = (0,0,0), +X width, +Y rear, +Z up.
 These are copies and exports for viewing. Edit the sources, not this folder.
 

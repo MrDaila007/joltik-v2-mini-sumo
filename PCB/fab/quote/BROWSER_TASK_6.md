@@ -1,6 +1,6 @@
 # Browser task 6: re-upload Rev 2.2 boards, check the placement preview, prepare option B (never pay or order)
 
-You drive the owner's browser. The owner is signed in to JLCPCB. The cart from task 5 (`JLCPCB_cart_Rev22_2026-12-24.md`) has **stale files** from before commit 299c432: paste removed on U6/U7/C11/C13, XT30 +/- silk. Replace them with the current files.
+You drive the owner's browser. The owner is signed in to JLCPCB. The cart from task 5 (`JLCPCB_cart_Rev22_2026-12-24.md`) has **stale files** from before commit 63a44ff: paste removed on U6/U7/C11/C13, XT30 +/- silk. Replace them with the current files.
 
 ## Hard rules
 - Never click Pay, Place Order, Submit Order, Checkout / Secure Checkout. Never add or use a payment method.

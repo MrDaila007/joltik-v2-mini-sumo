@@ -2,7 +2,7 @@
 
 > **Stale Gerbers:** the silkscreen changed after this check (logo moved out from under SW1, labels tidied). Placement results stay valid, so items Y5/Y6 were replaced by Y7/Y8: [JLCPCB_cart_Rev22_task7.md](JLCPCB_cart_Rev22_task7.md).
 
-Browser task 6. Both boards were uploaded again from the files after commit 299c432 (no paste on the hand-fit top parts, XT30 +/- silk). Their placement was checked in the JLCPCB viewer, and they were saved to the cart. The old task 5 items were removed. **Nothing was paid.** Secure Checkout was not opened.
+Browser task 6. Both boards were uploaded again from the files after commit 63a44ff (no paste on the hand-fit top parts, XT30 +/- silk). Their placement was checked in the JLCPCB viewer, and they were saved to the cart. The old task 5 items were removed. **Nothing was paid.** Secure Checkout was not opened.
 
 ## Result
 

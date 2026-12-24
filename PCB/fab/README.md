@@ -1,6 +1,6 @@
 # Joltik V2 Rev 2.2 fabrication outputs (DRAFT export, not a production release)
 
-Re-exported 2026-12-24 from branch `rev2.2` with the round-1 non-firmware fixes (on top of 5c7d07d, not yet committed at export time): XT30 +/- silk, no top paste on the hand-soldered parts, documentation. Re-exported again the same day after a silkscreen cleanup (Joltik logo out from under SW1, reference labels next to their own parts): on both split boards only the two silkscreen layers differ from the cart upload, BOM/CPL and drill are identical. Nothing was ordered. Gerbers carry revision 2.2.
+Re-exported 2026-12-24 from branch `rev2.2` with the round-1 non-firmware fixes (on top of 00532f7, not yet committed at export time): XT30 +/- silk, no top paste on the hand-soldered parts, documentation. Re-exported again the same day after a silkscreen cleanup (Joltik logo out from under SW1, reference labels next to their own parts): on both split boards only the two silkscreen layers differ from the cart upload, BOM/CPL and drill are identical. Nothing was ordered. Gerbers carry revision 2.2.
 
 **Status: DRAFT.** The a6f86f4 fixes were re-verified (`../reports/review/2026-12-24-opus-reverify.md`); the round-1 fixes and these files have no independent review. No fabricator viewer or CAM check, no placement preview. Change record: `../reports/review/2026-12-24-r1-fab-fixes.md` (previous: `...rev22-xt30fix-export.md`).
 

@@ -1,6 +1,6 @@
 # JLCPCB cart, Rev 2.2 after silkscreen cleanup (task 7), 2026-12-24
 
-Both boards were uploaded again with the Gerbers from commit 7aa3fd6 and saved to the cart. The old items Y5 and Y6 were removed after both new items were saved. **Nothing was paid.** Secure Checkout was not opened.
+Both boards were uploaded again with the Gerbers from commit 70d0be3 and saved to the cart. The old items Y5 and Y6 were removed after both new items were saved. **Nothing was paid.** Secure Checkout was not opened.
 
 ## Result
 
@@ -28,7 +28,7 @@ Every price line and every shipping price is the same as in [task 6](JLCPCB_cart
 | `quote_split/TA6586/MiniSumo_TA6586_gerber_drill.zip` | `28f58fa106ad622c67906470b6f6892875456cf0c7d92958b15d93fd4914db8c` |
 | `quote_split/DRV8874/MiniSumo_DRV8874_gerber_drill.zip` | `2b756f19f310f520a824210c7e23a1fba525cbbeb901c957df87868ea9e681b2` |
 
-Local check against 299c432, the files used in task 6: outside the silkscreen layers, the text Gerber, drill, report and job files differ only in their creation dates. BOM and CPL did not change. The zip contents match the `gerber_drill/` folders.
+Local check against 63a44ff, the files used in task 6: outside the silkscreen layers, the text Gerber, drill, report and job files differ only in their creation dates. BOM and CPL did not change. The zip contents match the `gerber_drill/` folders.
 
 ## Silkscreen (JLCPCB Gerber Viewer, 2D)
 

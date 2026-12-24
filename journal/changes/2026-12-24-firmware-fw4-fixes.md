@@ -40,7 +40,7 @@ Round-4 reviews: [[../PCB/reports/review/2026-12-24-fw4-codex|Codex]], [[../PCB/
 - OLED: Arduino refreshes it only while waiting. Zephyr has an SSD1306 128x32 node on I2C1 and shows tactic and state while waiting (`CONFIG_JOLTIK_DISPLAY`).
 - Deliberate deviation from the reference module: no resume after a reset or brownout. Recorded in `pinout.md`, the Arduino header and the checklists.
 
-- Correction after `f26a0c6`: the two-frame programming rule is removed. The referee remote sends the programming frame exactly once per press, so that rule rejected it. One clean frame with an even command >= 4 programs; a noise frame on 0x0B that passes this filter can still reprogram the robot.
+- Correction after `6519724`: the two-frame programming rule is removed. The referee remote sends the programming frame exactly once per press, so that rule rejected it. One clean frame with an even command >= 4 programs; a noise frame on 0x0B that passes this filter can still reprogram the robot.
 
 ## Verification
 
