@@ -70,30 +70,30 @@ Regenerate (from `PCB/`, `pcb-env.sh` sourced): `tools/bin/kicad-python scripts/
 
 ## SHA-256
 
-    b268d6faeb1f2ed2940d5dedab94e85617ff98e136418af71b378b0d20be6044  MiniSumo_Rev22_quote_package.zip
-    f7d35013834df61881cbc31af75da8a83f7024a0c594f401cb549dd19defa05c  MiniSumo_panel_gerber_drill.zip
-    f7d35013834df61881cbc31af75da8a83f7024a0c594f401cb549dd19defa05c  quote/MiniSumo_panel_gerber_drill.zip
-    35dfefdc5d868857153577bbe53455c33c7d3c2bea483632ba5533dc686082e8  MiniSumo_TA6586_gerber_drill.zip
-    1e254d6457c2a0789b617eb9d2fbba8b3d96de2f75a8e4b83221643d0aa792db  MiniSumo_DRV8874_gerber_drill.zip
-    c0a4186b6f277c0643720704d9046dd1676afb3335aa7f5fb337bfc0992420b6  quote_split/MiniSumo_TA6586_quote.zip
-    6855dd8cda5cb766780062765d7e1d0b07b34cdc725651a8125b7ad468293b44  quote_split/MiniSumo_DRV8874_quote.zip
+    8d675246a60018c33fa39c2d5cb8bd849d669c79e537e0aa2333a9d7d40b2702  MiniSumo_Rev22_quote_package.zip
+    c395c10ea1f0857d0c3117ae2eb7bd9d0dde48f9a6354dc7b2499df569bb9d56  MiniSumo_panel_gerber_drill.zip
+    c395c10ea1f0857d0c3117ae2eb7bd9d0dde48f9a6354dc7b2499df569bb9d56  quote/MiniSumo_panel_gerber_drill.zip
+    28f58fa106ad622c67906470b6f6892875456cf0c7d92958b15d93fd4914db8c  MiniSumo_TA6586_gerber_drill.zip
+    2b756f19f310f520a824210c7e23a1fba525cbbeb901c957df87868ea9e681b2  MiniSumo_DRV8874_gerber_drill.zip
+    e35191e261cd524aea23abe0488e8aa8180cbcf54e3e1234f5bc5779d929dec3  quote_split/MiniSumo_TA6586_quote.zip
+    5a2c808bb54f80e6dbf5daa463bc6faf749191c1651920fae28f4142b9d66075  quote_split/MiniSumo_DRV8874_quote.zip
     f2aa56c52a462f2f237e1996bccd0f240d8ce757b8b9d47ce1ac160c5fa18e51  assembly/panel_JLCPCB_BOM_SMD.csv
     987434c60ab79f155a9a038b949d469226f6b1d8cf00f027ea62591cc530094f  assembly/panel_JLCPCB_CPL_SMD.csv
     35082817ef08945eabfd2c51bc9be12abcc67a30be961bc343814347fc005302  assembly/panel_handsolder_THT.csv
     ac5a89196968d1a35ada773464841ea416478c6117fb72ea61b5ccaf6cbe9b71  quote_split/TA6586/assembly/TA6586_JLCPCB_BOM_SMD.csv
     7dcc30c1b391508903394437ed1ef167f245b6e473ab43dd8419bd8028976e16  quote_split/TA6586/assembly/TA6586_JLCPCB_CPL_SMD.csv
     bddae748da80537fae5577487c995122f97505842784b0eb9b62b7855bc3445e  quote_split/TA6586/assembly/TA6586_handsolder_THT.csv
-    685091e279b932ec7f153fb7af4a37070d1dd61f0c351964e9e1026c7f392138  selfbuild/assembly_TA6586_bottom.pdf
+    1819902ad19897abd0d864318b7ac880ec8b0cf75b733c8d4a1632fdd4141af1  selfbuild/assembly_TA6586_bottom.pdf
     91cd12bbdea3d7a2ed307f9502d4f93255cc3f1a1ce7956ea2b8797f3dec60b1  selfbuild/checklist_TA6586.md
     4e3a746d450f10ee8e8bb9af49b2dfb90fafb3d002ea0fb0dc0355603bfd7238  quote_split/DRV8874/assembly/DRV8874_JLCPCB_BOM_SMD.csv
     b8d73e33ae7d53e8d289dabc301fb8e061643d554adf7167631549d9ae7c6b71  quote_split/DRV8874/assembly/DRV8874_JLCPCB_CPL_SMD.csv
     dc055acf13e9c8603fe82a589a061d47e48f7ad6d7b2159cde91799fad42bcc7  quote_split/DRV8874/assembly/DRV8874_handsolder_THT.csv
-    6ee950eadeb39db574cb940a141ada12dcc35c2b8fe7ae7f52a8d4564580cad4  selfbuild/assembly_DRV8874_bottom.pdf
+    424971335fd168db7cdfeb1ef6fb9e70f5166f48741103271c21a51e7f0419ae  selfbuild/assembly_DRV8874_bottom.pdf
     e9955cc9e92d27f9d7307f34820a8dc8294db0ad21bb72c69ab1d8a6fb98dcd3  selfbuild/checklist_DRV8874.md
     b43c737b08ddb36ae00f4c003888fc16ef6c5d3e11bac768e197cb6baaf11fbb  selfbuild/purchase_rev22.csv
-    689e224239044483956b6a4975f13bf6348206e2d2255be74933ed00bc085bfc  ../panel/MiniSumo_panel.kicad_pcb
+    9be107eea0d24f3faf00cbd1e83f462e6e450206eb72c1113a15e73d84c56bf1  ../panel/MiniSumo_panel.kicad_pcb
     3a33782c762b2a74f76d53520dd2a86bd497f67ee74a968e04e7493d8f7fe5a1  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb
-    fcd9dbb5f8bebb247170b66daa2fd3c997b2926dd8c3c1c5f383f2dab9e70aa7  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+    bd55b5a53a692095596bacf156fcff2ded925e77ea51842029e3cfdb15ec8d1d  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
 
 
 ---
