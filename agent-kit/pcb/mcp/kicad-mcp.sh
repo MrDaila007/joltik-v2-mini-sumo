@@ -1,0 +1,1 @@
+../../../PCB/scripts/kicad-mcp.sh

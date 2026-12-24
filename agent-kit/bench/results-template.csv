@@ -1,0 +1,2 @@
+date,task_id,stack,variant,run,passed,checks_passed,checks_total,wall_min,tool_calls,tokens_total,cost_usd,human_interventions,notes
+2026-12-24,CAD-01,claude-opus+solidcraft-mcp,skills-on,1,0,0,0,,,,,,example row - replace
