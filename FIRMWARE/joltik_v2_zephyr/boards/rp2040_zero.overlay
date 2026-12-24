@@ -2,20 +2,22 @@
  * Joltik V2 Mini Sumo Robot - Devicetree overlay for Waveshare RP2040-Zero
  *
  * Pin mapping:
+ *   Start input:    GPIO4  (KEY3 / start module, polarity in Kconfig)
  *   Motor L speed: GPIO5  (PWM slice 2 ch B, pwm channel 5)
  *   Motor L dir:   GPIO6  (GPIO)
  *   Motor R dir:   GPIO7  (GPIO)
  *   Motor R speed: GPIO8  (PWM slice 4 ch A, pwm channel 8)
  *   Servo:         GPIO9  (PWM slice 4 ch B, pwm channel 9)
- *   Sensor L:      GPIO10 (opponent, active-low)
- *   Sensor R:      GPIO11 (opponent, active-low)
- *   Sensor FL:     GPIO12 (opponent, active-low)
- *   Sensor FR:     GPIO13 (opponent, active-low)
+ *   Sensor FR:     GPIO10 (opponent, active-low)
+ *   Sensor FL:     GPIO11 (opponent, active-low)
+ *   Sensor R:      GPIO12 (opponent, active-low)
+ *   Sensor L:      GPIO13 (opponent, active-low)
  *   IR receiver:   GPIO14 (RC5 protocol)
- *   Button:        GPIO15 (active-high)
+ *   Button:        GPIO15 (active-low)
  *   WS2812 LED:    GPIO16 (already in base DTS)
  *   Line R (ADC):  GPIO28 (ADC ch2)
  *   Line L (ADC):  GPIO29 (ADC ch3)
+ *   Motor enable:  GPIO27 (high = drivers enabled)
  *
  * Note: GPIO8 (motor R) and GPIO9 (servo) share PWM slice 4.
  *       Both run at 50Hz (servo frequency). Motor audible hum is acceptable.
@@ -36,7 +38,7 @@
 		debounce-interval-ms = <50>;
 
 		user_button: button_0 {
-			gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+			gpios = <&gpio0 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 			zephyr,code = <INPUT_KEY_ENTER>;
 			label = "User button";
 		};
@@ -72,12 +74,16 @@
 		/* Motor direction GPIOs */
 		motor-left-dir-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
 		motor-right-dir-gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+		motor-en-gpios = <&gpio0 27 GPIO_ACTIVE_HIGH>;
+
+		/* Start input, raw level: polarity is CONFIG_JOLTIK_START_ACTIVE_LOW */
+		start-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 
 		/* Opponent sensors (active-low: LOW = detected) */
-		sensor-fl-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
-		sensor-fr-gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
-		sensor-l-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
-		sensor-r-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		sensor-fl-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		sensor-fr-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
+		sensor-l-gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+		sensor-r-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
 
 		/* IR receiver */
 		ir-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
@@ -85,6 +91,22 @@
 		/* Line sensors (ADC channels) */
 		io-channels = <&adc 2>, <&adc 3>;
 		io-channel-names = "line_right", "line_left";
+	};
+};
+
+/* Board default spi0 pins are GPIO3/4/6 (SCL, START, motor dir) */
+&spi0 {
+	status = "disabled";
+};
+
+/* Board I2C (OLED, INA237) is on GPIO2/3 */
+&i2c1_default {
+	group1 {
+		pinmux = <I2C1_SDA_P2>;
+	};
+
+	group2 {
+		pinmux = <I2C1_SCL_P3>;
 	};
 };
 

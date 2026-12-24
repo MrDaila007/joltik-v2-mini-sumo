@@ -19,6 +19,11 @@ static const struct gpio_dt_spec sen_l =
 static const struct gpio_dt_spec sen_r =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, sensor_r_gpios);
 
+/* GP4 START net: KEY3 / start module */
+static const struct gpio_dt_spec start_in =
+	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, start_gpios);
+static bool start_was_active;
+
 /* GP9 front-centre sensor; devicetree and Kconfig must agree */
 BUILD_ASSERT(DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, sensor_c_gpios) ==
 	     IS_ENABLED(CONFIG_JOLTIK_GP9_CENTRE_SENSOR) &&
@@ -74,6 +79,16 @@ int sensors_init(void)
 		return ret;
 	}
 #endif
+
+	if (!gpio_is_ready_dt(&start_in)) {
+		LOG_ERR("Start GPIO not ready");
+		return -ENODEV;
+	}
+	ret = gpio_pin_configure_dt(&start_in, GPIO_INPUT |
+		(IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? GPIO_PULL_UP : 0));
+	if (ret < 0) {
+		return ret;
+	}
 
 	/* ADC setup */
 	if (!adc_is_ready_dt(&line_right_adc) ||
@@ -138,6 +153,27 @@ bool opponent_detected(void)
 {
 	return sensor_fl() || sensor_fr() || sensor_c() || sensor_l() ||
 	       sensor_r();
+}
+
+static bool start_active(void)
+{
+	int level = gpio_pin_get_dt(&start_in);
+
+	return level == (IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? 0 : 1);
+}
+
+void start_arm(void)
+{
+	start_was_active = start_active();
+}
+
+bool start_triggered(void)
+{
+	bool now = start_active();
+	bool edge = now && !start_was_active;
+
+	start_was_active = now;
+	return edge;
 }
 
 /* Line sensors: read ADC value */

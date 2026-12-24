@@ -14,6 +14,14 @@ config JOLTIK_IR_REMOTE
 	help
 	  Enable RC5 infrared remote control for tactic selection and start/stop.
 
+config JOLTIK_START_ACTIVE_LOW
+	bool "Start input (GP4) is active-low"
+	default y
+	help
+	  y: onboard KEY3 pulls START to GND. A standard active-high start
+	  module needs n; KEY3 must then not be pressed while the module
+	  drives the line high.
+
 choice JOLTIK_GP9
 	prompt "GP9 function"
 	default JOLTIK_GP9_SERVO

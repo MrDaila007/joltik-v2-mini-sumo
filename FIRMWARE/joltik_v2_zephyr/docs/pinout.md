@@ -6,21 +6,27 @@ RP2040-Zero pinout for the Joltik V2 sumo board. Defined in `boards/rp2040_zero.
 
 | Function | GPIO | Type | Notes |
 |---|---|---|---|
+| Start (KEY3 / start module) | 4 | Input, active-low by default | `CONFIG_JOLTIK_START_ACTIVE_LOW`; see below |
 | Motor L speed | 5 | PWM (slice 2B) | 50 Hz, duty 0-100% |
 | Motor L direction | 6 | Output | 0 = forward, 1 = reverse |
 | Motor R direction | 7 | Output | 0 = forward, 1 = reverse |
 | Motor R speed | 8 | PWM (slice 4A) | 50 Hz, duty 0-100% |
 | Servo (default) | 9 | PWM (slice 4B) | 50 Hz, 500-2500 us pulse; R16 not fitted |
 | Opponent front-centre (`GP9=sensor`) | 9 | Input, active-low | R16 fitted; see below |
-| Opponent side-left | 10 | Input, active-low | IR distance sensor |
-| Opponent side-right | 11 | Input, active-low | IR distance sensor |
-| Opponent front-left | 12 | Input, active-low | IR distance sensor |
-| Opponent front-right | 13 | Input, active-low | IR distance sensor |
+| Opponent front-right | 10 | Input, active-low | IR distance sensor |
+| Opponent front-left | 11 | Input, active-low | IR distance sensor |
+| Opponent side-right | 12 | Input, active-low | IR distance sensor |
+| Opponent side-left | 13 | Input, active-low | IR distance sensor |
 | IR receiver | 14 | Input, active-low | RC5 protocol |
-| Button | 15 | Input, active-high | 50ms debounce |
+| Button | 15 | Input, active-low (pull-up, KEY1 to GND) | 50ms debounce |
 | WS2812 LED | 16 | LED strip (PIO) | Single RGB pixel |
+| Motor enable | 27 | Output | High = drivers enabled; low at boot and when stopped |
 | Line sensor right | 28 (A2) | ADC channel 2 | 12-bit, 0-4095 |
 | Line sensor left | 29 (A3) | ADC channel 3 | 12-bit, 0-4095 |
+
+## Start Input
+
+GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a button click or the IR power command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. A standard active-high start module needs `CONFIG_JOLTIK_START_ACTIVE_LOW=n`; do not press KEY3 while the module drives the line high. The module going inactive does not stop the robot.
 
 ## PWM Notes
 

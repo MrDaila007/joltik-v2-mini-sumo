@@ -191,3 +191,35 @@ ZTEST(sensors, test_line_read_values)
 	zassert_equal(right, 1234, "Right ADC should read 1234, got %d", right);
 	zassert_equal(left, 4000, "Left ADC should read 4000, got %d", left);
 }
+
+/* Board nets: GP10 = FR, GP11 = FL, GP12 = R, GP13 = L */
+ZTEST(sensors, test_pin_mapping)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+	bool (*const read[])(void) = {sensor_fr, sensor_fl, sensor_r, sensor_l};
+
+	for (int i = 0; i < 4; i++) {
+		gpio_emul_input_set(gpio, 10 + i, 0);
+		for (int j = 0; j < 4; j++) {
+			zassert_equal(read[j](), i == j, "GP%d, sensor %d", 10 + i, j);
+		}
+		gpio_emul_input_set(gpio, 10 + i, 1);
+	}
+}
+
+/* GP4: only an idle -> active edge starts; polarity follows Kconfig */
+ZTEST(sensors, test_start_input)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+	int active = IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? 0 : 1;
+
+	gpio_emul_input_set(gpio, 4, active);
+	start_arm();
+	zassert_false(start_triggered(), "already active at arm must not start");
+
+	gpio_emul_input_set(gpio, 4, !active);
+	zassert_false(start_triggered());
+	gpio_emul_input_set(gpio, 4, active);
+	zassert_true(start_triggered());
+	zassert_false(start_triggered(), "one start per edge");
+}

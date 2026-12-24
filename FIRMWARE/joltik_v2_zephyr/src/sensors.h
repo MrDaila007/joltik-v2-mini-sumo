@@ -15,6 +15,10 @@ bool sensor_c(void); /* false in GP9 servo mode */
 bool sensor_front(void);
 bool opponent_detected(void);
 
+/* GP4 start input: edge only, a level already active at start_arm() is ignored */
+void start_arm(void);
+bool start_triggered(void);
+
 /* Line sensors (12-bit ADC) */
 int line_read_left(void);
 int line_read_right(void);

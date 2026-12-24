@@ -132,3 +132,26 @@ ZTEST(motors, test_drive_full_scale)
 	drive(-255, -255);
 	assert_speeds(-255, -255);
 }
+
+/* MOTOR_EN: low after init, high only with both motors stopped, low on disable */
+ZTEST(motors, test_motor_enable)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+
+	zassert_ok(motors_init());
+	zassert_equal(gpio_emul_output_get(gpio, 27), 0, "low after init");
+	drive(100, 100);
+	zassert_equal(gpio_emul_output_get(gpio, 27), 0, "drive() must not enable");
+
+	motors_enable(true);
+	zassert_equal(gpio_emul_output_get(gpio, 27), 1);
+	assert_speeds(0, 0);
+
+	drive(100, 100);
+	motors_stop();
+	zassert_equal(gpio_emul_output_get(gpio, 27), 1, "stop keeps drivers on");
+
+	motors_enable(false);
+	zassert_equal(gpio_emul_output_get(gpio, 27), 0);
+	assert_speeds(0, 0);
+}

@@ -19,7 +19,10 @@
 //#define GP9_CENTRE_SENSOR
 
 #ifdef USE_DISPLAY
+  // Board I2C (GP2/GP3) is I2C1 = Wire1; GyverOLED hardcodes Wire (I2C0, GP4/GP5 = START and left motor).
+  #define Wire Wire1
   #include <GyverOLED.h>
+  #undef Wire
   GyverOLED<SSD1306_128x32, OLED_BUFFER> oled;
 #endif
 
@@ -29,12 +32,19 @@
 #define AIN_2 6
 #define BIN_1 7
 #define BIN_2 8
+#define MOTOR_EN 27 // high = drivers enabled (TA6586 buffer / DRV8874 nSLEEP)
+
+// Start input (START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3).
+// 1 = onboard KEY3 (active-low). A standard active-high start module needs 0,
+// and KEY3 must then not be pressed while the module drives the line high.
+#define START_PIN 4
+#define START_ACTIVE_LOW 1
 
 // Opponent Sensors (digital, active-low)
-#define SEN_FR 13   // Front right
-#define SEN_FL 12   // Front left
-#define SEN_R  11   // Side right
-#define SEN_L  10   // Side left
+#define SEN_FR 10   // Front right
+#define SEN_FL 11   // Front left
+#define SEN_R  12   // Side right
+#define SEN_L  13   // Side left
 
 // Line / Edge Sensors (analog)
 #define SEN_Line_R A2
@@ -80,7 +90,9 @@ Servo plow;
 // ==================== Global State ====================
 uint8_t searchDir = LEFT;
 int count = 0;
-bool running = false;
+volatile bool running = false;  // shared with core 1 (IR)
+volatile bool irStart = false;  // IR start request, consumed by the wait loops
+bool startWasActive = false;
 uint8_t currentTactic = 0;
 const uint8_t TACTIC_COUNT = 4;
 String lastIRCommand = "None";
@@ -155,6 +167,38 @@ void drive(int left, int right) {
     digitalWrite(BIN_1, HIGH);
     analogWrite(BIN_2, 255 - abs(right));
   }
+}
+
+// Enable only with both motors commanded to stop, and not after an IR stop.
+void motorsEnable() {
+  drive(0, 0);
+  if (running) {
+    digitalWrite(MOTOR_EN, HIGH);
+    delay(2);  // DRV8874 nSLEEP wake-up (1 ms)
+  }
+}
+
+void motorsDisable() {
+  digitalWrite(MOTOR_EN, LOW);
+  drive(0, 0);
+}
+
+// ==================== Start Input ====================
+bool startActive() {
+  return digitalRead(START_PIN) == (START_ACTIVE_LOW ? LOW : HIGH);
+}
+
+// Call on entering a wait loop: a level that is already active does not start.
+void armStart() {
+  irStart = false;
+  startWasActive = startActive();
+}
+
+bool startRequested() {
+  bool now = startActive();
+  bool edge = now && !startWasActive;
+  startWasActive = now;
+  return edge || irStart;
 }
 
 // ==================== LED Helpers ====================
@@ -366,18 +410,18 @@ void tactics(uint8_t mode) {
 // ==================== Stop (blink LED) ====================
 void stopRobot() {
   running = false;
-  drive(0, 0);
+  motorsDisable();
   count = 0;
+  armStart();
 #ifdef DEBUG_ENABLE
   Serial.println("STOPPED");
 #endif
 
   // Blink white/off to indicate stopped state
-  while (!running) {
+  while (true) {
     butt1.tick();
-    if (butt1.isSingle()) {
-      running = true;
-      return;
+    if (butt1.isSingle() || startRequested()) {
+      break;
     }
     if (butt1.isDouble()) {
       currentTactic = (currentTactic + 1) % TACTIC_COUNT;
@@ -394,11 +438,13 @@ void stopRobot() {
       }
     }
 
-    setLED(COLOR_WHITE);
-    delay(500);
-    setLED(COLOR_OFF);
-    delay(500);
+    // Non-blocking blink: the button and start input need frequent polling
+    setLED((millis() / 500) % 2 ? COLOR_OFF : COLOR_WHITE);
+    delay(10);
   }
+
+  running = true;
+  motorsEnable();
 }
 
 // ==================== IR Remote (Core 1) ====================
@@ -425,13 +471,21 @@ void processIR() {
         setLED(COLOR_ORANGE);
         delay(100);
         break;
-      case 12: // Power/Start-Stop toggle
+      case 12: { // Power/Start-Stop toggle
+        // A held key repeats every 114 ms: act on the first frame only
+        static uint32_t lastPower = 0;
+        bool repeat = millis() - lastPower < 500;
+        lastPower = millis();
+        if (repeat) break;
         if (running) {
-          stopRobot();
+          // Cut the drivers now; core 0 then enters stopRobot()
+          running = false;
+          digitalWrite(MOTOR_EN, LOW);
         } else {
-          running = true;
+          irStart = true;
         }
         break;
+      }
     }
   }
 }
@@ -485,6 +539,10 @@ void drawSensorRect(int x, int y, bool filled) {
 
 // ==================== Setup ====================
 void setup() {
+  // Motors stay disabled until the start signal
+  digitalWrite(MOTOR_EN, LOW);
+  pinMode(MOTOR_EN, OUTPUT);
+
 #ifdef DEBUG_ENABLE
   Serial.begin(115200);
 #endif
@@ -500,6 +558,8 @@ void setup() {
   pinMode(SEN_FL, INPUT);
   pinMode(SEN_R, INPUT);
   pinMode(SEN_L, INPUT);
+
+  pinMode(START_PIN, START_ACTIVE_LOW ? INPUT_PULLUP : INPUT);
 
   // Button setup
   butt1.setDebounce(50);
@@ -523,6 +583,8 @@ void setup() {
 
   // OLED
 #ifdef USE_DISPLAY
+  Wire1.setSDA(2);
+  Wire1.setSCL(3);
   oled.init();
   oled.clear();
   oled.setScale(1);
@@ -534,20 +596,19 @@ void setup() {
   // Stop motors
   drive(0, 0);
 
-  // ---- Wait for start (button press) ----
+  // ---- Wait for start (button, IR or start input) ----
   setLED(COLOR_WHITE);
 
 #ifdef DEBUG_ENABLE
   Serial.println("Waiting for start...");
 #endif
 
-  bool started = false;
-  while (!started) {
+  armStart();
+  while (true) {
     butt1.tick();
 
-    // Single click to start
-    if (butt1.isSingle()) {
-      started = true;
+    // Single click, IR power command or start input
+    if (butt1.isSingle() || startRequested()) {
       break;
     }
 
@@ -615,6 +676,7 @@ void setup() {
     delay(1000);
   }
   setLED(COLOR_GREEN);
+  motorsEnable();
 
 #ifdef USE_DISPLAY
   oled.clear();
@@ -632,8 +694,8 @@ void setup() {
 void loop() {
   butt1.tick();
 
-  // Button press stops the robot
-  if (butt1.isSingle()) {
+  // Button press or IR command stops the robot
+  if (butt1.isSingle() || !running) {
     stopRobot();
     // When stopRobot returns, we were restarted
     tactics(currentTactic);

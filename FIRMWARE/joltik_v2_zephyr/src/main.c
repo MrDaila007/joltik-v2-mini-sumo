@@ -60,14 +60,23 @@ static void ir_thread_entry(void *p1, void *p2, void *p3)
 			k_msleep(100);
 			break;
 
-		case RC5_CMD_POWER:
+		case RC5_CMD_POWER: {
+			/* A held key repeats every 114 ms: act on the first frame only */
+			static int64_t last_power;
+			bool repeat = k_uptime_get() - last_power < 500;
+
+			last_power = k_uptime_get();
+			if (repeat) {
+				break;
+			}
 			if (atomic_get(&running)) {
 				atomic_set(&running, 0);
-				motors_stop();
+				motors_enable(false);
 			} else {
 				k_event_post(&start_event, EVENT_START);
 			}
 			break;
+		}
 		}
 	}
 }
@@ -79,9 +88,13 @@ K_THREAD_DEFINE(ir_tid, IR_STACK_SIZE, ir_thread_entry,
 static void stop_robot(void)
 {
 	atomic_set(&running, 0);
-	motors_stop();
+	motors_enable(false);
 	combat_reset_count();
 	LOG_INF("STOPPED");
+
+	/* Drop requests from before the stop */
+	k_event_clear(&start_event, EVENT_START);
+	start_arm();
 
 	/* Blink white, wait for restart */
 	while (!atomic_get(&running)) {
@@ -105,19 +118,40 @@ static void stop_robot(void)
 			continue;
 		}
 
-		/* Check for IR-triggered start */
-		if (k_event_wait(&start_event, EVENT_START, false, K_NO_WAIT)) {
+		/* Check for IR or start-input start */
+		if (start_triggered() ||
+		    k_event_wait(&start_event, EVENT_START, false, K_NO_WAIT)) {
 			k_event_clear(&start_event, EVENT_START);
 			break;
 		}
 
-		led_set_state(STATE_WAITING);
-		k_msleep(500);
-		led_off();
-		k_msleep(500);
+		/* Non-blocking blink: the start input needs frequent polling */
+		if ((k_uptime_get() / 500) % 2) {
+			led_off();
+		} else {
+			led_set_state(STATE_WAITING);
+		}
+		k_msleep(20);
 	}
 
 	atomic_set(&running, 1);
+}
+
+/* 5-second countdown, then enable the drivers unless stopped meanwhile */
+static void countdown(void)
+{
+	for (int i = 5; i > 0; i--) {
+		LOG_INF("Countdown: %d", i);
+		if (i % 2) {
+			led_set_state(STATE_COUNTDOWN);
+		} else {
+			led_off();
+		}
+		k_msleep(1000);
+	}
+	if (atomic_get(&running)) {
+		motors_enable(true);
+	}
 }
 
 /* ==================== Main ==================== */
@@ -168,12 +202,12 @@ int main(void)
 	/* Apply loaded settings */
 	atomic_set(&current_tactic, g_settings.current_tactic);
 
-	motors_stop();
 	led_set_state(STATE_WAITING);
 
 	LOG_INF("Waiting for start...");
 
-	/* ---- Wait for start (button or IR) ---- */
+	/* ---- Wait for start (button, IR or start input) ---- */
+	start_arm();
 	bool started = false;
 	while (!started) {
 		enum button_event evt = button_poll();
@@ -198,8 +232,9 @@ int main(void)
 			continue;
 		}
 
-		/* Check for IR-triggered start */
-		if (k_event_wait(&start_event, EVENT_START, false, K_NO_WAIT)) {
+		/* Check for IR or start-input start */
+		if (start_triggered() ||
+		    k_event_wait(&start_event, EVENT_START, false, K_NO_WAIT)) {
 			k_event_clear(&start_event, EVENT_START);
 			started = true;
 			break;
@@ -210,17 +245,7 @@ int main(void)
 
 	/* ---- 5-second countdown ---- */
 	atomic_set(&running, 1);
-	led_set_state(STATE_COUNTDOWN);
-
-	for (int i = 5; i > 0; i--) {
-		LOG_INF("Countdown: %d", i);
-		if (i % 2) {
-			led_set_state(STATE_COUNTDOWN);
-		} else {
-			led_off();
-		}
-		k_msleep(1000);
-	}
+	countdown();
 	led_set_state(STATE_SEARCHING);
 
 	/* Execute selected tactic start routine */
@@ -237,16 +262,7 @@ int main(void)
 			stop_robot();
 			/* Restart with tactics */
 			tactic = atomic_get(&current_tactic);
-			/* 5-second countdown before restart */
-			for (int i = 5; i > 0; i--) {
-				LOG_INF("Countdown: %d", i);
-				if (i % 2) {
-					led_set_state(STATE_COUNTDOWN);
-				} else {
-					led_off();
-				}
-				k_msleep(1000);
-			}
+			countdown();
 			tactics_execute(tactic);
 			continue;
 		}
@@ -255,15 +271,7 @@ int main(void)
 		if (!atomic_get(&running)) {
 			stop_robot();
 			tactic = atomic_get(&current_tactic);
-			for (int i = 5; i > 0; i--) {
-				LOG_INF("Countdown: %d", i);
-				if (i % 2) {
-					led_set_state(STATE_COUNTDOWN);
-				} else {
-					led_off();
-				}
-				k_msleep(1000);
-			}
+			countdown();
 			tactics_execute(tactic);
 			continue;
 		}

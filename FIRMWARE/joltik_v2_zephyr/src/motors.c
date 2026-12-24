@@ -18,10 +18,25 @@ static const struct gpio_dt_spec motor_left_dir =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, motor_left_dir_gpios);
 static const struct gpio_dt_spec motor_right_dir =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, motor_right_dir_gpios);
+/* High = drivers enabled (TA6586 buffer / DRV8874 nSLEEP) */
+static const struct gpio_dt_spec motor_en =
+	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, motor_en_gpios);
+static bool ready;
 
 int motors_init(void)
 {
 	int ret;
+
+	/* First of all: keep the drivers disabled */
+	if (!gpio_is_ready_dt(&motor_en)) {
+		LOG_ERR("Motor enable GPIO not ready");
+		return -ENODEV;
+	}
+	ret = gpio_pin_configure_dt(&motor_en, GPIO_OUTPUT_INACTIVE);
+	if (ret < 0) {
+		return ret;
+	}
+	ready = false;
 
 	if (!pwm_is_ready_dt(&motor_left_pwm) ||
 	    !pwm_is_ready_dt(&motor_right_pwm)) {
@@ -46,6 +61,7 @@ int motors_init(void)
 	}
 
 	motors_stop();
+	ready = true;
 	LOG_INF("Motors initialized");
 	return 0;
 }
@@ -73,6 +89,18 @@ void drive(int left, int right)
 	/* Right motor: direction + PWM duty */
 	gpio_pin_set_dt(&motor_right_dir, right < 0 ? 1 : 0);
 	pwm_set_pulse_dt(&motor_right_pwm, motor_pulse(&motor_right_pwm, right));
+}
+
+void motors_enable(bool on)
+{
+	if (!on) {
+		gpio_pin_set_dt(&motor_en, 0);
+		motors_stop();
+	} else if (ready) {
+		motors_stop();
+		gpio_pin_set_dt(&motor_en, 1);
+		k_msleep(2); /* DRV8874 nSLEEP wake-up (1 ms) */
+	}
 }
 
 void motors_stop(void)

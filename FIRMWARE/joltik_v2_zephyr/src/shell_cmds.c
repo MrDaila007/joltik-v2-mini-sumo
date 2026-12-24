@@ -32,6 +32,7 @@ static int cmd_motor_drive(const struct shell *sh, size_t argc, char **argv)
 	}
 	int left = atoi(argv[1]);
 	int right = atoi(argv[2]);
+	motors_enable(true);
 	drive(left, right);
 	shell_print(sh, "Driving: left=%d right=%d", left, right);
 	return 0;
@@ -39,7 +40,7 @@ static int cmd_motor_drive(const struct shell *sh, size_t argc, char **argv)
 
 static int cmd_motor_stop(const struct shell *sh, size_t argc, char **argv)
 {
-	motors_stop();
+	motors_enable(false);
 	shell_print(sh, "Motors stopped");
 	return 0;
 }

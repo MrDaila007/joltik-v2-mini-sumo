@@ -45,7 +45,7 @@
 		debounce-interval-ms = <50>;
 
 		user_button: button_0 {
-			gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+			gpios = <&gpio0 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 			zephyr,code = <INPUT_KEY_ENTER>;
 			label = "User button";
 		};
@@ -70,12 +70,16 @@
 		/* Motor direction GPIOs */
 		motor-left-dir-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
 		motor-right-dir-gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+		motor-en-gpios = <&gpio0 27 GPIO_ACTIVE_HIGH>;
+
+		/* Start input, raw level: polarity is CONFIG_JOLTIK_START_ACTIVE_LOW */
+		start-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 
 		/* Opponent sensors (active-low) */
-		sensor-fl-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
-		sensor-fr-gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
-		sensor-l-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
-		sensor-r-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		sensor-fl-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		sensor-fr-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
+		sensor-l-gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+		sensor-r-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
 
 		/* IR receiver */
 		ir-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
