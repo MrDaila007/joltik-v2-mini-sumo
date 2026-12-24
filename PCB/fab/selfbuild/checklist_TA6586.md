@@ -96,6 +96,8 @@ Look for solder bridges, then check with a multimeter. Capacitors may make it be
 | R9 | 4.7k | R_0603_1608Metric | C23162 |
 | R10 | 4.7k | R_0603_1608Metric | C23162 |
 
+R9/R10 (4.7k I2C pull-ups) stay unfitted: the OLED module supplies the pull-ups. Without the OLED, fit R9/R10, or the INA237 on the same bus will not answer.
+
 ## Unclassified - check
 
 None.

@@ -11,8 +11,8 @@ Decision 2026-12-22: option (b) of `order_recipe_JLCPCB.md`, two separate Single
 Do NOT upload the panel file as Single PCB (two designs, JLCPCB charges extra or holds the order).
 
 ## LCSC cart
-`purchase_LCSC.csv`, column Order_2TA_2DRV (2 x TA6586 + 2 x DRV8874). Without the DRV8874PWPR line (0 stock); with the DRV8876PWPR + 1.2k lines instead.
+`purchase_LCSC.csv`, column Order_2TA_2DRV (2 x TA6586 + 2 x DRV8874). Without the DRV8874PWPR line (0 stock); DRV8874PWPR 5-6 pcs bought separately from an official distributor (owner decision 2026-12-24); DRV8876 + 1.2k only as a fallback.
 Not from LCSC: TA6586 driver C128851 (0 stock, buy elsewhere or reuse), OLED, HC-06, motor wires, XT30 on the battery side.
 
-## DRV8876 build note (DRV8874 board)
+## DRV8876 fallback note (DRV8874 board, only if DRV8874PWPR cannot be bought)
 U6/U7 = DRV8876PWPR, R18/R19 = 1.2k (C22765, not 2.2k): ITRIP about 1.25 A. Higher Rds(on) (700 vs 200 mOhm); at 1.5 A (1.0k) the thermal model reaches shutdown after about 40-85 s of stall, at 1.25 A it stays below 140 C for 3 min (calculated, PCB/reports/review/2026-12-24-drv-thermal-experiment.md). When DRV8874PWPR is back, swap U6/U7 and return R18/R19 to 2.2k. Details: `DRV8874_sourcing.md`.

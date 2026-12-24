@@ -190,6 +190,8 @@ def build(board):
     lines += [f"## {S_THT}", "", *part_table(sec[S_THT], hand), ""]
     lines += [f"## {S_TOP}", "", *smd_table(sec[S_TOP]), ""]
     lines += [f"## {S_DNP}", "", *dnp_table(sec[S_DNP]), ""]
+    lines += ["R9/R10 (4.7k I2C pull-ups) stay unfitted: the OLED module supplies the pull-ups. "
+              "Without the OLED, fit R9/R10, or the INA237 on the same bus will not answer.", ""]
     lines += [f"## {S_UNCL}", ""]
     lines += part_table(sec[S_UNCL], hand, extra_cols=True) if sec[S_UNCL] else ["None.", ""]
     lines += [""] if sec[S_UNCL] else []
