@@ -1,6 +1,6 @@
 # Joltik V2 Rev 2.2 fabrication outputs (DRAFT export, not a production release)
 
-Re-exported 2026-12-24 from branch `rev2.2` with the round-1 non-firmware fixes (on top of 5c7d07d, not yet committed at export time): XT30 +/- silk, no top paste on the hand-soldered parts, documentation. Nothing was ordered. Gerbers carry revision 2.2.
+Re-exported 2026-12-24 from branch `rev2.2` with the round-1 non-firmware fixes (on top of 5c7d07d, not yet committed at export time): XT30 +/- silk, no top paste on the hand-soldered parts, documentation. Re-exported again the same day after the Joltik logo was moved out from under SW1: on both split boards only the top silkscreen differs from the previous export (object-by-object Gerber comparison), BOM/CPL and drill are identical. Nothing was ordered. Gerbers carry revision 2.2.
 
 **Status: DRAFT.** The a6f86f4 fixes were re-verified (`../reports/review/2026-12-24-opus-reverify.md`); the round-1 fixes and these files have no independent review. No fabricator viewer or CAM check, no placement preview. Change record: `../reports/review/2026-12-24-r1-fab-fixes.md` (previous: `...rev22-xt30fix-export.md`).
 
@@ -37,9 +37,9 @@ Extended: C54620127 (L1), C728306 (R4), C7394021 (74LVC1G17), C128416 (TS5A3167)
 
 | Board | Errors | Unconnected | Parity | Warnings |
 | --- | ---: | ---: | ---: | --- |
-| panel | 0 | 0 | n/a | 84: 44 lib_footprint_issues, 6 lib_footprint_mismatch, 24 silk_over_copper, 10 silk_overlap |
-| TA6586 | 0 | 0 | 0 | 25: 11 lib_footprint_mismatch, 9 silk_over_copper, 5 silk_overlap |
-| DRV8874 | 0 | 0 | 0 | 25: 13 lib_footprint_mismatch, 9 silk_over_copper, 3 silk_overlap |
+| panel | 0 | 0 | n/a | 68: 44 lib_footprint_issues, 6 lib_footprint_mismatch, 16 silk_over_copper, 2 silk_overlap |
+| TA6586 | 0 | 0 | 0 | 18: 11 lib_footprint_mismatch, 5 silk_over_copper, 2 silk_overlap |
+| DRV8874 | 0 | 0 | 0 | 18: 13 lib_footprint_mismatch, 5 silk_over_copper |
 
 The extra mismatches (C11, C13; DRV8874 also U6, U7) are the intentionally removed F.Paste openings: do not run "update footprints from library" on them. `check_assembly.py` passes. ERC not rerun here (0 in the 2026-12-24 re-verification; schematics unchanged).
 
@@ -70,13 +70,13 @@ Regenerate (from `PCB/`, `pcb-env.sh` sourced): `tools/bin/kicad-python scripts/
 
 ## SHA-256
 
-    fcd516801af01f498fc6cc86be50406fc992264ef4d77ba1061e45875024c84c  MiniSumo_Rev22_quote_package.zip
-    16b4f93d63fcf93f93d1d417600c6a5d4392ecfd036f300c44814e4117356976  MiniSumo_panel_gerber_drill.zip
-    16b4f93d63fcf93f93d1d417600c6a5d4392ecfd036f300c44814e4117356976  quote/MiniSumo_panel_gerber_drill.zip
-    92f51d8644fdf5a0ad4ff901ca29d834e055973e940d8654b863e2563fe04324  MiniSumo_TA6586_gerber_drill.zip
-    c1fc7be513ba0d03ead41c596f78361f83f8498fe6d1c3c2be9f437e6d7d44c1  MiniSumo_DRV8874_gerber_drill.zip
-    88250ea7cc22204fb00bb4aafff241228519f79f97b36f6501a7de8dd288fc02  quote_split/MiniSumo_TA6586_quote.zip
-    338a6f866495d70213eb587e4951fe05d62983951f10710d6a91492cceb93f92  quote_split/MiniSumo_DRV8874_quote.zip
+    c9d36796b19974a726e7aec21e76cb73e3840b35f610dee6006fd76016ba3d79  MiniSumo_Rev22_quote_package.zip
+    e6a0e03f575909bbd314048d9dac77468ca76f57ac5880aba86bb47fee29b096  MiniSumo_panel_gerber_drill.zip
+    e6a0e03f575909bbd314048d9dac77468ca76f57ac5880aba86bb47fee29b096  quote/MiniSumo_panel_gerber_drill.zip
+    a1eb973a615839202a561ad5fc995cd0454471d15eb372c3e22b606cf6a7c7c3  MiniSumo_TA6586_gerber_drill.zip
+    df87922f389e2b55278033be250a9382f3901a5d0098563665be82cd91c6db15  MiniSumo_DRV8874_gerber_drill.zip
+    d9e174fc54f7a9611bb13c9fcff949d1becba01ebbd1b3fe629c8e5b2860a2b1  quote_split/MiniSumo_TA6586_quote.zip
+    bc47a8bad5dd015a60002b2da982427b5e7f2c1abcc582aca9e78b00471f3d1e  quote_split/MiniSumo_DRV8874_quote.zip
     f2aa56c52a462f2f237e1996bccd0f240d8ce757b8b9d47ce1ac160c5fa18e51  assembly/panel_JLCPCB_BOM_SMD.csv
     987434c60ab79f155a9a038b949d469226f6b1d8cf00f027ea62591cc530094f  assembly/panel_JLCPCB_CPL_SMD.csv
     35082817ef08945eabfd2c51bc9be12abcc67a30be961bc343814347fc005302  assembly/panel_handsolder_THT.csv
@@ -91,9 +91,9 @@ Regenerate (from `PCB/`, `pcb-env.sh` sourced): `tools/bin/kicad-python scripts/
     38d72e69afed08f0fcf9a0a5b6d8d765d264a66509a394333f72a883e4ae7050  selfbuild/assembly_DRV8874_bottom.pdf
     e9955cc9e92d27f9d7307f34820a8dc8294db0ad21bb72c69ab1d8a6fb98dcd3  selfbuild/checklist_DRV8874.md
     b43c737b08ddb36ae00f4c003888fc16ef6c5d3e11bac768e197cb6baaf11fbb  selfbuild/purchase_rev22.csv
-    8b775a7fa172e61ca335bdfacf0dc4eff5a22b268bbb3a371aa32c884e3e71f3  ../panel/MiniSumo_panel.kicad_pcb
-    98201e2027b23df075cc0c9e82993125c459f341d31985442c52670f8664676e  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb
-    ea8fdbf77bb00bede0b9b932bd7498c9b7d60cea3d09e9d7630649b86fbd3230  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+    0dcb3c1bbea1a4399c63ca1976482d9e1a4798ba3b0ef6826be452bd7937b546  ../panel/MiniSumo_panel.kicad_pcb
+    bf600cb9ea1e10a5b6e8c437893a5158f1d921c868b7a2791cf79d7e0439ebae  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb
+    d3e670b3c81034c7bd4a905ded2edb14c9d51a6fb7ece65b73fda59fc0f87b5b  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
 
 
 ---

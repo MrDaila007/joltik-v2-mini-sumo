@@ -60,6 +60,7 @@ Seven 3D models are missing from both board STEPs: TSOP, 3.3V_SEN, 5V_SEN, START
 ## 05_renders
 
 PNG views of the assembly (DRV8874 unless the name says TA6586), with and without the cover, and of both boards.
+`pcb_*_silkscreen_{top,bottom}.png` are KiCad renders with the final silkscreen (logo moved out from under SW1); the board STEPs carry no silkscreen.
 
 ## Not in this pack
 
