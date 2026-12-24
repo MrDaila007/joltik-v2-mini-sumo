@@ -93,7 +93,8 @@ int sensors_init(void)
 		return -ENODEV;
 	}
 	ret = gpio_pin_configure_dt(&start_in, GPIO_INPUT |
-		(IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? GPIO_PULL_UP : 0));
+		(IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? GPIO_PULL_UP :
+							      GPIO_PULL_DOWN));
 	if (ret < 0) {
 		return ret;
 	}
@@ -183,11 +184,16 @@ bool start_triggered(void)
 	bool edge = now && !start_was_active;
 
 	start_was_active = now;
-	return edge;
+	/* KEY3 is a bench start; a match build ignores it */
+	return IS_ENABLED(CONFIG_JOLTIK_BENCH) && edge;
 }
 
 int start_module_poll(int64_t now)
 {
+	if (IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) &&
+	    now < START_BOOT_SETTLE_MS) {
+		module_level = start_active();
+	}
 	if (!IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) ||
 	    start_active() == module_level) {
 		module_since = now;

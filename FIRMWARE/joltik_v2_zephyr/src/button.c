@@ -60,7 +60,8 @@ enum button_event button_poll(void)
 	}
 	if (k_uptime_get_32() - press_time >= BUTTON_LONG_MS) {
 		armed = false;
-		return BTN_LONG;
+		/* Holding starts the robot only in a bench build */
+		return IS_ENABLED(CONFIG_JOLTIK_BENCH) ? BTN_LONG : BTN_NONE;
 	}
 	return BTN_NONE;
 }

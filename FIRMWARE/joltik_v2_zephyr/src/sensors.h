@@ -15,9 +15,15 @@ bool sensor_c(void); /* false in GP9 servo mode */
 bool sensor_front(void);
 bool opponent_detected(void);
 
-/* GP4 start input: edge only, a level already active at start_arm() is ignored */
+/*
+ * GP4 start input (KEY3), bench builds only: edge only, a level already active
+ * at start_arm() is ignored
+ */
 void start_arm(void);
 bool start_triggered(void);
+
+/* Level changes this soon after boot are the module powering up, not a start */
+#define START_BOOT_SETTLE_MS 500
 
 /*
  * Level-driven start module (CONFIG_JOLTIK_START_MODULE_LEVEL), debounced.

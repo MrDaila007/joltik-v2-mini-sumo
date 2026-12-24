@@ -49,6 +49,7 @@ static volatile uint8_t rc5_state;
 static volatile uint8_t rc5_bits;
 static volatile uint16_t rc5_command;
 static volatile uint32_t rc5_last_time;
+static int64_t rc5_last_ms;
 static bool rc5_armed;
 
 /* NEC state: 9 ms leader mark, 4.5 ms space, 32 bits LSB first */
@@ -106,7 +107,7 @@ static bool nec_edge(bool burst, uint32_t us)
 			nec_state = NEC_LEADER;
 			return true;
 		}
-		if (nec_state == NEC_DATA && !IN_RANGE(us, 300, 900)) {
+		if (nec_state != NEC_DATA || !IN_RANGE(us, 300, 900)) {
 			nec_state = NEC_IDLE;
 		}
 		return nec_state != NEC_IDLE;
@@ -114,7 +115,15 @@ static bool nec_edge(bool burst, uint32_t us)
 
 	/* a space ended */
 	if (nec_state == NEC_LEADER) {
-		nec_state = IN_RANGE(us, 3500, 5500) ? NEC_DATA : NEC_IDLE;
+		/*
+		 * Anything else is a truncated frame: not consumed, so the
+		 * edge can arm RC5. Below RC5_IDLE_US to keep the two apart.
+		 */
+		if (!IN_RANGE(us, 3500, RC5_IDLE_US - 1)) {
+			nec_state = NEC_IDLE;
+			return false;
+		}
+		nec_state = NEC_DATA;
 		nec_bits = 0;
 		nec_count = 0;
 		return true;
@@ -124,7 +133,7 @@ static bool nec_edge(bool burst, uint32_t us)
 	}
 	if (IN_RANGE(us, 1300, 2100)) {
 		nec_bits |= BIT(nec_count);
-	} else if (!IN_RANGE(us, 300, 900)) {
+	} else if (!IN_RANGE(us, 200, 900)) {
 		nec_state = NEC_IDLE;
 		return false;
 	}
@@ -170,6 +179,12 @@ static void ir_edge(bool burst, uint32_t elapsed_us)
 	/* The decoder takes the raw receiver level (idle = 1) after the edge */
 	rc5_decode_pulse(!burst, elapsed_us);
 
+	/* The decoder reset itself (bad timing): drop the frame, no resync */
+	if (rc5_state == STATE_MID1 && rc5_bits == 1) {
+		rc5_armed = false;
+		return;
+	}
+
 	if (rc5_bits == 14) {
 		uint16_t msg_raw = rc5_command;
 		struct rc5_message msg = {0};
@@ -191,6 +206,14 @@ static void ir_gpio_callback(const struct device *dev, struct gpio_callback *cb,
 	uint32_t now = k_cycle_get_32();
 	uint32_t elapsed_us = k_cyc_to_us_floor32(now - rc5_last_time);
 	rc5_last_time = now;
+
+	/* The 32-bit cycle counter wraps every 34 s: long gaps come from uptime */
+	int64_t now_ms = k_uptime_get();
+
+	if (now_ms - rc5_last_ms > 1000) {
+		elapsed_us = 1000000;
+	}
+	rc5_last_ms = now_ms;
 
 	/* DT marks the pin active-low: 1 = carrier present */
 	ir_edge(gpio_pin_get_dt(&ir_pin) > 0, elapsed_us);

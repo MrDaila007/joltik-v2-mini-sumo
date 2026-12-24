@@ -31,11 +31,11 @@ main.c ─────── State machine, init, main loop
 ```
                  ┌──────────┐
         power on │ WAITING  │ LED: white
-                 │ (idle)   │ Hold button / IR / start_pin triggers start
+                 │ (idle)   │ IR or module starts; KEY1/KEY3: bench only
                  └────┬─────┘
                       │ start event
                  ┌────▼─────┐
-                 │COUNTDOWN │ LED: green, 5 s; button / KEY3 only (IR and module: none)
+                 │COUNTDOWN │ LED: green, 5 s; bench button / KEY3 only
                  └────┬─────┘
                       │
                  ┌────▼─────┐

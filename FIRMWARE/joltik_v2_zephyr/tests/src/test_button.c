@@ -32,7 +32,9 @@ ZTEST(button, test_long_press_reports_once)
 	key(1);
 	zassert_equal(button_poll(), BTN_NONE);
 	k_msleep(BUTTON_LONG_MS);
-	zassert_equal(button_poll(), BTN_LONG);
+	/* the bench start exists only in bench builds */
+	zassert_equal(button_poll(), IS_ENABLED(CONFIG_JOLTIK_BENCH) ?
+		      BTN_LONG : BTN_NONE);
 	key(0);
 	zassert_equal(button_poll(), BTN_NONE);
 }

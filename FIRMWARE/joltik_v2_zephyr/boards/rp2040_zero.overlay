@@ -25,6 +25,7 @@
 
 #include <zephyr/dt-bindings/pwm/pwm.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
 #include <dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
 
 / {
@@ -107,6 +108,27 @@
 
 	group2 {
 		pinmux = <I2C1_SCL_P3>;
+	};
+};
+
+/* 0.91" 128x32 OLED; used only with CONFIG_JOLTIK_DISPLAY=y */
+&i2c1 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+
+	ssd1306: ssd1306@3c {
+		compatible = "solomon,ssd1306";
+		reg = <0x3c>;
+		width = <128>;
+		height = <32>;
+		segment-offset = <0>;
+		page-offset = <0>;
+		display-offset = <0>;
+		multiplex-ratio = <31>;
+		segment-remap;
+		com-invdir;
+		com-sequential;
+		prechargep = <0x22>;
 	};
 };
 

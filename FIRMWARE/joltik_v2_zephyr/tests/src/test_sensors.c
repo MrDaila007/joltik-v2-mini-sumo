@@ -220,7 +220,8 @@ ZTEST(sensors, test_start_input)
 	gpio_emul_input_set(gpio, 4, !active);
 	zassert_false(start_triggered());
 	gpio_emul_input_set(gpio, 4, active);
-	zassert_true(start_triggered());
+	/* KEY3 starts only in bench builds */
+	zassert_equal(start_triggered(), IS_ENABLED(CONFIG_JOLTIK_BENCH));
 	zassert_false(start_triggered(), "one start per edge");
 }
 
@@ -255,4 +256,29 @@ ZTEST(sensors, test_start_module_level)
 	zassert_equal(start_module_poll(1341), stop);
 	zassert_equal(start_module_poll(1400), 0);
 	zassert_false(start_module_active());
+}
+
+ZTEST(sensors, test_start_pull)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+	gpio_flags_t flags;
+
+	zassert_ok(gpio_emul_flags_get(gpio, 4, &flags));
+	zassert_equal(flags & (GPIO_PULL_UP | GPIO_PULL_DOWN),
+		      IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ?
+		      GPIO_PULL_UP : GPIO_PULL_DOWN);
+}
+
+/* A module that boots later than the robot is "active at boot", not a start */
+ZTEST(sensors, test_start_module_boot_settle)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+	int active = IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? 0 : 1;
+
+	gpio_emul_input_set(gpio, 4, !active);
+	start_module_poll(0);
+	gpio_emul_input_set(gpio, 4, active);
+	for (int ms = 60; ms < START_BOOT_SETTLE_MS + 100; ms += 2) {
+		zassert_equal(start_module_poll(ms), 0, "at %d ms", ms);
+	}
 }

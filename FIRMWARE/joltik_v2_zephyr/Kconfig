@@ -5,8 +5,10 @@ config JOLTIK_DISPLAY
 	default n
 	select DISPLAY
 	select CHARACTER_FRAMEBUFFER
+	select I2C
 	help
-	  Enable the optional 128x32 SSD1306 OLED display on I2C1 (GPIO2/GPIO3).
+	  Optional 128x32 SSD1306 OLED on I2C1 (GPIO2/GPIO3): selected tactic
+	  and state while waiting. Not refreshed during the match.
 
 config JOLTIK_IR_REMOTE
 	bool "Enable RC5 IR remote control"
@@ -16,28 +18,34 @@ config JOLTIK_IR_REMOTE
 	  (startmodule.com): start, final stop and stop-command programming.
 
 config JOLTIK_BENCH
-	bool "Bench build: shell motor commands and servo motion"
+	bool "Bench build: local starts, shell motor commands, servo motion"
 	default n
 	help
-	  Never for a match: 'motor drive' moves the robot without a start
+	  Never for a match: holding KEY1 1 s or pressing KEY3 starts the
+	  robot after a 5 s countdown, 'motor drive' moves it without a start
 	  signal, and the servo moves at boot.
 
 config JOLTIK_START_MODULE_LEVEL
 	bool "Start input (GP4) is a level-driven start module"
 	default n
 	help
-	  y: GP4 going active starts at once, without the 5 s countdown (the
-	  module runs the referee countdown), and going inactive stops the
-	  robot. 20 ms debounce. The polarity below must then be chosen
-	  explicitly. Preferred recipe, active-low / open-collector module:
-	    CONFIG_JOLTIK_START_MODULE_LEVEL=y
-	    CONFIG_JOLTIK_START_ACTIVE_LOW=y
-	  Active-high module:
+	  y: GP4 going active starts at once, without a countdown (the module
+	  runs the referee countdown), and going inactive stops the robot.
+	  20 ms debounce. The module is then the only start: the onboard
+	  receiver ignores START and programming and still obeys STOP.
+	  The polarity must be chosen explicitly.
+
+	  startmodule.com prebuilt module (push-pull, active-high):
 	    CONFIG_JOLTIK_START_MODULE_LEVEL=y
 	    CONFIG_JOLTIK_START_ACTIVE_HIGH=y
-	  R8 pulls START up to 3.3 V, so with an active-high module a lost
-	  wire reads as "start".
-	  n: momentary button (KEY3), edge starts, release is ignored.
+	  and replace R8 with a 10k pull-down from START to GND. With R8 (a
+	  pull-up) fitted, a lost signal wire reads as "start".
+
+	  Active-low / open-collector module (R8 as fitted):
+	    CONFIG_JOLTIK_START_MODULE_LEVEL=y
+	    CONFIG_JOLTIK_START_ACTIVE_LOW=y
+
+	  n: no module. KEY3 starts the robot only with CONFIG_JOLTIK_BENCH.
 
 choice JOLTIK_START_POLARITY
 	prompt "Start input (GP4) polarity"
@@ -45,12 +53,14 @@ choice JOLTIK_START_POLARITY
 	default JOLTIK_START_POLARITY_UNSET
 
 config JOLTIK_START_ACTIVE_LOW
-	bool "Active-low (KEY3; preferred for modules)"
+	bool "Active-low (KEY3, open-collector module)"
 
 config JOLTIK_START_ACTIVE_HIGH
-	bool "Active-high"
+	bool "Active-high (startmodule.com module)"
 	help
-	  Do not press KEY3 while the module drives the line high.
+	  Replace R8 with a 10k pull-down from START to GND. The internal
+	  pull-down is enabled too, but cannot override a fitted R8. Do not
+	  press KEY3 while the module drives the line high.
 
 config JOLTIK_START_POLARITY_UNSET
 	bool "Not chosen (build error)"

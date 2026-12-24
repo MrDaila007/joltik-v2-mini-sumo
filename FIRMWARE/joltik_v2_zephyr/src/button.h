@@ -8,7 +8,7 @@
 enum button_event {
 	BTN_NONE,
 	BTN_SHORT, /* released before BUTTON_LONG_MS */
-	BTN_LONG,  /* held for BUTTON_LONG_MS */
+	BTN_LONG,  /* held for BUTTON_LONG_MS, bench builds only */
 };
 
 int button_init(void);

@@ -27,7 +27,11 @@ west build -p -b native_sim/native/64 tests -d build_tests -- \
   -DDTC_OVERLAY_FILE=$PWD/tests/boards/native_sim.overlay \
   -DCONFIG_JOLTIK_START_MODULE_LEVEL=y -DCONFIG_JOLTIK_START_ACTIVE_LOW=y
 build_tests/zephyr/zephyr.exe
-``` Expected output:
+```
+
+Other variants use the same command with: `-DCONFIG_JOLTIK_START_ACTIVE_HIGH=y`; `-DCONFIG_JOLTIK_START_MODULE_LEVEL=y -DCONFIG_JOLTIK_START_ACTIVE_HIGH=y`; `-DCONFIG_JOLTIK_BENCH=y`. Tests that do not apply to a variant are reported as SKIP.
+
+Expected output:
 
 ```
 START - test_rc5

@@ -30,7 +30,7 @@ make display
 - **WS2812 LED** — color-coded robot state
 - **RC5 IR remote** — robot-sumo start module protocol: programmable start and final stop; a NEC remote selects tactics before the start (see [pinout](docs/pinout.md#ir-remote-rc5))
 - **Servo** — plow deployment (0-180 degrees), driven only with `CONFIG_JOLTIK_BENCH=y`; not available with `GP9=sensor`
-- **Button** — short press next tactic, hold 1 s bench start, any press stops
+- **Button** — short press next tactic, any press stops; hold 1 s starts only in a bench build
 - **Persistent settings** — speeds, tactic, line threshold saved to flash (NVS)
 - **USB shell** — live sensor readout, motor test (bench build), config tuning (115200 baud)
 - **Optional OLED** — SSD1306 128x32 via I2C (`CONFIG_JOLTIK_DISPLAY=y`)

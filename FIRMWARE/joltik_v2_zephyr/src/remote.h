@@ -17,6 +17,8 @@
 #define RC5_ADDR_COMP    0x07
 #define RC5_ADDR_PROG    0x0B
 #define DEFAULT_STOP_CMD 0x04
+/* Programming needs two equal frames this close (remote repeat: 114 ms) */
+#define PROG_REPEAT_MS   250
 
 /* Start requests that move at once; a button / KEY3 start has none set */
 #define EVENT_START  BIT(0) /* IR */

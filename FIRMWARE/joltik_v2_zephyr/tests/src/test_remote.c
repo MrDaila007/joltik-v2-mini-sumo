@@ -8,6 +8,12 @@
 
 #define COMP RC5_ADDR_COMP
 #define PROG RC5_ADDR_PROG
+/* Level module builds: the onboard receiver only stops */
+#define SKIP_IN_LEVEL_MODE() do { \
+	if (IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL)) { \
+		ztest_test_skip(); \
+	} \
+} while (false)
 
 static enum remote_action press(uint8_t address, uint8_t command)
 {
@@ -22,6 +28,13 @@ static void remote_before(void *fixture)
 	remote_reset();
 	motors_stop_clear();
 	rc5_test_reset();
+}
+
+/* A programming frame is accepted on its second copy */
+static enum remote_action program(uint8_t command)
+{
+	zassert_equal(press(PROG, command), REMOTE_IGNORE, "one frame");
+	return press(PROG, command);
 }
 
 /* Receiver edges for one NEC frame */
@@ -42,7 +55,8 @@ static void send_nec(uint8_t address, uint8_t command)
 }
 
 /* Receiver edges for one RC5 frame: a 1 is space then mark */
-static void send_rc5(uint8_t toggle, uint8_t address, uint8_t command)
+static void send_rc5_after(uint32_t gap_us, uint8_t toggle, uint8_t address,
+			   uint8_t command)
 {
 	uint16_t frame = 0x3000 | toggle << 11 | address << 6 | command;
 	bool level[28];
@@ -54,7 +68,7 @@ static void send_rc5(uint8_t toggle, uint8_t address, uint8_t command)
 		level[2 * i] = !one;
 		level[2 * i + 1] = one;
 	}
-	rc5_test_edge(true, 90000);
+	rc5_test_edge(true, gap_us);
 	for (int i = 2; i < 28; i++) {
 		if (level[i] != level[i - 1]) {
 			rc5_test_edge(level[i], (i - last) * 889);
@@ -64,6 +78,11 @@ static void send_rc5(uint8_t toggle, uint8_t address, uint8_t command)
 	if (level[27]) {
 		rc5_test_edge(false, (28 - last) * 889);
 	}
+}
+
+static void send_rc5(uint8_t toggle, uint8_t address, uint8_t command)
+{
+	send_rc5_after(90000, toggle, address, command);
 }
 
 /* Exactly one frame must be queued */
@@ -80,6 +99,7 @@ ZTEST_SUITE(remote, NULL, NULL, remote_before, NULL, NULL);
 
 ZTEST(remote, test_default_stop_command)
 {
+	SKIP_IN_LEVEL_MODE();
 	zassert_equal(remote_stop_cmd(), 0x04);
 	zassert_equal(press(COMP, 0x05), REMOTE_START);
 	zassert_equal(press(COMP, 0x04), REMOTE_STOP);
@@ -94,8 +114,9 @@ ZTEST(remote, test_default_stop_command)
 
 ZTEST(remote, test_programming)
 {
+	SKIP_IN_LEVEL_MODE();
 	zassert_false(remote_take_programmed());
-	zassert_equal(press(PROG, 0x2B), REMOTE_PROGRAM);
+	zassert_equal(program(0x2B), REMOTE_PROGRAM);
 	zassert_equal(remote_stop_cmd(), 0x2A);
 	zassert_true(remote_take_programmed());
 	zassert_false(remote_take_programmed());
@@ -119,13 +140,14 @@ ZTEST(remote, test_other_addresses_and_commands_ignored)
 
 ZTEST(remote, test_start_accepted_once_until_programmed)
 {
+	SKIP_IN_LEVEL_MODE();
 	remote_apply(press(COMP, 0x05));
 	start_events_drop(); /* dropped, not accepted: a new press still works */
 	remote_apply(press(COMP, 0x05));
 	zassert_equal(start_events_take(), EVENT_START);
 	/* stopped by the button: a held or repeated START does not re-arm */
 	zassert_equal(press(COMP, 0x05), REMOTE_IGNORE);
-	remote_apply(press(PROG, 0x04));
+	remote_apply(program(0x04));
 	zassert_equal(press(COMP, 0x05), REMOTE_START);
 }
 
@@ -138,7 +160,7 @@ ZTEST(remote, test_stop_is_final_until_reset)
 	zassert_equal(press(PROG, 0x20), REMOTE_IGNORE);
 	zassert_equal(remote_stop_cmd(), 0x04);
 	remote_reset(); /* power cycle */
-	zassert_equal(press(COMP, 0x05), REMOTE_START);
+	zassert_false(remote_stopped());
 }
 
 ZTEST(remote, test_stop_command_is_stored)
@@ -276,13 +298,103 @@ ZTEST(remote, test_nec_selects_tactic_only_while_waiting)
 	zassert_false(remote_stopped());
 
 	/* IR start accepted: ignored until reprogrammed or power cycled */
-	remote_apply(press(COMP, 0x05));
-	zassert_equal(start_events_take(), EVENT_START);
 	msg.command = 0x45;
-	zassert_equal(remote_decode(&msg), REMOTE_IGNORE);
+	if (!IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL)) {
+		remote_apply(press(COMP, 0x05));
+		zassert_equal(start_events_take(), EVENT_START);
+		zassert_equal(remote_decode(&msg), REMOTE_IGNORE);
+	}
 
 	remote_reset();
 	remote_set_waiting(true);
 	remote_apply(press(COMP, 0x04));
 	zassert_equal(remote_decode(&msg), REMOTE_IGNORE, "stopped");
+}
+
+ZTEST(remote, test_programming_needs_two_equal_frames)
+{
+	SKIP_IN_LEVEL_MODE();
+	zassert_equal(press(PROG, 0x2A), REMOTE_IGNORE);
+	zassert_equal(press(PROG, 0x2C), REMOTE_IGNORE, "differs");
+	k_msleep(PROG_REPEAT_MS + 10);
+	zassert_equal(press(PROG, 0x2C), REMOTE_IGNORE, "too late");
+	zassert_equal(remote_stop_cmd(), 0x04);
+	zassert_false(remote_take_programmed());
+	k_msleep(PROG_REPEAT_MS - 10);
+	zassert_equal(press(PROG, 0x2C), REMOTE_PROGRAM);
+	zassert_equal(remote_stop_cmd(), 0x2C);
+}
+
+ZTEST(remote, test_level_module_is_the_only_start)
+{
+	if (!IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL)) {
+		ztest_test_skip();
+	}
+	remote_set_stop_cmd(0x20);
+	zassert_equal(press(COMP, 0x21), REMOTE_IGNORE, "onboard start");
+	zassert_equal(press(PROG, 0x2A), REMOTE_IGNORE);
+	zassert_equal(press(PROG, 0x2A), REMOTE_IGNORE, "programming");
+	zassert_equal(remote_stop_cmd(), 0x20);
+	zassert_false(remote_take_programmed());
+	zassert_equal(press(COMP, 0x20), REMOTE_STOP);
+	zassert_true(remote_stopped());
+}
+
+/* A truncated NEC frame must not eat the next RC5 STOP */
+ZTEST(remote, test_rc5_stop_after_truncated_nec)
+{
+	static const uint32_t gaps[] = {5000, 5200, 5500, 8000, 40000};
+
+	for (int i = 0; i < ARRAY_SIZE(gaps); i++) {
+		/* 0: leader mark only, 1: leader, 2: leader and some bits */
+		for (int stage = 0; stage < 3; stage++) {
+			rc5_test_edge(true, 40000);
+			rc5_test_edge(false, 9000);
+			if (stage > 0) {
+				rc5_test_edge(true, 4500);
+				rc5_test_edge(false, 560);
+			}
+			if (stage > 1) {
+				rc5_test_edge(true, 1690);
+				rc5_test_edge(false, 560);
+			}
+			send_rc5_after(gaps[i], 0, COMP, 0x04);
+			struct rc5_message msg = received();
+
+			zassert_false(msg.nec, "stage %d gap %u", stage, gaps[i]);
+			zassert_equal(msg.command, 0x04);
+		}
+	}
+}
+
+ZTEST(remote, test_rc5_error_aborts_frame)
+{
+	struct rc5_message msg;
+
+	/* a 100 us dropout, then edges that would fill 14 bits */
+	rc5_test_edge(true, 90000);
+	rc5_test_edge(false, 100);
+	rc5_test_edge(true, 100);
+	for (int i = 0; i < 20; i++) {
+		rc5_test_edge(false, 889);
+		rc5_test_edge(true, 889);
+	}
+	zassert_false(rc5_get_message(&msg, 0), "resync inside a frame");
+
+	send_rc5(0, COMP, 0x04);
+	zassert_equal(received().command, 0x04, "next frame decodes");
+}
+
+ZTEST(remote, test_nec_short_space_from_200us)
+{
+	uint32_t bits = 0x45U << 16 | 0xBAU << 24 | 0xFF00;
+
+	rc5_test_edge(true, 40000);
+	rc5_test_edge(false, 9000);
+	rc5_test_edge(true, 4500);
+	for (int i = 0; i < 32; i++) {
+		rc5_test_edge(false, 800);
+		rc5_test_edge(true, bits & BIT(i) ? 1450 : 210);
+	}
+	zassert_equal(received().command, 0x45);
 }

@@ -22,6 +22,7 @@
 #include "rc5.h"
 #include "remote.h"
 #include "settings.h"
+#include "display.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
@@ -41,7 +42,7 @@ static void start_module_tick(struct k_timer *timer)
 
 static K_TIMER_DEFINE(start_timer, start_module_tick, NULL);
 
-/* IR or start-input start request; consumes it */
+/* IR, module or (bench) KEY3 start request; consumes it */
 static bool start_requested(void)
 {
 	/* In level mode the input is handled by start_module_tick() */
@@ -85,13 +86,26 @@ K_THREAD_DEFINE(ir_tid, IR_STACK_SIZE, ir_thread_entry,
 #endif /* CONFIG_JOLTIK_IR_REMOTE */
 
 /* ==================== Stop & Tactic Select ==================== */
-/* Flashes tactic number = id + 1 */
-static void select_tactic(uint8_t t, int64_t *flash_until)
+/* LED feedback: period_ms pulses, off_ms dark at the end of each */
+struct flash {
+	int64_t until;
+	uint16_t period_ms, off_ms;
+	uint8_t r, g, b;
+};
+
+static void flash_start(struct flash *f, int total_ms, int period_ms,
+			int off_ms, uint8_t r, uint8_t g, uint8_t b)
+{
+	*f = (struct flash){k_uptime_get() + total_ms, period_ms, off_ms, r, g, b};
+}
+
+/* Tactic number: id + 1 short yellow flashes */
+static void select_tactic(uint8_t t, struct flash *f)
 {
 	atomic_set(&current_tactic, t);
 	g_settings.current_tactic = t;
 	LOG_INF("Tactic %u", t + 1);
-	*flash_until = k_uptime_get() + (t + 1) * 300;
+	flash_start(f, (t + 1) * 300, 300, 150, 255, 255, 0);
 }
 
 /*
@@ -100,7 +114,7 @@ static void select_tactic(uint8_t t, int64_t *flash_until)
  */
 static void wait_for_start(bool stopped)
 {
-	int64_t flash_until = 0;
+	struct flash flash = {0};
 
 	/* Drop requests from before the wait */
 	start_events_drop();
@@ -115,6 +129,7 @@ static void wait_for_start(bool stopped)
 
 		/* The referee STOP is final: blink red until power cycle */
 		if (remote_stopped()) {
+			display_show(atomic_get(&current_tactic), "REF STOP");
 			if ((k_uptime_get() / 250) % 2) {
 				led_off();
 			} else {
@@ -124,18 +139,23 @@ static void wait_for_start(bool stopped)
 			continue;
 		}
 
-		/* Stored here, motors off; the double flash confirms it */
+		/*
+		 * Stored here, motors off. Two long cyan flashes confirm it,
+		 * fast magenta blinking means the flash write failed.
+		 */
 		if (remote_take_programmed()) {
 			g_settings.stop_cmd = remote_stop_cmd();
 			if (app_settings_save_stop_cmd() == 0) {
-				flash_until = k_uptime_get() + 600;
+				flash_start(&flash, 1400, 700, 200, 0, 255, 255);
+			} else {
+				flash_start(&flash, 2000, 200, 100, 255, 0, 255);
 			}
 		}
 
 		int picked = remote_take_tactic();
 
 		if (picked >= 0) {
-			select_tactic(picked, &flash_until);
+			select_tactic(picked, &flash);
 		}
 
 		enum button_event evt = button_poll();
@@ -145,16 +165,19 @@ static void wait_for_start(bool stopped)
 		}
 		if (evt == BTN_SHORT) {
 			select_tactic((atomic_get(&current_tactic) + 1) %
-				      TACTIC_COUNT, &flash_until);
+				      TACTIC_COUNT, &flash);
 		} else if (start_requested()) {
 			break;
 		}
 
 		int64_t now = k_uptime_get();
 
-		if (now < flash_until) {
-			if (((flash_until - now) / 150) % 2) {
-				led_set_state(STATE_TACTIC_SELECT);
+		display_show(atomic_get(&current_tactic),
+			     stopped ? "STOPPED" : "WAITING");
+
+		if (now < flash.until) {
+			if ((flash.until - now) % flash.period_ms >= flash.off_ms) {
+				led_set_color(flash.r, flash.g, flash.b);
 			} else {
 				led_off();
 			}
@@ -232,6 +255,9 @@ int main(void)
 		LOG_ERR("Servo init failed: %d", ret);
 	}
 #endif
+
+	/* Optional: a missing OLED only logs a warning */
+	(void)display_init();
 
 	ret = button_init();
 	if (ret) {

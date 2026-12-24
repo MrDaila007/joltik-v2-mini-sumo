@@ -24,7 +24,9 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 
 ## Start module
 
-- [ ] **Any start module: build in level mode**, `START_MODULE_LEVEL=1` (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). Edge mode (the default) is for the KEY3 bench start only: it waits the 5 s countdown, and standing still after the referee start gives the opponent a point.
+- [ ] **Any start module: build in level mode**, `START_MODULE_LEVEL=1` (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). Edge mode (the default) has no wired start in a match build; KEY3 works only in a bench build (`JOLTIK_BENCH` / `CONFIG_JOLTIK_BENCH=y`, 5 s countdown).
+- [ ] In level mode the module is the only start: the onboard receiver ignores START and programming, STOP still works (stored command, default 4).
+- [ ] Power the module from our 3.3 V. It keeps STARTED in EEPROM, and a level active at robot boot never starts the robot: stop and reset the module by the referee procedure (STOP, then power cycle) before a round.
 - [ ] **startmodule.com prebuilt module** (push-pull, active-high, HIGH = started): replace R8 with a 10k pull-down from START to GND (START_MODULE pins 3 and 2) and build with `START_ACTIVE_LOW=0` / `CONFIG_JOLTIK_START_ACTIVE_HIGH=y`. **Do not use KEY3 in that build.** With R8 in place a lost signal wire starts the robot.
 - [ ] **The module cable must swap pins 1 and 3**: module JP1 is 1=START, 2=GND, 3=VCC_IN; START_MODULE here is 1=3V3, 2=GND, 3=START.
 - [ ] Another module with an active-low / open-collector output works with R8 as fitted: `START_ACTIVE_LOW=1` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW=y` (Zephyr).
@@ -35,11 +37,12 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 
 ## IR remote (RC5, startmodule.com protocol)
 
-- [ ] The onboard receiver uses the standard robot-sumo start module remote. Program the STOP command (address 0x0B) after power-on: the LED double-flashes and the value is stored. Unprogrammed: STOP = 4, START = 5.
+- [ ] The onboard receiver uses the standard robot-sumo start module remote. Program the STOP command (address 0x0B) after power-on, holding the button (two equal frames are needed): two long cyan flashes = stored, fast magenta blinking = save failed. Unprogrammed: STOP = 4, START = 5.
+- [ ] No resume after a reset or brownout (deliberate deviation from the reference module): the robot waits for a new start.
 - [ ] START (address 0x07, STOP + 1) moves at once. STOP is final: red blink until the power is cycled.
 - [ ] With motors unloaded, test programming, start, stop and a power cycle.
 - [ ] Tactic remote (NEC, 17-key): keys 1-4 before the start only, the LED flashes the number. The key codes are assumed: check them in the `IR: NEC` log before relying on them.
-- [ ] KEY1: short press = next tactic, hold 1 s = bench start (5 s countdown), any press while running = stop.
+- [ ] KEY1: short press = next tactic, any press while running = stop. Holding it starts the robot only in a bench build: never use a bench build in a match.
 
 ## Motor and pack limits
 

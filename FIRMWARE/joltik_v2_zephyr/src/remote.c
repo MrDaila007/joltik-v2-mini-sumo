@@ -21,10 +21,14 @@ static uint8_t stop_cmd = DEFAULT_STOP_CMD;
 static atomic_t stopped;    /* referee STOP, final */
 static atomic_t started;    /* an IR start was accepted */
 static atomic_t programmed; /* stop_cmd waits to be stored */
+/* Last programming frame: it takes two equal ones */
+static int prog_cmd = -1;
+static int64_t prog_at;
 
 void remote_reset(void)
 {
 	stop_cmd = DEFAULT_STOP_CMD;
+	prog_cmd = -1;
 	atomic_clear(&stopped);
 	atomic_clear(&started);
 	atomic_clear(&programmed);
@@ -89,7 +93,22 @@ enum remote_action remote_decode(const struct rc5_message *msg)
 	if (remote_stopped()) {
 		return REMOTE_IGNORE;
 	}
+	/* The module is the only start authority; the onboard receiver stops */
+	if (IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) &&
+	    (msg->address != RC5_ADDR_COMP || msg->command != stop_cmd)) {
+		return REMOTE_IGNORE;
+	}
 	if (msg->address == RC5_ADDR_PROG) {
+		/* One corrupted or noise frame must not change stop_cmd */
+		int64_t now = k_uptime_get();
+		bool repeat = msg->command == prog_cmd &&
+			      now - prog_at <= PROG_REPEAT_MS;
+
+		prog_cmd = msg->command;
+		prog_at = now;
+		if (!repeat) {
+			return REMOTE_IGNORE;
+		}
 		stop_cmd = msg->command & 0xFE;
 		atomic_clear(&started);
 		atomic_set(&programmed, 1);

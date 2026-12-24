@@ -84,12 +84,12 @@ Regenerate (from `PCB/`, `pcb-env.sh` sourced): `tools/bin/kicad-python scripts/
     7dcc30c1b391508903394437ed1ef167f245b6e473ab43dd8419bd8028976e16  quote_split/TA6586/assembly/TA6586_JLCPCB_CPL_SMD.csv
     bddae748da80537fae5577487c995122f97505842784b0eb9b62b7855bc3445e  quote_split/TA6586/assembly/TA6586_handsolder_THT.csv
     9c51039859e5b50471f10995ac207fd87b038cd10bab07f66857e91545bc0eb5  selfbuild/assembly_TA6586_bottom.pdf
-    c2658263fc0fc9ceca1dd6b2eb6c722dd28d325a2d3314fd55999e53ff4fe6d3  selfbuild/checklist_TA6586.md
+    74fa9cb91b384e55adab058b086f67b4ef72663ecf3b1c3efaa0d4be46bca787  selfbuild/checklist_TA6586.md
     4e3a746d450f10ee8e8bb9af49b2dfb90fafb3d002ea0fb0dc0355603bfd7238  quote_split/DRV8874/assembly/DRV8874_JLCPCB_BOM_SMD.csv
     b8d73e33ae7d53e8d289dabc301fb8e061643d554adf7167631549d9ae7c6b71  quote_split/DRV8874/assembly/DRV8874_JLCPCB_CPL_SMD.csv
     dc055acf13e9c8603fe82a589a061d47e48f7ad6d7b2159cde91799fad42bcc7  quote_split/DRV8874/assembly/DRV8874_handsolder_THT.csv
     38d72e69afed08f0fcf9a0a5b6d8d765d264a66509a394333f72a883e4ae7050  selfbuild/assembly_DRV8874_bottom.pdf
-    54c36d160274110a9982a0e795fd1027565bd2e77a5f1b9e1cfcb07be1fcdfaf  selfbuild/checklist_DRV8874.md
+    9e7af24a21feb9fb80175ded0528a96d2440ba41e9567ee0775b7c8137cc78e8  selfbuild/checklist_DRV8874.md
     b43c737b08ddb36ae00f4c003888fc16ef6c5d3e11bac768e197cb6baaf11fbb  selfbuild/purchase_rev22.csv
     8b775a7fa172e61ca335bdfacf0dc4eff5a22b268bbb3a371aa32c884e3e71f3  ../panel/MiniSumo_panel.kicad_pcb
     98201e2027b23df075cc0c9e82993125c459f341d31985442c52670f8664676e  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb

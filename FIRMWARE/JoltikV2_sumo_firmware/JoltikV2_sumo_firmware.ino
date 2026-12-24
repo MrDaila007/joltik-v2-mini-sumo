@@ -20,7 +20,8 @@
 // set by solder jumper JP1 FC_VSEL, level-shifted by U16) or the flag servo (R16 not fitted).
 //#define GP9_CENTRE_SENSOR
 
-// Bench only, never for a match: centre the flag servo at boot
+// Bench only, never for a match: KEY1 hold / KEY3 start the robot (5 s
+// countdown) and the flag servo is centred at boot
 //#define JOLTIK_BENCH
 
 #ifdef USE_DISPLAY
@@ -40,15 +41,17 @@
 #define MOTOR_EN 27 // high = drivers enabled (TA6586 buffer / DRV8874 nSLEEP)
 
 // Start input (START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3).
-// 1 = onboard KEY3 (active-low). Any start module needs START_MODULE_LEVEL 1.
+// Without a module, KEY3 starts only in a JOLTIK_BENCH build.
+// Any start module needs START_MODULE_LEVEL 1.
 // An active-high module (the startmodule.com one) needs R8 replaced by a 10k
 // pull-down START->GND, KEY3 unused and START_ACTIVE_LOW 0.
 #define START_PIN 4
 // 1 = level-driven start module: active starts at once (the module runs the
-// referee countdown), inactive stops the robot. START_ACTIVE_LOW must then be
+// referee countdown), inactive stops the robot. The module is then the only
+// start: the onboard receiver only stops. START_ACTIVE_LOW must then be
 // defined explicitly. With R8 fitted a lost wire on an active-high module reads
 // as "start": replace R8 with a pull-down first.
-// 0 = momentary button (KEY3), release is ignored.
+// 0 = no module (KEY3 in bench builds), release is ignored.
 #ifndef START_MODULE_LEVEL
 #define START_MODULE_LEVEL 0
 #endif
@@ -62,6 +65,8 @@
 #error "START_ACTIVE_LOW must be 0 or 1"
 #endif
 #define START_DEBOUNCE_MS 20
+// Level changes this soon after boot are the module powering up, not a start
+#define START_BOOT_SETTLE_MS 500
 
 // Opponent Sensors (digital, active-low)
 #define SEN_FR 10   // Front right
@@ -87,15 +92,22 @@
 // cycle. Other addresses are ignored.
 // An external start module on the header: START_MODULE_LEVEL 1,
 // START_ACTIVE_LOW 0 (push-pull, high = started), R8 replaced by a 10k
-// pull-down, cable pins 1 and 3 swapped (module 1=START 3=VCC).
+// pull-down, cable pins 1 and 3 swapped (module 1=START 3=VCC). The module runs
+// from our 3.3 V and keeps STARTED in EEPROM: a level already active at boot
+// never starts the robot, so stop the module by the referee procedure first.
+// In level mode the receiver ignores START and programming.
+//
+// Deliberate deviation from the reference module: no resume after a reset or
+// brownout. The robot waits for a new start.
 //
 // A second, NEC remote (17-key HX1838 "car MP3" type) only selects the tactic
-// (digits 1-4) before the start. KEY1: short press = next tactic, hold 1 s =
-// bench start with the 5 s countdown, any press while running = stop.
+// (digits 1-4) before the start. KEY1: short press = next tactic, any press
+// while running = stop; hold 1 s = start with countdown, bench builds only.
 #define RC5_ADDR_COMP    0x07
 #define RC5_ADDR_PROG    0x0B
 #define DEFAULT_STOP_CMD 0x04
 #define RC5_IDLE_US      5000  // silence before an RC5 frame; NEC has none inside
+#define PROG_REPEAT_MS   250   // programming takes two equal frames this close
 
 // ASSUMED codes, verify with DEBUG_ENABLE. Address 0x00.
 // 1=45 2=46 3=47 4=44 5=40 6=43 7=07 8=15 9=09 0=19 *=16 #=0D
@@ -133,6 +145,8 @@ Servo plow;
 #define COLOR_BLUE    pixels.Color(0, 0, 255)
 #define COLOR_YELLOW  pixels.Color(255, 255, 0)
 #define COLOR_ORANGE  pixels.Color(255, 80, 0)
+#define COLOR_CYAN    pixels.Color(0, 255, 255)
+#define COLOR_MAGENTA pixels.Color(255, 0, 255)
 
 // ==================== Global State ====================
 uint8_t searchDir = LEFT;
@@ -268,6 +282,8 @@ void armStart() {
 bool startRequested() {
 #if START_MODULE_LEVEL
   return moduleStart || irStart;
+#elif !defined(JOLTIK_BENCH)
+  return irStart;  // KEY3 is a bench start only
 #else
   bool now = startActive();
   bool edge = now && !startWasActive;
@@ -281,6 +297,7 @@ bool startRequested() {
 void pollStartModule() {
   static uint32_t since = 0;  // last poll that agreed with startLevel
   uint32_t now = millis();
+  if (now < START_BOOT_SETTLE_MS) startLevel = startActive();
   if (!startReady || startActive() == startLevel) {
     since = now;
     return;
@@ -503,7 +520,8 @@ void tactics(uint8_t mode) {
 // LED feedback runs on timestamps so it never holds up a start or a stop.
 bool waitForStart(bool stopped) {
   bool immediate = false;
-  uint32_t flashFrom = 0, flashMs = 0;
+  uint32_t flashFrom = 0, flashMs = 0, flashPeriod = 300, flashOff = 150;
+  uint32_t flashColor = COLOR_YELLOW;
   bool ownPress = false;  // the press that stopped the robot does not count
   armStart();
   butt1.resetStates();
@@ -515,30 +533,38 @@ bool waitForStart(bool stopped) {
 
     // The referee STOP is final: blink red until power cycle
     if (irStopped) {
+#ifdef USE_DISPLAY
+      showWaiting();
+#endif
       setLED((millis() / 250) % 2 ? COLOR_OFF : COLOR_RED);
       delay(10);
       continue;
     }
 
-    // Stored here, motors off; the double flash confirms it
+    // Stored here, motors off. Two long cyan flashes confirm it, fast magenta
+    // blinking means the flash write failed.
     if (saveStopCmd) {
       saveStopCmd = false;
       uint8_t cmd = stopCmd;
       EEPROM.write(0, cmd);
       EEPROM.write(1, (uint8_t)~cmd);
-      if (EEPROM.commit()) {
-        flashFrom = millis();
-        flashMs = 600;
-      }
+      bool ok = EEPROM.commit();
+      flashFrom = millis();
+      flashMs = ok ? 1400 : 2000;
+      flashPeriod = ok ? 700 : 200;
+      flashOff = ok ? 200 : 100;
+      flashColor = ok ? COLOR_CYAN : COLOR_MAGENTA;
     }
 
     butt1.tick();
     // Read all three every time so no flag goes stale
     ownPress |= butt1.isPress();
-    bool longPress = butt1.isHolded();
+    [[maybe_unused]] bool longPress = butt1.isHolded();
     bool shortPress = butt1.isClick();
 
+#ifdef JOLTIK_BENCH
     if (ownPress && longPress) break;  // bench start
+#endif
     if (startRequested()) {
       immediate = irStart || moduleStart;
       if (irStart) irStarted = true;  // further IR STARTs are ignored
@@ -559,16 +585,21 @@ bool waitForStart(bool stopped) {
 #endif
       flashFrom = millis();
       flashMs = (currentTactic + 1) * 300;
+      flashPeriod = 300;
+      flashOff = 150;
+      flashColor = COLOR_YELLOW;
     }
 
     // Steady white before the first start, blink after a stop
     uint32_t now = millis();
     uint32_t color = stopped && (now / 500) % 2 ? COLOR_OFF : COLOR_WHITE;
-    if (now - flashFrom < flashMs) color = (now - flashFrom) % 300 < 150 ? COLOR_YELLOW : COLOR_OFF;
+    if (now - flashFrom < flashMs) {
+      color = (now - flashFrom) % flashPeriod < flashPeriod - flashOff ? flashColor : COLOR_OFF;
+    }
     setLED(color);
 
 #ifdef USE_DISPLAY
-    updateDisplay();
+    showWaiting();
 #endif
 
 #ifdef DEBUG_ENABLE
@@ -620,14 +651,6 @@ bool waitForStart(bool stopped) {
   }
   setLED(COLOR_GREEN);
   motorsEnable();
-
-#ifdef USE_DISPLAY
-  oled.clear();
-  oled.setScale(1);
-  oled.home();
-  oled.print("GO!");
-  oled.update();
-#endif
   return !stopLatch;
 }
 
@@ -659,11 +682,17 @@ bool necEdge(bool burst, uint32_t us) {
 
   if (!burst) {  // a mark ended
     if (us >= 8000 && us <= 10000) state = 1;
-    else if (state == 2 && (us < 300 || us > 900)) state = 0;
+    else if (state != 2 || us < 300 || us > 900) state = 0;
     return state != 0;
   }
   if (state == 1) {  // leader space ended
-    state = (us >= 3500 && us <= 5500) ? 2 : 0;
+    // Anything else is a truncated frame: not consumed, so the edge can arm
+    // RC5. The limit is below RC5_IDLE_US to keep the two apart.
+    if (us < 3500 || us >= RC5_IDLE_US) {
+      state = 0;
+      return false;
+    }
+    state = 2;
     bits = 0;
     count = 0;
     return true;
@@ -671,7 +700,7 @@ bool necEdge(bool burst, uint32_t us) {
   if (state != 2) return false;
   if (us >= 1300 && us <= 2100) {
     bits |= 1UL << count;
-  } else if (us < 300 || us > 900) {
+  } else if (us < 200 || us > 900) {
     state = 0;
     return false;
   }
@@ -728,6 +757,11 @@ void pollIR() {
     return;
   }
   rc5.decodePulse(now, us);
+  // The library reset itself (bad timing): drop the frame, no resync
+  if (rc5.state == 1 && rc5.bits == 1) {  // STATE_MID1, only the start bit
+    armed = false;
+    return;
+  }
   if (rc5.bits == 14) {
     armed = false;
     // S1 S2 T AAAAA CCCCCC; inverted S2 is command bit 6
@@ -743,7 +777,19 @@ void handleRC5(uint8_t address, uint8_t command) {
   Serial.println("IR: RC5 A:" + String(address) + " C:" + String(command));
 #endif
 
+#if START_MODULE_LEVEL
+  // The module is the only start authority; the onboard receiver stops
+  if (address != RC5_ADDR_COMP || command != stopCmd) return;
+#endif
+
   if (address == RC5_ADDR_PROG) {
+    // One corrupted or noise frame must not change stopCmd
+    static int progCmd = -1;
+    static uint32_t progAt = 0;
+    bool repeat = command == progCmd && millis() - progAt <= PROG_REPEAT_MS;
+    progCmd = command;
+    progAt = millis();
+    if (!repeat) return;
     stopCmd = command & 0xFE;
     irStarted = false;
     saveStopCmd = true;
@@ -800,6 +846,14 @@ void updateDisplay() {
   oled.update();
 }
 
+// Waiting state only: a frame blocks for milliseconds, never during the match
+void showWaiting() {
+  static uint32_t last = 0;
+  if (millis() - last < 100) return;
+  last = millis();
+  updateDisplay();
+}
+
 void drawSensorRect(int x, int y, bool filled) {
   if (filled) {
     oled.rect(x, y, x + 30, y + 7, OLED_FILL);
@@ -831,7 +885,7 @@ void setup() {
   pinMode(SEN_R, INPUT);
   pinMode(SEN_L, INPUT);
 
-  pinMode(START_PIN, START_ACTIVE_LOW ? INPUT_PULLUP : INPUT);
+  pinMode(START_PIN, START_ACTIVE_LOW ? INPUT_PULLUP : INPUT_PULLDOWN);
   startLevel = startActive();  // already active at boot is not a start
   // Stored STOP command with its complement; anything else = default
   EEPROM.begin(256);
@@ -873,6 +927,7 @@ void setup() {
   Wire1.setSDA(2);
   Wire1.setSCL(3);
   oled.init();
+  Wire1.setClock(400000);
   oled.clear();
   oled.setScale(1);
   oled.home();
@@ -936,12 +991,4 @@ void loop() {
     Serial.println("Attacking");
 #endif
   }
-
-#ifdef USE_DISPLAY
-  static uint32_t lastDisplayUpdate = 0;
-  if (millis() - lastDisplayUpdate > 100) {
-    lastDisplayUpdate = millis();
-    updateDisplay();
-  }
-#endif
 }
