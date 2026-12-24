@@ -38,6 +38,20 @@ GP9_RULE = [
 ]
 
 
+# Q2 gate (PWR_G) reaches GND through R32 47k when SW1 is ON, so "open" means "no short", not infinite resistance.
+XT30_CHECKS = [
+    "## After soldering XT30 and SW1 (battery disconnected)", "",
+    "Look for solder bridges, then check with a multimeter. Capacitors may make it beep or drift for a moment.", "",
+    "- [ ] XT30 GND pin to BAT_RAW (XT30 + pin): open (no short).",
+    "- [ ] PWR_G (SW1 middle pin) to GND, SW1 OFF: open (no short). With SW1 ON it reads about 47k (R32), which is correct.",
+    "- [ ] SW1 frame legs: no continuity to BAT_RAW, BAT_IN or GND.", "",
+]
+DRV_ORDER = [
+    "## Soldering order (DRV8874)", "",
+    "Solder U6/U7 exposed pads first with hot air / hot plate, then the bottom parts (C9/C10 sit under the drivers).", "",
+]
+
+
 def die(msg):
     print(f"ERROR: {msg}", file=sys.stderr)
     raise SystemExit(1)
@@ -163,10 +177,13 @@ def build(board):
     refs = {r["Designator"] for r in bom}
     assert {"R16", "R34", "J_SERVO1", "J_SERVO2"} <= refs, f"{board}: GP9 rule names a missing part"
     lines += GP9_RULE
+    if board == "DRV8874":
+        lines += DRV_ORDER
+    lines += XT30_CHECKS
     lines += [f"## {S_BOTTOM}", "", *smd_table(sec[S_BOTTOM]), ""]
     lines += ["**R31 470k and R32 47k must not be swapped** (swapped, the power switch Q2 stays off or partly on and overheats). "
               f"Find them by reference on `assembly_{board}_bottom.pdf`. Solder Q2 and C40 before fitting SW1, "
-              "put Kapton tape under SW1, and check that the SW1 frame has no continuity to BAT_IN or GND.", ""]
+              "put Kapton tape under SW1, and check that the SW1 frame has no continuity to BAT_RAW, BAT_IN or GND.", ""]
     lines += [f"## {S_TOP_HAND}", "", *smd_table(sec[S_TOP_HAND]), ""]
     if board == "DRV8874":
         lines += ["R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.0k (LCSC C21190).", ""]

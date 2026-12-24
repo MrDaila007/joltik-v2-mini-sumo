@@ -1,5 +1,5 @@
 Drill report for MiniSumo_DRV8874.kicad_pcb
-Created on 2026-12-23T04:57:17
+Created on 2026-12-24T05:00:55
 
 Copper Layer Stackup:
     =============================================================
@@ -12,8 +12,8 @@ Copper Layer Stackup:
 Drill file 'MiniSumo_DRV8874-PTH.drl' contains
     plated through holes:
     =============================================================
-    T1  0.300mm  0.0118"  (215 holes))
-    T2  0.400mm  0.0157"  (64 holes))
+    T1  0.300mm  0.0118"  (219 holes))
+    T2  0.400mm  0.0157"  (79 holes))
     T3  0.889mm  0.0350"  (25 holes))
     T4  0.914mm  0.0360"  (4 holes))
     T5  0.914mm  0.0360"  (23 holes))
@@ -25,7 +25,7 @@ Drill file 'MiniSumo_DRV8874-PTH.drl' contains
     T11  1.800mm  0.0709"  (2 holes)  (with 2 slots)
     T12  2.500mm  0.0984"  (2 holes))
 
-    Total plated holes count 354
+    Total plated holes count 373
 
 
 Drill file 'MiniSumo_DRV8874-NPTH.drl' contains

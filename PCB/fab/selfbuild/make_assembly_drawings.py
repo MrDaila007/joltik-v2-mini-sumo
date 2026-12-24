@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORK = ROOT / "fab/.work/selfbuild"
 BOARDS = ("TA6586", "DRV8874")
 # power-switch area is too crowded to label in place: shown enlarged below the board
-SWITCH = ("Q2", "R31", "R32", "R33", "C40", "C41")
+SWITCH = ("Q2", "R31", "R32", "R33", "C41")  # C40 sits away from the switch and is labelled in place
 
 def detail(b, box, line, text, mm, k=1.8):
     import pcbnew

@@ -13,6 +13,18 @@ Parts: 78 BOM rows. Bottom side SMD (solder by hand): 28, Top side SMD (solder b
 
 With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the U16 output. The tables below list every footprint of both builds.
 
+## Soldering order (DRV8874)
+
+Solder U6/U7 exposed pads first with hot air / hot plate, then the bottom parts (C9/C10 sit under the drivers).
+
+## After soldering XT30 and SW1 (battery disconnected)
+
+Look for solder bridges, then check with a multimeter. Capacitors may make it beep or drift for a moment.
+
+- [ ] XT30 GND pin to BAT_RAW (XT30 + pin): open (no short).
+- [ ] PWR_G (SW1 middle pin) to GND, SW1 OFF: open (no short). With SW1 ON it reads about 47k (R32), which is correct.
+- [ ] SW1 frame legs: no continuity to BAT_RAW, BAT_IN or GND.
+
 ## Bottom side SMD (solder by hand)
 
 | Done | Value | Package | Qty | Designators | LCSC | Polarity |
@@ -31,7 +43,7 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 | [ ] | 1k | R_0603_1608Metric | 1 | R33 | C21190 |  |
 | [ ] | 330R | R_0603_1608Metric | 1 | R34 | C23138 |  |
 
-**R31 470k and R32 47k must not be swapped** (swapped, the power switch Q2 stays off or partly on and overheats). Find them by reference on `assembly_DRV8874_bottom.pdf`. Solder Q2 and C40 before fitting SW1, put Kapton tape under SW1, and check that the SW1 frame has no continuity to BAT_IN or GND.
+**R31 470k and R32 47k must not be swapped** (swapped, the power switch Q2 stays off or partly on and overheats). Find them by reference on `assembly_DRV8874_bottom.pdf`. Solder Q2 and C40 before fitting SW1, put Kapton tape under SW1, and check that the SW1 frame has no continuity to BAT_RAW, BAT_IN or GND.
 
 ## Top side SMD (solder by hand)
 
