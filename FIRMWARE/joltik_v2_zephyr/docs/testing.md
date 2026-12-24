@@ -25,7 +25,7 @@ build_tests/zephyr/zephyr.exe
 
 west build -p -b native_sim/native/64 tests -d build_tests -- \
   -DDTC_OVERLAY_FILE=$PWD/tests/boards/native_sim.overlay \
-  -DCONFIG_JOLTIK_START_MODULE_LEVEL=y -DCONFIG_JOLTIK_START_ACTIVE_LOW=n
+  -DCONFIG_JOLTIK_START_MODULE_LEVEL=y -DCONFIG_JOLTIK_START_ACTIVE_LOW=y
 build_tests/zephyr/zephyr.exe
 ``` Expected output:
 
@@ -46,6 +46,7 @@ PROJECT EXECUTION SUCCESSFUL
 | Suite | File | What it tests |
 |---|---|---|
 | **test_rc5** | `test_rc5.c` | RC5 decoder state machine: reset, timing validation, short/long pulses, full frame decode |
+| **test_remote** | `test_remote.c` | RC5 address filter, start/stop commands, countdown policy |
 | **test_motors** | `test_motors.c` | Motor PWM: forward, reverse, turns, stop, value clamping |
 | **test_sensors** | `test_sensors.c` | Opponent GPIO read (all 4 + combined), line ADC read, threshold logic |
 | **test_servo** | `test_servo.c` | Servo angle: init, 0/90/180 degrees, clamping, sweep |

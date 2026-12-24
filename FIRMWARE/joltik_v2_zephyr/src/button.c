@@ -3,6 +3,7 @@
 #include <zephyr/logging/log.h>
 
 #include "button.h"
+#include "motors.h"
 
 LOG_MODULE_REGISTER(button, LOG_LEVEL_INF);
 
@@ -45,7 +46,7 @@ enum button_event button_poll(void)
 
 	/* Got first press, wait for possible second press */
 	int saved_count = press_count;
-	k_msleep(DOUBLE_CLICK_WINDOW_MS);
+	motors_sleep(DOUBLE_CLICK_WINDOW_MS);
 
 	if (press_count > saved_count) {
 		/* Second press arrived within window */

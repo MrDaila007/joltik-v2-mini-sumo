@@ -22,7 +22,7 @@ Line:     L=2850 R=3100  ring: L=yes R=yes
 
 ### motor drive / motor stop
 
-Direct motor control for testing.
+Direct motor control for testing. Bench build only (`-DCONFIG_JOLTIK_BENCH=y`): these commands are absent from the default (match) build, because they move the robot without a start signal. Never use a bench build in a match.
 
 ```
 uart:~$ motor drive 100 100     # both forward at ~40% speed
@@ -107,7 +107,7 @@ uart:~$ led 0 0 0          # off
 
 ### servo
 
-Set servo angle (for testing). Absent in `GP9=sensor` builds.
+Set servo angle (for testing). Bench build only (`CONFIG_JOLTIK_BENCH=y`); absent in `GP9=sensor` builds. The match build does not drive the servo at all.
 
 ```
 uart:~$ servo 0             # fully retracted

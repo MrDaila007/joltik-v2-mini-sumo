@@ -14,13 +14,35 @@ config JOLTIK_IR_REMOTE
 	help
 	  Enable RC5 infrared remote control for tactic selection and start/stop.
 
-config JOLTIK_START_ACTIVE_LOW
-	bool "Start input (GP4) is active-low"
-	default y
+config JOLTIK_RC5_ADDRESS
+	int "RC5 address of the team remote (-1 = learn)"
+	range -1 31
+	default -1
 	help
-	  y: onboard KEY3 pulls START to GND. A standard active-high start
-	  module needs n; KEY3 must then not be pressed while the module
-	  drives the line high.
+	  Only this address is obeyed. -1: the first RC5 address received
+	  after power-on is latched until reset. Set it for matches.
+
+config JOLTIK_RC5_CMD_START
+	int "RC5 command: start"
+	range 0 127
+	default 16
+	help
+	  16 = VOL+. An IR start moves at once, without the 5 s countdown.
+
+config JOLTIK_RC5_CMD_STOP
+	int "RC5 command: stop"
+	range 0 127
+	default 12
+	help
+	  12 = standby / power. Obeyed at any time. Commands 1-4 select the
+	  tactic, so start and stop must be other codes.
+
+config JOLTIK_BENCH
+	bool "Bench build: shell motor commands and servo motion"
+	default n
+	help
+	  Never for a match: 'motor drive' moves the robot without a start
+	  signal, and the servo moves at boot.
 
 config JOLTIK_START_MODULE_LEVEL
 	bool "Start input (GP4) is a level-driven start module"
@@ -28,9 +50,35 @@ config JOLTIK_START_MODULE_LEVEL
 	help
 	  y: GP4 going active starts at once, without the 5 s countdown (the
 	  module runs the referee countdown), and going inactive stops the
-	  robot. 20 ms debounce. A standard module also needs
-	  JOLTIK_START_ACTIVE_LOW=n.
+	  robot. 20 ms debounce. The polarity below must then be chosen
+	  explicitly. Preferred recipe, active-low / open-collector module:
+	    CONFIG_JOLTIK_START_MODULE_LEVEL=y
+	    CONFIG_JOLTIK_START_ACTIVE_LOW=y
+	  Active-high module:
+	    CONFIG_JOLTIK_START_MODULE_LEVEL=y
+	    CONFIG_JOLTIK_START_ACTIVE_HIGH=y
+	  R8 pulls START up to 3.3 V, so with an active-high module a lost
+	  wire reads as "start".
 	  n: momentary button (KEY3), edge starts, release is ignored.
+
+choice JOLTIK_START_POLARITY
+	prompt "Start input (GP4) polarity"
+	default JOLTIK_START_ACTIVE_LOW if !JOLTIK_START_MODULE_LEVEL
+	default JOLTIK_START_POLARITY_UNSET
+
+config JOLTIK_START_ACTIVE_LOW
+	bool "Active-low (KEY3; preferred for modules)"
+
+config JOLTIK_START_ACTIVE_HIGH
+	bool "Active-high"
+	help
+	  Do not press KEY3 while the module drives the line high.
+
+config JOLTIK_START_POLARITY_UNSET
+	bool "Not chosen (build error)"
+	depends on JOLTIK_START_MODULE_LEVEL
+
+endchoice
 
 choice JOLTIK_GP9
 	prompt "GP9 function"

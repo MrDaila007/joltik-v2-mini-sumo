@@ -22,6 +22,8 @@ static const struct gpio_dt_spec motor_right_dir =
 static const struct gpio_dt_spec motor_en =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, motor_en_gpios);
 static bool ready;
+static atomic_t stop_latch;
+static K_SEM_DEFINE(stop_sem, 0, 1);
 
 int motors_init(void)
 {
@@ -37,6 +39,7 @@ int motors_init(void)
 		return ret;
 	}
 	ready = false;
+	motors_stop_clear();
 
 	if (!pwm_is_ready_dt(&motor_left_pwm) ||
 	    !pwm_is_ready_dt(&motor_right_pwm)) {
@@ -96,10 +99,38 @@ void motors_enable(bool on)
 	if (!on) {
 		gpio_pin_set_dt(&motor_en, 0);
 		motors_stop();
-	} else if (ready) {
+	} else if (ready && !motors_stop_requested()) {
 		motors_stop();
 		gpio_pin_set_dt(&motor_en, 1);
-		k_msleep(2); /* DRV8874 nSLEEP wake-up (1 ms) */
+		motors_sleep(2); /* DRV8874 nSLEEP wake-up (1 ms) */
+	}
+}
+
+void motors_stop_request(void)
+{
+	atomic_set(&stop_latch, 1);
+	k_sem_give(&stop_sem);
+}
+
+void motors_stop_clear(void)
+{
+	atomic_set(&stop_latch, 0);
+	k_sem_reset(&stop_sem);
+}
+
+bool motors_stop_requested(void)
+{
+	return atomic_get(&stop_latch);
+}
+
+void motors_sleep(int32_t ms)
+{
+	k_timepoint_t end = sys_timepoint_calc(K_MSEC(ms));
+
+	/* The full time is slept either way: a stop only cuts the drivers */
+	if (k_sem_take(&stop_sem, K_MSEC(ms)) == 0) {
+		motors_enable(false);
+		k_sleep(sys_timepoint_timeout(end));
 	}
 }
 

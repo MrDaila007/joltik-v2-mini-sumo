@@ -155,3 +155,48 @@ ZTEST(motors, test_motor_enable)
 	zassert_equal(gpio_emul_output_get(gpio, 27), 0);
 	assert_speeds(0, 0);
 }
+
+static int en_during_sleep;
+
+static void stop_expiry(struct k_timer *timer)
+{
+	ARG_UNUSED(timer);
+	motors_stop_request();
+}
+
+static void sample_expiry(struct k_timer *timer)
+{
+	ARG_UNUSED(timer);
+	en_during_sleep = gpio_emul_output_get(
+		DEVICE_DT_GET(DT_NODELABEL(gpio0)), 27);
+}
+
+static K_TIMER_DEFINE(stop_timer, stop_expiry, NULL);
+static K_TIMER_DEFINE(sample_timer, sample_expiry, NULL);
+
+/* A stop from an ISR cuts MOTOR_EN while the owner sleeps, and stays latched */
+ZTEST(motors, test_stop_request_latches)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+
+	motors_stop_clear();
+	motors_enable(true);
+	zassert_equal(gpio_emul_output_get(gpio, 27), 1);
+
+	en_during_sleep = -1;
+	k_timer_start(&stop_timer, K_MSEC(10), K_NO_WAIT);
+	k_timer_start(&sample_timer, K_MSEC(30), K_NO_WAIT);
+	int64_t before = k_uptime_get();
+
+	motors_sleep(100);
+	zassert_true(k_uptime_get() - before >= 100, "sleeps the full time");
+	zassert_equal(en_during_sleep, 0, "disabled before the sleep ended");
+
+	motors_enable(true);
+	zassert_equal(gpio_emul_output_get(gpio, 27), 0, "latched");
+
+	motors_stop_clear();
+	motors_enable(true);
+	zassert_equal(gpio_emul_output_get(gpio, 27), 1);
+	motors_enable(false);
+}

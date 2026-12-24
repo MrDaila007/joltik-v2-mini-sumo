@@ -28,11 +28,11 @@ make display
 - **Combat state machine** — search / attack / backoff with 4 configurable start tactics
 - **4 opponent sensors** (IR, active-low), plus an optional front-centre one on GP9 + **2 line sensors** (ADC)
 - **WS2812 LED** — color-coded robot state
-- **RC5 IR remote** — tactic selection and start/stop (dedicated thread)
-- **Servo** — plow deployment (0-180 degrees); not available with `GP9=sensor`
+- **RC5 IR remote** — tactic selection, separate start and stop commands, one accepted address (see [pinout](docs/pinout.md#ir-remote-rc5))
+- **Servo** — plow deployment (0-180 degrees), driven only with `CONFIG_JOLTIK_BENCH=y`; not available with `GP9=sensor`
 - **Button** — single click start/stop, double click cycle tactics
 - **Persistent settings** — speeds, tactic, line threshold saved to flash (NVS)
-- **USB shell** — live sensor readout, motor test, config tuning (115200 baud)
+- **USB shell** — live sensor readout, motor test (bench build), config tuning (115200 baud)
 - **Optional OLED** — SSD1306 128x32 via I2C (`CONFIG_JOLTIK_DISPLAY=y`)
 - **Unit tests** — 7 test suites on native_sim
 

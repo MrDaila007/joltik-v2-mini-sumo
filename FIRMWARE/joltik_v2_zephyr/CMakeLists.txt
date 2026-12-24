@@ -11,6 +11,7 @@ target_sources(app PRIVATE
     src/tactics.c
     src/button.c
     src/rc5.c
+    src/remote.c
     src/shell_cmds.c
     src/settings.c
 )

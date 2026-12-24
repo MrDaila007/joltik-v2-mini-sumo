@@ -37,11 +37,11 @@ void backoff(uint8_t dir)
 	/* Reverse */
 	drive(-g_settings.breakout_speed, -g_settings.breakout_speed);
 	LOG_DBG("Reverse");
-	k_msleep(200);
+	motors_sleep(200);
 
 	/* Brief stop */
 	motors_stop();
-	k_msleep(50);
+	motors_sleep(50);
 
 	/* Rotate away from edge */
 	if (dir == DIR_LEFT) {
@@ -51,23 +51,23 @@ void backoff(uint8_t dir)
 		drive(g_settings.rotate_speed, -g_settings.rotate_speed);
 		LOG_DBG("Backoff right");
 	}
-	k_msleep(100);
+	motors_sleep(100);
 
 	/* Look for opponent during rotation */
 	int64_t deadline = k_uptime_get() + 200;
 	while (k_uptime_get() < deadline) {
 		if (opponent_detected()) {
 			motors_stop();
-			k_msleep(50);
+			motors_sleep(50);
 			LOG_DBG("Backoff: opponent found");
 			return;
 		}
-		k_sleep(K_MSEC(1));
+		motors_sleep(1);
 	}
 
 	/* No opponent found, move forward */
 	drive(g_settings.straight_speed, g_settings.straight_speed);
-	k_msleep(100);
+	motors_sleep(100);
 }
 
 void wait_for_front(int64_t since)
@@ -84,7 +84,7 @@ void wait_for_front(int64_t since)
 			backoff(DIR_LEFT);
 			break;
 		}
-		k_sleep(K_MSEC(1));
+		motors_sleep(1);
 	}
 }
 

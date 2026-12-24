@@ -18,7 +18,7 @@ tests:
     integration_platforms:
       - native_sim
     extra_args:
-      - CONFIG_JOLTIK_START_ACTIVE_LOW=n
+      - CONFIG_JOLTIK_START_ACTIVE_HIGH=y
   joltik.unit_tests.start_module_level:
     platform_allow:
       - native_sim
@@ -27,7 +27,24 @@ tests:
       - native_sim
     extra_args:
       - CONFIG_JOLTIK_START_MODULE_LEVEL=y
-      - CONFIG_JOLTIK_START_ACTIVE_LOW=n
+      - CONFIG_JOLTIK_START_ACTIVE_LOW=y
+  joltik.unit_tests.start_module_level_active_high:
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim
+    extra_args:
+      - CONFIG_JOLTIK_START_MODULE_LEVEL=y
+      - CONFIG_JOLTIK_START_ACTIVE_HIGH=y
+  joltik.unit_tests.rc5_fixed_address:
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim
+    extra_args:
+      - CONFIG_JOLTIK_RC5_ADDRESS=5
   joltik.unit_tests.gp9_centre_sensor:
     platform_allow:
       - native_sim

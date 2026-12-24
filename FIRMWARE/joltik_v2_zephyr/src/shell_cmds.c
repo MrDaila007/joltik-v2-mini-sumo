@@ -23,7 +23,8 @@ static int cmd_sensors(const struct shell *sh, size_t argc, char **argv)
 }
 SHELL_CMD_REGISTER(sensors, NULL, "Read all sensor values", cmd_sensors);
 
-/* ---- motor ---- */
+/* ---- motor (bench only) ---- */
+#ifdef CONFIG_JOLTIK_BENCH
 static int cmd_motor_drive(const struct shell *sh, size_t argc, char **argv)
 {
 	if (argc != 3) {
@@ -32,6 +33,7 @@ static int cmd_motor_drive(const struct shell *sh, size_t argc, char **argv)
 	}
 	int left = atoi(argv[1]);
 	int right = atoi(argv[2]);
+	motors_stop_clear();
 	motors_enable(true);
 	drive(left, right);
 	shell_print(sh, "Driving: left=%d right=%d", left, right);
@@ -51,6 +53,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(sub_motor,
 	SHELL_SUBCMD_SET_END
 );
 SHELL_CMD_REGISTER(motor, &sub_motor, "Motor commands", NULL);
+#endif
 
 /* ---- tactic ---- */
 extern struct robot_settings g_settings;
@@ -172,8 +175,8 @@ static int cmd_led(const struct shell *sh, size_t argc, char **argv)
 }
 SHELL_CMD_REGISTER(led, NULL, "led <r> <g> <b> - set LED color", cmd_led);
 
-#ifdef CONFIG_JOLTIK_GP9_SERVO
-/* ---- servo ---- */
+#if defined(CONFIG_JOLTIK_GP9_SERVO) && defined(CONFIG_JOLTIK_BENCH)
+/* ---- servo (bench only) ---- */
 static int cmd_servo(const struct shell *sh, size_t argc, char **argv)
 {
 	if (argc != 2) {

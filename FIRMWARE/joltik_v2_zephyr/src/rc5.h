@@ -8,7 +8,6 @@
 #define RC5_CMD_TACTIC_2  2
 #define RC5_CMD_TACTIC_3  3
 #define RC5_CMD_TACTIC_4  4
-#define RC5_CMD_POWER     12
 
 struct rc5_message {
 	uint8_t toggle;

@@ -10,6 +10,7 @@ target_sources(app PRIVATE
     # Test files
     src/main.c
     src/test_rc5.c
+    src/test_remote.c
     src/test_motors.c
     src/test_sensors.c
     src/test_settings.c
@@ -18,6 +19,7 @@ target_sources(app PRIVATE
 
     # Source under test
     ${APP_SRC}/rc5.c
+    ${APP_SRC}/remote.c
     ${APP_SRC}/motors.c
     ${APP_SRC}/sensors.c
     ${APP_SRC}/settings.c

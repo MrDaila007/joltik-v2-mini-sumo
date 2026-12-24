@@ -15,10 +15,10 @@ static void start_routine(void)
 
 	/* Initial charge forward */
 	drive(g_settings.straight_speed, g_settings.straight_speed);
-	k_msleep(150);
+	motors_sleep(150);
 
 	motors_stop();
-	k_msleep(50);
+	motors_sleep(50);
 
 	/* Briefly search for opponent */
 	wait_for_front(k_uptime_get());
@@ -35,23 +35,23 @@ void tactics_execute(uint8_t tactic_id)
 
 	case 1: /* Reverse start */
 		drive(-g_settings.max_speed + 10, -g_settings.max_speed);
-		k_msleep(400);
+		motors_sleep(400);
 		drive(-g_settings.rotate_speed, g_settings.rotate_speed);
-		k_msleep(150);
+		motors_sleep(150);
 		motors_stop();
-		k_msleep(50);
+		motors_sleep(50);
 		start_routine();
 		break;
 
 	case 2: /* Left sweep */
 		drive(-g_settings.search_speed, g_settings.search_speed);
-		k_msleep(300);
+		motors_sleep(300);
 		start_routine();
 		break;
 
 	case 3: /* Right sweep */
 		drive(g_settings.search_speed, -g_settings.search_speed);
-		k_msleep(300);
+		motors_sleep(300);
 		start_routine();
 		break;
 

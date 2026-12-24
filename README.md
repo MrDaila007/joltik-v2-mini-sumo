@@ -76,7 +76,7 @@ west flash          # or copy build/zephyr/zephyr.uf2 to the RP2040 in bootloade
 - **4 start tactics**: straight charge, reverse start, left sweep, right sweep
 - **WS2812 LED status**: white = waiting, green = searching, blue = attacking, red = edge
 - **Button**: single click = start/stop, double click = cycle tactics
-- **IR remote** (RC5): tactic selection and start/stop (processed on RP2040 second core)
+- **IR remote** (RC5): tactic selection, separate start (VOL+) and stop (standby) commands from one accepted address; IR start moves at once (decoded on the RP2040 second core)
 - **Servo**: pin 9, plow deployment
 - **Optional OLED**: `#define USE_DISPLAY` — sensor states, tactic, IR commands
 - **Serial debug**: `#define DEBUG_ENABLE` (115200 baud)

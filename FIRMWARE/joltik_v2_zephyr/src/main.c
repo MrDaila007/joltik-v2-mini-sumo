@@ -3,6 +3,9 @@
  *
  * State machine: WAITING -> countdown -> tactics -> combat loop
  * IR remote handled in dedicated thread via k_msgq.
+ *
+ * The main thread alone drives the motors and MOTOR_EN; the IR thread and the
+ * start-module timer only latch stop requests and post events.
  */
 
 #include <zephyr/kernel.h>
@@ -17,20 +20,18 @@
 #include "tactics.h"
 #include "button.h"
 #include "rc5.h"
+#include "remote.h"
 #include "settings.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
 /* Shared state between main thread, IR thread, and button */
-static atomic_t running = ATOMIC_INIT(0);
 static atomic_t current_tactic = ATOMIC_INIT(0);
+static atomic_t tactic_ack = ATOMIC_INIT(0);
 static K_EVENT_DEFINE(start_event);
 
-#define EVENT_START  BIT(0) /* IR */
-#define EVENT_MODULE BIT(1) /* level-driven start module */
-
-/* The current run was started by the module: no countdown */
-static bool module_start;
+/* EVENT_* that started the current run; 0 = button / KEY3 */
+static uint32_t start_events;
 
 /* Level-driven start module, polled from the system timer ISR */
 static void start_module_tick(struct k_timer *timer)
@@ -43,10 +44,7 @@ static void start_module_tick(struct k_timer *timer)
 		k_event_post(&start_event, EVENT_MODULE);
 	} else if (edge < 0) {
 		k_event_clear(&start_event, EVENT_MODULE);
-		if (atomic_get(&running)) {
-			atomic_set(&running, 0);
-			motors_enable(false);
-		}
+		motors_stop_request();
 	}
 }
 
@@ -62,22 +60,23 @@ static bool start_requested(void)
 				       false, K_NO_WAIT);
 
 	k_event_clear(&start_event, events);
-	module_start = events & EVENT_MODULE;
+	start_events = events;
 	return edge || events;
 }
 
 static void enter_running(void)
 {
-	atomic_set(&running, 1);
-	/* The module may have dropped before `running` was set */
-	if (module_start && !start_module_active()) {
-		atomic_set(&running, 0);
+	motors_stop_clear();
+	/* The module may have dropped before the latch was cleared */
+	if ((start_events & EVENT_MODULE) && !start_module_active()) {
+		motors_stop_request();
 	}
 }
 
 /* ==================== IR Thread ==================== */
 #define IR_STACK_SIZE 1024
-#define IR_PRIORITY   5
+/* Above main: the combat loop must not starve the stop command */
+#define IR_PRIORITY   -2
 
 static void ir_thread_entry(void *p1, void *p2, void *p3)
 {
@@ -97,33 +96,21 @@ static void ir_thread_entry(void *p1, void *p2, void *p3)
 		LOG_INF("IR: addr=%u cmd=%u toggle=%u",
 			msg.address, msg.command, msg.toggle);
 
-		switch (msg.command) {
-		case RC5_CMD_TACTIC_1:
-		case RC5_CMD_TACTIC_2:
-		case RC5_CMD_TACTIC_3:
-		case RC5_CMD_TACTIC_4:
+		switch (remote_decode(&msg)) {
+		case REMOTE_TACTIC:
 			atomic_set(&current_tactic, msg.command - 1);
-			led_set_state(STATE_TACTIC_SELECT);
-			k_msleep(100);
+			atomic_set(&tactic_ack, 1);
 			break;
-
-		case RC5_CMD_POWER: {
-			/* A held key repeats every 114 ms: act on the first frame only */
-			static int64_t last_power;
-			bool repeat = k_uptime_get() - last_power < 500;
-
-			last_power = k_uptime_get();
-			if (repeat) {
-				break;
-			}
-			if (atomic_get(&running)) {
-				atomic_set(&running, 0);
-				motors_enable(false);
-			} else {
-				k_event_post(&start_event, EVENT_START);
-			}
+		case REMOTE_START:
+			/* Ignored while running: stop_robot() drops it */
+			k_event_post(&start_event, EVENT_START);
 			break;
-		}
+		case REMOTE_STOP:
+			k_event_clear(&start_event, EVENT_START);
+			motors_stop_request();
+			break;
+		case REMOTE_IGNORE:
+			break;
 		}
 	}
 }
@@ -131,21 +118,30 @@ static void ir_thread_entry(void *p1, void *p2, void *p3)
 K_THREAD_DEFINE(ir_tid, IR_STACK_SIZE, ir_thread_entry,
 		NULL, NULL, NULL, IR_PRIORITY, 0, 0);
 
+/* Tactic chosen on the remote: flash it from the main thread */
+static void show_remote_tactic(void)
+{
+	if (atomic_cas(&tactic_ack, 1, 0)) {
+		led_set_state(STATE_TACTIC_SELECT);
+		k_msleep(100);
+		led_set_state(STATE_WAITING);
+	}
+}
+
 /* ==================== Stop & Tactic Select ==================== */
 static void stop_robot(void)
 {
-	atomic_set(&running, 0);
 	motors_enable(false);
 	combat_reset_count();
 	LOG_INF("STOPPED");
 
 	/* Drop requests from before the stop */
-	module_start = false;
+	start_events = 0;
 	k_event_clear(&start_event, EVENT_START | EVENT_MODULE);
 	start_arm();
 
 	/* Blink white, wait for restart */
-	while (!atomic_get(&running)) {
+	while (1) {
 		enum button_event evt = button_poll();
 
 		if (evt == BTN_SINGLE) {
@@ -171,6 +167,8 @@ static void stop_robot(void)
 			break;
 		}
 
+		show_remote_tactic();
+
 		/* Non-blocking blink: the start input needs frequent polling */
 		if ((k_uptime_get() / 500) % 2) {
 			led_off();
@@ -184,27 +182,23 @@ static void stop_robot(void)
 }
 
 /*
- * 5-second countdown (none for a start-module start), then enable the drivers
- * unless stopped meanwhile.
+ * 5 s countdown for button / KEY3 starts only (IR and start module move at
+ * once), then enable the drivers unless stopped meanwhile.
  */
 static void countdown(void)
 {
-	for (int i = module_start ? 0 : 5; i > 0 && atomic_get(&running); i--) {
+	for (int i = start_countdown_s(start_events);
+	     i > 0 && !motors_stop_requested(); i--) {
 		LOG_INF("Countdown: %d", i);
 		if (i % 2) {
 			led_set_state(STATE_COUNTDOWN);
 		} else {
 			led_off();
 		}
-		k_msleep(1000);
+		motors_sleep(1000);
 	}
-	if (atomic_get(&running)) {
-		motors_enable(true);
-	}
-	/* A stop from the timer or IR thread may have raced the enable */
-	if (!atomic_get(&running)) {
-		motors_enable(false);
-	}
+	/* Refused while a stop is latched */
+	motors_enable(true);
 }
 
 /* ==================== Main ==================== */
@@ -230,7 +224,8 @@ int main(void)
 		LOG_ERR("LED init failed: %d", ret);
 	}
 
-#ifdef CONFIG_JOLTIK_GP9_SERVO
+	/* Servo motion before the start is bench-only */
+#if defined(CONFIG_JOLTIK_GP9_SERVO) && defined(CONFIG_JOLTIK_BENCH)
 	ret = servo_init();
 	if (ret) {
 		LOG_ERR("Servo init failed: %d", ret);
@@ -295,6 +290,7 @@ int main(void)
 			break;
 		}
 
+		show_remote_tactic();
 		k_msleep(50);
 	}
 
@@ -311,20 +307,11 @@ int main(void)
 	LOG_INF("Combat loop started");
 
 	while (1) {
-		/* Button press stops the robot */
+		/* Button press or a latched stop (IR, module) */
 		enum button_event evt = button_poll();
-		if (evt == BTN_SINGLE) {
+		if (evt == BTN_SINGLE || motors_stop_requested()) {
 			stop_robot();
 			/* Restart with tactics */
-			tactic = atomic_get(&current_tactic);
-			countdown();
-			tactics_execute(tactic);
-			continue;
-		}
-
-		/* IR-triggered stop */
-		if (!atomic_get(&running)) {
-			stop_robot();
 			tactic = atomic_get(&current_tactic);
 			countdown();
 			tactics_execute(tactic);

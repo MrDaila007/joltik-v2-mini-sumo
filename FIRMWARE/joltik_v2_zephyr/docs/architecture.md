@@ -11,7 +11,8 @@ main.c ─────── State machine, init, main loop
   ├── led        WS2812 color by state
   ├── servo      Plow angle (0-180)
   ├── button     Single/double click detection
-  ├── rc5        RC5 IR decoder (separate thread)
+  ├── rc5        RC5 IR decoder
+  ├── remote     RC5 address filter, start/stop mapping, countdown policy
   ├── settings   NVS flash persistence
   ├── shell_cmds Debug commands over USB
   └── display    Optional SSD1306 OLED
@@ -21,8 +22,8 @@ main.c ─────── State machine, init, main loop
 
 | Thread | Stack | Priority | Role |
 |---|---|---|---|
-| **main** | 4096 B | 0 (preemptive) | State machine, combat loop |
-| **ir_thread** | 1024 B | 5 (cooperative) | RC5 message dispatch (tactic select / power toggle) |
+| **main** | 4096 B | 0 (preemptive) | State machine, combat loop; only owner of motors and MOTOR_EN |
+| **ir_thread** | 1024 B | -2 (cooperative) | RC5 message dispatch (flags only: tactic, start, stop) |
 | **system workqueue** | 2048 B | — | Deferred LED updates, display refresh |
 
 ## State Machine
@@ -34,7 +35,7 @@ main.c ─────── State machine, init, main loop
                  └────┬─────┘
                       │ start event
                  ┌────▼─────┐
-                 │COUNTDOWN │ LED: green, 5 sec (1s per count)
+                 │COUNTDOWN │ LED: green, 5 s; button / KEY3 only (IR and module: none)
                  └────┬─────┘
                       │
                  ┌────▼─────┐
@@ -66,6 +67,8 @@ main.c ─────── State machine, init, main loop
                  │ WAITING  │ motors stop
                  └──────────┘
 ```
+
+The IR thread and the start-module timer never touch the drivers. They latch a stop (`motors_stop_request()`), which the main thread applies at once, also from inside `motors_sleep()`. Restarts follow the same rules as the first start.
 
 ## Attack Priority
 

@@ -28,6 +28,10 @@ static bool module_level; /* debounced */
 static int64_t module_since; /* last poll that agreed with module_level */
 static bool start_active(void);
 
+BUILD_ASSERT(!IS_ENABLED(CONFIG_JOLTIK_START_POLARITY_UNSET),
+	     "Level start module: set CONFIG_JOLTIK_START_ACTIVE_LOW=y (preferred) "
+	     "or CONFIG_JOLTIK_START_ACTIVE_HIGH=y");
+
 /* GP9 front-centre sensor; devicetree and Kconfig must agree */
 BUILD_ASSERT(DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, sensor_c_gpios) ==
 	     IS_ENABLED(CONFIG_JOLTIK_GP9_CENTRE_SENSOR) &&

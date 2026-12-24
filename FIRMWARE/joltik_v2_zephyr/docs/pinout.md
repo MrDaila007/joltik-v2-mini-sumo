@@ -26,9 +26,26 @@ RP2040-Zero pinout for the Joltik V2 sumo board. Defined in `boards/rp2040_zero.
 
 ## Start Input
 
-GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a button click or the IR power command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. A standard active-high start module needs `CONFIG_JOLTIK_START_ACTIVE_LOW=n`; do not press KEY3 while the module drives the line high. By default (momentary button) going inactive does not stop the robot.
+GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a button click or the IR start command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. By default (momentary button) going inactive does not stop the robot, and the start has the 5 s countdown.
 
-For a level-driven start module set `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (with `START_ACTIVE_LOW=n` for a standard module): GP4 going active starts at once without the 5 s countdown, going inactive stops the robot (MOTOR_EN low) and it waits for a new edge. Both edges are debounced 20 ms. Button and IR starts keep the countdown. Without a connected module do not press KEY3 in this mode with `START_ACTIVE_LOW=n`: R8 holds the line high, so releasing KEY3 starts the robot at once.
+For a level-driven start module set `CONFIG_JOLTIK_START_MODULE_LEVEL=y`: GP4 going active starts at once without the countdown, going inactive stops the robot (MOTOR_EN low), and it waits for a new edge. Both edges are debounced 20 ms. The polarity must then be chosen explicitly, otherwise the build fails.
+
+| Recipe | Kconfig | Arduino |
+|---|---|---|
+| **Preferred**: active-low / open-collector module | `CONFIG_JOLTIK_START_MODULE_LEVEL=y`, `CONFIG_JOLTIK_START_ACTIVE_LOW=y` | `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=1` |
+| Active-high module | `CONFIG_JOLTIK_START_MODULE_LEVEL=y`, `CONFIG_JOLTIK_START_ACTIVE_HIGH=y` | `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=0` |
+
+R8 is a pull-up to 3.3 V. With an active-high module a lost signal wire therefore reads as "start", and no stop can arrive. With an active-low module a lost wire reads as idle (stop). With an active-high module do not press KEY3 while the module drives the line high; with no module connected, releasing KEY3 starts the robot at once.
+
+## IR Remote (RC5)
+
+| Action | Command | Kconfig |
+|---|---|---|
+| Start (at once, no countdown) | 16 (VOL+) | `CONFIG_JOLTIK_RC5_CMD_START` |
+| Stop (any time) | 12 (standby) | `CONFIG_JOLTIK_RC5_CMD_STOP` |
+| Tactic 0-3 | 1-4 | fixed |
+
+Only one address is obeyed: `CONFIG_JOLTIK_RC5_ADDRESS` (0-31). The default -1 latches the first address received after power-on until reset, so another remote heard first would lock ours out. Set the address for matches. Arduino: `RC5_ADDRESS`, `RC5_CMD_START`, `RC5_CMD_STOP`, same defaults.
 
 ## PWM Notes
 
