@@ -26,26 +26,47 @@ RP2040-Zero pinout for the Joltik V2 sumo board. Defined in `boards/rp2040_zero.
 
 ## Start Input
 
-GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a button click or the IR start command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. By default (momentary button) going inactive does not stop the robot, and the start has the 5 s countdown.
+GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a KEY1 bench start or the IR start command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. By default (momentary button) going inactive does not stop the robot, and the start has the 5 s countdown.
 
 For a level-driven start module set `CONFIG_JOLTIK_START_MODULE_LEVEL=y`: GP4 going active starts at once without the countdown, going inactive stops the robot (MOTOR_EN low), and it waits for a new edge. Both edges are debounced 20 ms. The polarity must then be chosen explicitly, otherwise the build fails.
 
 | Recipe | Kconfig | Arduino |
 |---|---|---|
-| **Preferred**: active-low / open-collector module | `CONFIG_JOLTIK_START_MODULE_LEVEL=y`, `CONFIG_JOLTIK_START_ACTIVE_LOW=y` | `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=1` |
-| Active-high module | `CONFIG_JOLTIK_START_MODULE_LEVEL=y`, `CONFIG_JOLTIK_START_ACTIVE_HIGH=y` | `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=0` |
+| Active-low / open-collector module | `CONFIG_JOLTIK_START_MODULE_LEVEL=y`, `CONFIG_JOLTIK_START_ACTIVE_LOW=y` | `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=1` |
+| Active-high module, incl. startmodule.com (board change needed, see below) | `CONFIG_JOLTIK_START_MODULE_LEVEL=y`, `CONFIG_JOLTIK_START_ACTIVE_HIGH=y` | `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=0` |
 
-R8 is a pull-up to 3.3 V. With an active-high module a lost signal wire therefore reads as "start", and no stop can arrive. With an active-low module a lost wire reads as idle (stop). With an active-high module do not press KEY3 while the module drives the line high; with no module connected, releasing KEY3 starts the robot at once.
+Any start module uses level mode; edge mode is the KEY3 bench start only. R8 is a pull-up to 3.3 V, so with an active-low module a lost wire reads as idle (stop). An active-high module needs R8 replaced by a 10k pull-down from START to GND and KEY3 unused: with R8 fitted a lost signal wire reads as "start", and no stop can arrive.
 
 ## IR Remote (RC5)
 
-| Action | Command | Kconfig |
-|---|---|---|
-| Start (at once, no countdown) | 16 (VOL+) | `CONFIG_JOLTIK_RC5_CMD_START` |
-| Stop (any time) | 12 (standby) | `CONFIG_JOLTIK_RC5_CMD_STOP` |
-| Tactic 0-3 | 1-4 | fixed |
+The onboard TSOP receives the robot-sumo start module remote ([startmodule.com](http://www.startmodule.com), [source](https://github.com/p1rse/robot-sumo-start-module)). No configuration; `CONFIG_JOLTIK_IR_REMOTE=n` turns it off.
 
-Only one address is obeyed: `CONFIG_JOLTIK_RC5_ADDRESS` (0-31). The default -1 latches the first address received after power-on until reset, so another remote heard first would lock ours out. Set the address for matches. Arduino: `RC5_ADDRESS`, `RC5_CMD_START`, `RC5_CMD_STOP`, same defaults.
+| RC5 address | Command | Effect |
+|---|---|---|
+| 0x0B (programming) | any | `stop_cmd = command & 0xFE`, stored in flash, LED double flash, back to waiting |
+| 0x07 (competition) | `stop_cmd + 1` | start at once, no countdown |
+| 0x07 (competition) | `stop_cmd` | stop, final until power cycle (red blink; button and every frame ignored) |
+
+Other addresses are ignored. `stop_cmd` is 0x04 until programmed. One IR start is accepted per power-on or programming: after a button stop a repeated START does nothing. Arduino: same protocol, stored with the EEPROM library.
+
+### Tactic remote (NEC)
+
+The same TSOP also decodes a generic 17-key NEC remote (HX1838, "car MP3" type). Keys 1-4 select tactic 1-4 (IDs 0-3), the LED flashes the number. Accepted only while waiting before the start: ignored during the countdown, while running, after an accepted IR start and after the referee STOP. It never starts or stops the robot. Repeat codes are ignored.
+
+**Assumed codes, not verified on the owner's remote** (address 0x00): 1=0x45 2=0x46 3=0x47 4=0x44 5=0x40 6=0x43 7=0x07 8=0x15 9=0x09 0=0x19 *=0x16 #=0x0D up=0x18 down=0x52 left=0x08 right=0x5A OK=0x1C. Check them in the `IR: NEC` log line (USB console; Arduino `DEBUG_ENABLE`) and edit the table in `src/remote.c` / the sketch.
+
+## Button (KEY1)
+
+| State | Press | Effect |
+|---|---|---|
+| Waiting | short (< 1 s) | next tactic, LED flashes its number |
+| Waiting | hold 1 s | bench start, 5 s countdown |
+| Countdown or running | any | stop |
+| After referee STOP | any | nothing until power cycle |
+
+## External Start Module
+
+The prebuilt startmodule.com module has a push-pull **active-high** START output (HIGH = started). Recipe: `CONFIG_JOLTIK_START_MODULE_LEVEL=y` + `CONFIG_JOLTIK_START_ACTIVE_HIGH=y` (Arduino `START_MODULE_LEVEL=1`, `START_ACTIVE_LOW=0`), R8 replaced by a 10k pull-down, KEY3 unused. **The cable must swap pins 1 and 3**: module JP1 is 1=START, 2=GND, 3=VCC_IN; our header is 1=3V3, 2=GND, 3=START. Confirm the module runs from 3.3 V.
 
 ## PWM Notes
 

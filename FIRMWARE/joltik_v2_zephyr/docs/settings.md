@@ -7,6 +7,7 @@ Robot parameters are stored in flash via Zephyr NVS (Non-Volatile Storage) and p
 | Parameter | Default | Range | Description |
 |---|---|---|---|
 | `current_tactic` | 0 | 0-3 | Start tactic (straight / reverse / left / right) |
+| `stop_cmd` | 4 | even, 0-126 | Start module STOP command, set by the remote (address 0x0B) |
 | `line_threshold` | 2000 | 0-4095 | ADC threshold for ring edge detection |
 | `max_speed` | 200 | 0-255 | Ram speed when all sensors triggered |
 | `straight_speed` | 125 | 0-255 | Forward speed after tactic |
@@ -22,6 +23,7 @@ Settings are stored under the `joltik` namespace:
 | Key | Type | Mapped to |
 |---|---|---|
 | `joltik/tactic` | uint8 | `current_tactic` |
+| `joltik/stop_cmd` | uint8 | `stop_cmd` |
 | `joltik/threshold` | uint16 | `line_threshold` |
 | `joltik/max_spd` | uint8 | `max_speed` |
 | `joltik/str_spd` | uint8 | `straight_speed` |

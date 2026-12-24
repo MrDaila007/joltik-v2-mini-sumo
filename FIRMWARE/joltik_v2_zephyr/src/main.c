@@ -27,8 +27,6 @@ LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
 /* Shared state between main thread, IR thread, and button */
 static atomic_t current_tactic = ATOMIC_INIT(0);
-static atomic_t tactic_ack = ATOMIC_INIT(0);
-static K_EVENT_DEFINE(start_event);
 
 /* EVENT_* that started the current run; 0 = button / KEY3 */
 static uint32_t start_events;
@@ -38,14 +36,7 @@ static void start_module_tick(struct k_timer *timer)
 {
 	ARG_UNUSED(timer);
 
-	int edge = start_module_poll(k_uptime_get());
-
-	if (edge > 0) {
-		k_event_post(&start_event, EVENT_MODULE);
-	} else if (edge < 0) {
-		k_event_clear(&start_event, EVENT_MODULE);
-		motors_stop_request();
-	}
+	start_module_edge(start_module_poll(k_uptime_get()));
 }
 
 static K_TIMER_DEFINE(start_timer, start_module_tick, NULL);
@@ -56,24 +47,13 @@ static bool start_requested(void)
 	/* In level mode the input is handled by start_module_tick() */
 	bool edge = !IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) &&
 		    start_triggered();
-	uint32_t events = k_event_wait(&start_event, EVENT_START | EVENT_MODULE,
-				       false, K_NO_WAIT);
 
-	k_event_clear(&start_event, events);
-	start_events = events;
-	return edge || events;
-}
-
-static void enter_running(void)
-{
-	motors_stop_clear();
-	/* The module may have dropped before the latch was cleared */
-	if ((start_events & EVENT_MODULE) && !start_module_active()) {
-		motors_stop_request();
-	}
+	start_events = start_events_take();
+	return edge || start_events;
 }
 
 /* ==================== IR Thread ==================== */
+#ifdef CONFIG_JOLTIK_IR_REMOTE
 #define IR_STACK_SIZE 1024
 /* Above main: the combat loop must not starve the stop command */
 #define IR_PRIORITY   -2
@@ -93,99 +73,114 @@ static void ir_thread_entry(void *p1, void *p2, void *p3)
 			continue;
 		}
 
-		LOG_INF("IR: addr=%u cmd=%u toggle=%u",
-			msg.address, msg.command, msg.toggle);
+		LOG_INF("IR: %s addr=0x%02x cmd=0x%02x", msg.nec ? "NEC" : "RC5",
+			msg.address, msg.command);
 
-		switch (remote_decode(&msg)) {
-		case REMOTE_TACTIC:
-			atomic_set(&current_tactic, msg.command - 1);
-			atomic_set(&tactic_ack, 1);
-			break;
-		case REMOTE_START:
-			/* Ignored while running: stop_robot() drops it */
-			k_event_post(&start_event, EVENT_START);
-			break;
-		case REMOTE_STOP:
-			k_event_clear(&start_event, EVENT_START);
-			motors_stop_request();
-			break;
-		case REMOTE_IGNORE:
-			break;
-		}
+		remote_apply(remote_decode(&msg));
 	}
 }
 
 K_THREAD_DEFINE(ir_tid, IR_STACK_SIZE, ir_thread_entry,
 		NULL, NULL, NULL, IR_PRIORITY, 0, 0);
-
-/* Tactic chosen on the remote: flash it from the main thread */
-static void show_remote_tactic(void)
-{
-	if (atomic_cas(&tactic_ack, 1, 0)) {
-		led_set_state(STATE_TACTIC_SELECT);
-		k_msleep(100);
-		led_set_state(STATE_WAITING);
-	}
-}
+#endif /* CONFIG_JOLTIK_IR_REMOTE */
 
 /* ==================== Stop & Tactic Select ==================== */
-static void stop_robot(void)
+/* Flashes tactic number = id + 1 */
+static void select_tactic(uint8_t t, int64_t *flash_until)
 {
-	motors_enable(false);
-	combat_reset_count();
-	LOG_INF("STOPPED");
+	atomic_set(&current_tactic, t);
+	g_settings.current_tactic = t;
+	LOG_INF("Tactic %u", t + 1);
+	*flash_until = k_uptime_get() + (t + 1) * 300;
+}
 
-	/* Drop requests from before the stop */
+/*
+ * First start and every restart. LED feedback runs on deadlines so it never
+ * holds up a start or a stop.
+ */
+static void wait_for_start(bool stopped)
+{
+	int64_t flash_until = 0;
+
+	/* Drop requests from before the wait */
+	start_events_drop();
 	start_events = 0;
-	k_event_clear(&start_event, EVENT_START | EVENT_MODULE);
 	start_arm();
+	button_reset();
+	remote_set_waiting(true);
 
-	/* Blink white, wait for restart */
 	while (1) {
-		enum button_event evt = button_poll();
+		/* Before sampling: a stop from here on stays latched */
+		motors_stop_clear();
 
-		if (evt == BTN_SINGLE) {
-			break;
-		}
-		if (evt == BTN_DOUBLE) {
-			uint8_t t = (atomic_get(&current_tactic) + 1) % TACTIC_COUNT;
-			atomic_set(&current_tactic, t);
-			g_settings.current_tactic = t;
-			LOG_INF("Tactic: %u", t);
-
-			for (uint8_t i = 0; i <= t; i++) {
-				led_set_state(STATE_TACTIC_SELECT);
-				k_msleep(150);
+		/* The referee STOP is final: blink red until power cycle */
+		if (remote_stopped()) {
+			if ((k_uptime_get() / 250) % 2) {
 				led_off();
-				k_msleep(150);
+			} else {
+				led_set_state(STATE_BACKOFF);
 			}
+			k_msleep(20);
 			continue;
 		}
 
-		/* Check for IR or start-input start */
-		if (start_requested()) {
+		/* Stored here, motors off; the double flash confirms it */
+		if (remote_take_programmed()) {
+			g_settings.stop_cmd = remote_stop_cmd();
+			if (app_settings_save_stop_cmd() == 0) {
+				flash_until = k_uptime_get() + 600;
+			}
+		}
+
+		int picked = remote_take_tactic();
+
+		if (picked >= 0) {
+			select_tactic(picked, &flash_until);
+		}
+
+		enum button_event evt = button_poll();
+
+		if (evt == BTN_LONG) {
+			break; /* bench start */
+		}
+		if (evt == BTN_SHORT) {
+			select_tactic((atomic_get(&current_tactic) + 1) %
+				      TACTIC_COUNT, &flash_until);
+		} else if (start_requested()) {
 			break;
 		}
 
-		show_remote_tactic();
+		int64_t now = k_uptime_get();
 
-		/* Non-blocking blink: the start input needs frequent polling */
-		if ((k_uptime_get() / 500) % 2) {
+		if (now < flash_until) {
+			if (((flash_until - now) / 150) % 2) {
+				led_set_state(STATE_TACTIC_SELECT);
+			} else {
+				led_off();
+			}
+		} else if (stopped && (now / 500) % 2) {
 			led_off();
 		} else {
 			led_set_state(STATE_WAITING);
 		}
 		k_msleep(20);
 	}
+	remote_set_waiting(false);
+}
 
-	enter_running();
+static void stop_robot(void)
+{
+	motors_enable(false);
+	combat_reset_count();
+	LOG_INF("STOPPED");
+	wait_for_start(true);
 }
 
 /*
  * 5 s countdown for button / KEY3 starts only (IR and start module move at
- * once), then enable the drivers unless stopped meanwhile.
+ * once), then enable the drivers. False: a stop aborted the start.
  */
-static void countdown(void)
+static bool countdown(void)
 {
 	for (int i = start_countdown_s(start_events);
 	     i > 0 && !motors_stop_requested(); i--) {
@@ -195,10 +190,16 @@ static void countdown(void)
 		} else {
 			led_off();
 		}
-		motors_sleep(1000);
+		for (int ms = 0; ms < 1000 && !motors_stop_requested(); ms += 10) {
+			motors_sleep(10);
+			if (button_pressed()) {
+				motors_stop_request();
+			}
+		}
 	}
 	/* Refused while a stop is latched */
 	motors_enable(true);
+	return !motors_stop_requested();
 }
 
 /* ==================== Main ==================== */
@@ -237,11 +238,6 @@ int main(void)
 		LOG_ERR("Button init failed: %d", ret);
 	}
 
-	ret = rc5_init();
-	if (ret) {
-		LOG_ERR("RC5 init failed: %d", ret);
-	}
-
 	ret = app_settings_init();
 	if (ret) {
 		LOG_ERR("Settings init failed: %d", ret);
@@ -249,6 +245,15 @@ int main(void)
 
 	/* Apply loaded settings */
 	atomic_set(&current_tactic, g_settings.current_tactic);
+	remote_set_stop_cmd(g_settings.stop_cmd);
+
+	/* Receive only now, so loading cannot overwrite a programming frame */
+	if (IS_ENABLED(CONFIG_JOLTIK_IR_REMOTE)) {
+		ret = rc5_init();
+		if (ret) {
+			LOG_ERR("RC5 init failed: %d", ret);
+		}
+	}
 
 	led_set_state(STATE_WAITING);
 
@@ -259,62 +264,25 @@ int main(void)
 	LOG_INF("Waiting for start...");
 
 	/* ---- Wait for start (button, IR or start input) ---- */
-	start_arm();
-	bool started = false;
-	while (!started) {
-		enum button_event evt = button_poll();
+	wait_for_start(false);
 
-		if (evt == BTN_SINGLE) {
-			started = true;
-			break;
-		}
-		if (evt == BTN_DOUBLE) {
-			uint8_t t = (atomic_get(&current_tactic) + 1) % TACTIC_COUNT;
-			atomic_set(&current_tactic, t);
-			g_settings.current_tactic = t;
-			LOG_INF("Tactic selected: %u", t);
-
-			for (uint8_t i = 0; i <= t; i++) {
-				led_set_state(STATE_TACTIC_SELECT);
-				k_msleep(150);
-				led_off();
-				k_msleep(150);
-			}
-			led_set_state(STATE_WAITING);
-			continue;
-		}
-
-		/* Check for IR or start-input start */
-		if (start_requested()) {
-			started = true;
-			break;
-		}
-
-		show_remote_tactic();
-		k_msleep(50);
+	/* ---- Countdown, then the selected tactic ---- */
+	if (countdown()) {
+		led_set_state(STATE_SEARCHING);
+		tactics_execute(atomic_get(&current_tactic));
 	}
-
-	/* ---- Countdown ---- */
-	enter_running();
-	countdown();
-	led_set_state(STATE_SEARCHING);
-
-	/* Execute selected tactic start routine */
-	uint8_t tactic = atomic_get(&current_tactic);
-	tactics_execute(tactic);
 
 	/* ---- Main combat loop ---- */
 	LOG_INF("Combat loop started");
 
 	while (1) {
 		/* Button press or a latched stop (IR, module) */
-		enum button_event evt = button_poll();
-		if (evt == BTN_SINGLE || motors_stop_requested()) {
+		if (button_pressed() || motors_stop_requested()) {
 			stop_robot();
 			/* Restart with tactics */
-			tactic = atomic_get(&current_tactic);
-			countdown();
-			tactics_execute(tactic);
+			if (countdown()) {
+				tactics_execute(atomic_get(&current_tactic));
+			}
 			continue;
 		}
 

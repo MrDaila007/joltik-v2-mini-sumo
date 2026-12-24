@@ -16,6 +16,7 @@ target_sources(app PRIVATE
     src/test_settings.c
     src/test_led.c
     src/test_combat.c
+    src/test_button.c
 
     # Source under test
     ${APP_SRC}/rc5.c
@@ -26,6 +27,7 @@ target_sources(app PRIVATE
     ${APP_SRC}/combat.c
     ${APP_SRC}/tactics.c
     ${APP_SRC}/led.c
+    ${APP_SRC}/button.c
 
     # Fakes
     src/fake_led_strip.c

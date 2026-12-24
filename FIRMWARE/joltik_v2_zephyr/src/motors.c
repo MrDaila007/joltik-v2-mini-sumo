@@ -24,6 +24,8 @@ static const struct gpio_dt_spec motor_en =
 static bool ready;
 static atomic_t stop_latch;
 static K_SEM_DEFINE(stop_sem, 0, 1);
+/* Latch and semaphore change together: a stop during a clear is not lost */
+static struct k_spinlock stop_lock;
 
 int motors_init(void)
 {
@@ -108,14 +110,18 @@ void motors_enable(bool on)
 
 void motors_stop_request(void)
 {
-	atomic_set(&stop_latch, 1);
-	k_sem_give(&stop_sem);
+	K_SPINLOCK(&stop_lock) {
+		atomic_set(&stop_latch, 1);
+		k_sem_give(&stop_sem);
+	}
 }
 
 void motors_stop_clear(void)
 {
-	atomic_set(&stop_latch, 0);
-	k_sem_reset(&stop_sem);
+	K_SPINLOCK(&stop_lock) {
+		atomic_set(&stop_latch, 0);
+		k_sem_reset(&stop_sem);
+	}
 }
 
 bool motors_stop_requested(void)

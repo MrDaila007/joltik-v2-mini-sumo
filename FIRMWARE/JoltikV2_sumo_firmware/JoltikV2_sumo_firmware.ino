@@ -7,6 +7,7 @@
 #include "GyverButton.h"
 #include <Adafruit_NeoPixel.h>
 #include <Wire.h>
+#include <EEPROM.h>
 #include <pico/time.h>
 
 // Uncomment to enable OLED display (I2C 0.91" 128x32 SSD1306, SDA=GPIO2, SCL=GPIO3)
@@ -18,6 +19,9 @@
 // GP9 is either the front-centre opponent sensor (R16 fitted; supply 3.3 V or 5 V
 // set by solder jumper JP1 FC_VSEL, level-shifted by U16) or the flag servo (R16 not fitted).
 //#define GP9_CENTRE_SENSOR
+
+// Bench only, never for a match: centre the flag servo at boot
+//#define JOLTIK_BENCH
 
 #ifdef USE_DISPLAY
   // Board I2C (GP2/GP3) is I2C1 = Wire1; GyverOLED hardcodes Wire (I2C0, GP4/GP5 = START and left motor).
@@ -36,13 +40,14 @@
 #define MOTOR_EN 27 // high = drivers enabled (TA6586 buffer / DRV8874 nSLEEP)
 
 // Start input (START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3).
-// 1 = onboard KEY3 (active-low). An active-high start module needs 0,
-// and KEY3 must then not be pressed while the module drives the line high.
+// 1 = onboard KEY3 (active-low). Any start module needs START_MODULE_LEVEL 1.
+// An active-high module (the startmodule.com one) needs R8 replaced by a 10k
+// pull-down START->GND, KEY3 unused and START_ACTIVE_LOW 0.
 #define START_PIN 4
 // 1 = level-driven start module: active starts at once (the module runs the
 // referee countdown), inactive stops the robot. START_ACTIVE_LOW must then be
-// defined explicitly. Prefer an active-low / open-collector module: R8 pulls
-// START up, so with an active-high module a lost wire reads as "start".
+// defined explicitly. With R8 fitted a lost wire on an active-high module reads
+// as "start": replace R8 with a pull-down first.
 // 0 = momentary button (KEY3), release is ignored.
 #ifndef START_MODULE_LEVEL
 #define START_MODULE_LEVEL 0
@@ -52,6 +57,9 @@
 #endif
 #ifndef START_ACTIVE_LOW
 #define START_ACTIVE_LOW 1
+#endif
+#if START_ACTIVE_LOW != 0 && START_ACTIVE_LOW != 1
+#error "START_ACTIVE_LOW must be 0 or 1"
 #endif
 #define START_DEBOUNCE_MS 20
 
@@ -72,20 +80,28 @@
 #define RGB_LED   16  // WS2812 x1
 
 // ==================== IR Remote (RC5) ====================
-// Only one RC5 address is obeyed. -1 = learn: the first address received after
-// power-on is latched until reset. Set the team's address (0-31) for matches.
-#ifndef RC5_ADDRESS
-#define RC5_ADDRESS -1
-#endif
-#ifndef RC5_CMD_START
-#define RC5_CMD_START 16  // VOL+
-#endif
-#ifndef RC5_CMD_STOP
-#define RC5_CMD_STOP 12   // standby / power
-#endif
-// Commands 1-4 select the tactic
-static_assert(RC5_CMD_START != RC5_CMD_STOP && (RC5_CMD_START < 1 || RC5_CMD_START > 4) &&
-              (RC5_CMD_STOP < 1 || RC5_CMD_STOP > 4), "RC5 command codes collide");
+// Onboard receiver for the robot-sumo start module remote
+// (startmodule.com, github.com/p1rse/robot-sumo-start-module):
+// address 0x0B programs stop_cmd = command & 0xFE (stored, LED double flash);
+// on address 0x07, stop_cmd + 1 starts at once and stop_cmd stops until power
+// cycle. Other addresses are ignored.
+// An external start module on the header: START_MODULE_LEVEL 1,
+// START_ACTIVE_LOW 0 (push-pull, high = started), R8 replaced by a 10k
+// pull-down, cable pins 1 and 3 swapped (module 1=START 3=VCC).
+//
+// A second, NEC remote (17-key HX1838 "car MP3" type) only selects the tactic
+// (digits 1-4) before the start. KEY1: short press = next tactic, hold 1 s =
+// bench start with the 5 s countdown, any press while running = stop.
+#define RC5_ADDR_COMP    0x07
+#define RC5_ADDR_PROG    0x0B
+#define DEFAULT_STOP_CMD 0x04
+#define RC5_IDLE_US      5000  // silence before an RC5 frame; NEC has none inside
+
+// ASSUMED codes, verify with DEBUG_ENABLE. Address 0x00.
+// 1=45 2=46 3=47 4=44 5=40 6=43 7=07 8=15 9=09 0=19 *=16 #=0D
+// up=18 down=52 left=08 right=5A OK=1C
+#define NEC_ADDRESS 0x00
+const uint8_t NEC_TACTIC_KEYS[] = {0x45, 0x46, 0x47, 0x44};  // digits 1-4
 
 // ==================== Speed Constants ====================
 #define MAX_SPEED          200
@@ -104,7 +120,7 @@ static_assert(RC5_CMD_START != RC5_CMD_STOP && (RC5_CMD_START < 1 || RC5_CMD_STA
 Adafruit_NeoPixel pixels(1, RGB_LED, NEO_GRB + NEO_KHZ800);
 RC5 rc5(IR_PIN);
 GButton butt1(BTN_PIN);
-#ifndef GP9_CENTRE_SENSOR
+#if defined(JOLTIK_BENCH) && !defined(GP9_CENTRE_SENSOR)
 #include <Servo.h>
 Servo plow;
 #endif
@@ -121,16 +137,24 @@ Servo plow;
 // ==================== Global State ====================
 uint8_t searchDir = LEFT;
 int count = 0;
-volatile bool running = false;  // shared with core 1 (IR)
+// Set by core 1 (IR, start module). Cleared only by core 0 in waitForStart(),
+// before it samples the start, so a later stop is never lost.
+volatile bool stopLatch = false;
 volatile bool irStart = false;  // IR start request, consumed by the wait loops
 bool startWasActive = false;
 // Level mode: owned by core 1, pollStartModule()
-volatile bool startReady = false;   // GP4 configured and startLevel seeded
+volatile bool startReady = false;   // setup done: GP4 seeded, stopCmd loaded
 volatile bool startLevel = false;   // debounced
 volatile bool moduleStart = false;  // module start request
 volatile uint8_t currentTactic = 0;
 const uint8_t TACTIC_COUNT = 4;
-volatile bool tacticAck = false;       // core 1 -> core 0: flash the LED
+// Start module protocol
+volatile uint8_t stopCmd = DEFAULT_STOP_CMD;
+volatile bool irStopped = false;    // core 1: referee STOP, final until power cycle
+volatile bool irStarted = false;    // an IR start was accepted
+volatile bool saveStopCmd = false;  // core 1 -> core 0: store and flash
+volatile bool waiting = false;      // core 0: before the start, NEC accepted
+volatile bool tacticAck = false;    // core 1 -> core 0: flash the tactic
 volatile int32_t lastIRCommand = -1;   // address << 8 | command
 repeating_timer_t stopTimer;
 
@@ -209,19 +233,19 @@ void drive(int left, int right) {
 // 1 ms timer on core 0: a stop flag from core 1 drops MOTOR_EN even while
 // core 0 sits in a delay(). Core 1 never touches the motor pins.
 bool stopGuard(repeating_timer_t *) {
-  if (!running) digitalWrite(MOTOR_EN, LOW);
+  if (stopLatch) digitalWrite(MOTOR_EN, LOW);
   return true;
 }
 
 // Enable only with both motors commanded to stop, and not after an IR stop.
 void motorsEnable() {
   drive(0, 0);
-  if (running) {
+  if (!stopLatch) {
     digitalWrite(MOTOR_EN, HIGH);
     delay(2);  // DRV8874 nSLEEP wake-up (1 ms)
   }
   // A stop from core 1 may have raced the enable
-  if (!running) digitalWrite(MOTOR_EN, LOW);
+  if (stopLatch) digitalWrite(MOTOR_EN, LOW);
 }
 
 void motorsDisable() {
@@ -252,13 +276,6 @@ bool startRequested() {
 #endif
 }
 
-void enterRunning() {
-  bool byModule = moduleStart;
-  running = true;
-  // The module may have dropped before `running` was set
-  if (byModule && !startLevel) running = false;
-}
-
 // Core 1: debounce both edges; flags only. Core 0 cuts the drivers (stopGuard)
 // and enters stopRobot() (same path as an IR stop).
 void pollStartModule() {
@@ -271,7 +288,7 @@ void pollStartModule() {
   if (now - since < START_DEBOUNCE_MS) return;
   startLevel = !startLevel;
   moduleStart = startLevel;
-  if (!startLevel) running = false;
+  if (!startLevel) stopLatch = true;
 }
 
 // ==================== LED Helpers ====================
@@ -481,50 +498,74 @@ void tactics(uint8_t mode) {
 }
 
 // ==================== Wait for Start ====================
-void flashTactic() {
-  for (uint8_t i = 0; i <= currentTactic; i++) {
-    setLED(COLOR_YELLOW);
-    delay(150);
-    setLED(COLOR_OFF);
-    delay(150);
-  }
-}
-
 // First start and every restart: wait, count down (button / KEY3 only; IR and
-// start module move at once), enable the drivers.
-void waitForStart(bool stopped) {
+// start module move at once), enable the drivers. False: a stop aborted the start.
+// LED feedback runs on timestamps so it never holds up a start or a stop.
+bool waitForStart(bool stopped) {
   bool immediate = false;
+  uint32_t flashFrom = 0, flashMs = 0;
+  bool ownPress = false;  // the press that stopped the robot does not count
   armStart();
-  setLED(COLOR_WHITE);
+  butt1.resetStates();
+  tacticAck = false;
+  waiting = true;
 
   while (true) {
-    butt1.tick();
+    stopLatch = false;  // before sampling: a stop from here on stays latched
 
-    if (butt1.isSingle()) break;
+    // The referee STOP is final: blink red until power cycle
+    if (irStopped) {
+      setLED((millis() / 250) % 2 ? COLOR_OFF : COLOR_RED);
+      delay(10);
+      continue;
+    }
+
+    // Stored here, motors off; the double flash confirms it
+    if (saveStopCmd) {
+      saveStopCmd = false;
+      uint8_t cmd = stopCmd;
+      EEPROM.write(0, cmd);
+      EEPROM.write(1, (uint8_t)~cmd);
+      if (EEPROM.commit()) {
+        flashFrom = millis();
+        flashMs = 600;
+      }
+    }
+
+    butt1.tick();
+    // Read all three every time so no flag goes stale
+    ownPress |= butt1.isPress();
+    bool longPress = butt1.isHolded();
+    bool shortPress = butt1.isClick();
+
+    if (ownPress && longPress) break;  // bench start
     if (startRequested()) {
       immediate = irStart || moduleStart;
+      if (irStart) irStarted = true;  // further IR STARTs are ignored
       break;
     }
 
-    // Double click to cycle tactics while waiting
-    if (butt1.isDouble()) {
+    if (ownPress && shortPress) {
       currentTactic = (currentTactic + 1) % TACTIC_COUNT;
-#ifdef DEBUG_ENABLE
-      Serial.print("Tactic selected: ");
-      Serial.println(currentTactic);
-#endif
-      flashTactic();
+      tacticAck = true;
     }
 
-    // Tactic chosen on the remote
+    // Flash the tactic number
     if (tacticAck) {
       tacticAck = false;
-      setLED(COLOR_ORANGE);
-      delay(100);
+#ifdef DEBUG_ENABLE
+      Serial.print("Tactic selected: ");
+      Serial.println(currentTactic + 1);
+#endif
+      flashFrom = millis();
+      flashMs = (currentTactic + 1) * 300;
     }
 
-    // Steady white before the first start, non-blocking blink after a stop
-    setLED(stopped && (millis() / 500) % 2 ? COLOR_OFF : COLOR_WHITE);
+    // Steady white before the first start, blink after a stop
+    uint32_t now = millis();
+    uint32_t color = stopped && (now / 500) % 2 ? COLOR_OFF : COLOR_WHITE;
+    if (now - flashFrom < flashMs) color = (now - flashFrom) % 300 < 150 ? COLOR_YELLOW : COLOR_OFF;
+    setLED(color);
 
 #ifdef USE_DISPLAY
     updateDisplay();
@@ -555,11 +596,11 @@ void waitForStart(bool stopped) {
   }
 
   // Start!
-  enterRunning();
+  waiting = false;
   setLED(COLOR_GREEN);
 
   // 5-second countdown, bench starts only
-  for (int i = immediate ? 0 : 5; i > 0 && running; i--) {
+  for (int i = immediate ? 0 : 5; i > 0 && !stopLatch; i--) {
 #ifdef DEBUG_ENABLE
     Serial.println(i);
 #endif
@@ -571,7 +612,11 @@ void waitForStart(bool stopped) {
     oled.update();
 #endif
     setLED(i % 2 ? COLOR_GREEN : COLOR_OFF);
-    delay(1000);
+    for (uint32_t t = millis(); millis() - t < 1000 && !stopLatch;) {
+      butt1.tick();
+      if (butt1.isPress()) stopLatch = true;  // KEY1 cancels the countdown
+      delay(1);
+    }
   }
   setLED(COLOR_GREEN);
   motorsEnable();
@@ -583,50 +628,137 @@ void waitForStart(bool stopped) {
   oled.print("GO!");
   oled.update();
 #endif
+  return !stopLatch;
 }
 
 // ==================== Stop ====================
-void stopRobot() {
-  running = false;
+bool stopRobot() {
   motorsDisable();
   count = 0;
 #ifdef DEBUG_ENABLE
   Serial.println("STOPPED");
 #endif
-  waitForStart(true);
+  return waitForStart(true);
 }
 
 // ==================== IR Remote (Core 1) ====================
 // Core 1 only sets flags; motors, MOTOR_EN and the LED belong to core 0.
 void loop1() {
+  if (!startReady) return;
 #if START_MODULE_LEVEL
   pollStartModule();
 #endif
-  processIR();
+  pollIR();
 }
 
-void processIR() {
-  static int16_t ownAddress = RC5_ADDRESS;
-  unsigned char toggle, address, command;
-  if (!rc5.read(&toggle, &address, &command)) return;
+// NEC: 9 ms leader mark, 4.5 ms space, 32 bits LSB first. True: the edge
+// belongs to NEC and must not reach RC5. A repeat code never completes.
+bool necEdge(bool burst, uint32_t us) {
+  static uint8_t state = 0, count = 0;  // 0 idle, 1 leader, 2 data
+  static uint32_t bits = 0;
 
-  if (ownAddress < 0) ownAddress = address;  // learn once
-  if (address != ownAddress) return;
+  if (!burst) {  // a mark ended
+    if (us >= 8000 && us <= 10000) state = 1;
+    else if (state == 2 && (us < 300 || us > 900)) state = 0;
+    return state != 0;
+  }
+  if (state == 1) {  // leader space ended
+    state = (us >= 3500 && us <= 5500) ? 2 : 0;
+    bits = 0;
+    count = 0;
+    return true;
+  }
+  if (state != 2) return false;
+  if (us >= 1300 && us <= 2100) {
+    bits |= 1UL << count;
+  } else if (us < 300 || us > 900) {
+    state = 0;
+    return false;
+  }
+  if (++count == 32) {
+    state = 0;
+    uint8_t address = bits, command = bits >> 16;
+    if ((uint8_t)(bits >> 8) == (uint8_t)~address && (uint8_t)(bits >> 24) == (uint8_t)~command) {
+      handleNEC(address, command);
+    }
+  }
+  return true;
+}
+
+// Tactic selection before the start only; never starts or stops
+void handleNEC(uint8_t address, uint8_t command) {
+#ifdef DEBUG_ENABLE
+  Serial.println("IR: NEC A:" + String(address, HEX) + " C:" + String(command, HEX));
+#endif
+  if (!waiting || irStarted || irStopped || address != NEC_ADDRESS) return;
+  for (uint8_t i = 0; i < TACTIC_COUNT; i++) {
+    if (command == NEC_TACTIC_KEYS[i]) {
+      currentTactic = i;
+      tacticAck = true;
+    }
+  }
+}
+
+// The same pin carries RC5 and NEC, so edges are timed here and RC5 frames are
+// fed to the library's decoder. TSOP output is low while a carrier is present.
+void pollIR() {
+  static int level = HIGH;
+  static uint32_t lastEdge = 0;
+  static bool armed = false;
+
+  int now = digitalRead(IR_PIN);
+  if (now == level) return;
+  uint32_t t = micros();
+  uint32_t us = t - lastEdge;
+  lastEdge = t;
+  level = now;
+
+  if (necEdge(now == LOW, us)) {
+    armed = false;
+    return;
+  }
+  if (now == LOW && us >= RC5_IDLE_US) {
+    rc5.reset();
+    armed = true;
+    return;
+  }
+  if (!armed) return;
+  if (us > 2222) {  // longer than any RC5 period
+    armed = false;
+    return;
+  }
+  rc5.decodePulse(now, us);
+  if (rc5.bits == 14) {
+    armed = false;
+    // S1 S2 T AAAAA CCCCCC; inverted S2 is command bit 6
+    handleRC5((rc5.command >> 6) & 0x1F, (rc5.command & 0x3F) | ((~rc5.command & 0x1000) >> 6));
+  }
+}
+
+void handleRC5(uint8_t address, uint8_t command) {
+  if (irStopped) return;
 
   lastIRCommand = (int32_t)address << 8 | command;
 #ifdef DEBUG_ENABLE
-  Serial.println("IR: A:" + String(address) + " C:" + String(command));
+  Serial.println("IR: RC5 A:" + String(address) + " C:" + String(command));
 #endif
 
-  if (command == RC5_CMD_STOP) {
-    irStart = false;
-    running = false;
-  } else if (command == RC5_CMD_START) {
-    irStart = true;  // ignored while running: armStart() clears it
-  } else if (command >= 1 && command <= TACTIC_COUNT) {
-    currentTactic = command - 1;
-    tacticAck = true;
+  if (address == RC5_ADDR_PROG) {
+    stopCmd = command & 0xFE;
+    irStarted = false;
+    saveStopCmd = true;
+  } else if (address != RC5_ADDR_COMP) {
+    return;
+  } else if (command == stopCmd) {
+    irStopped = true;
+  } else {
+    if (command == stopCmd + 1 && !irStarted) irStart = true;
+    return;
   }
+  // Referee STOP or programming: cancel a pending start and cut the drivers.
+  // irStart first: core 0 clears the latch, then reads irStart.
+  irStart = false;
+  stopLatch = true;
 }
 
 // ==================== OLED Display ====================
@@ -657,8 +789,8 @@ void updateDisplay() {
   // Row 3: Tactic and state
   oled.setCursor(0, 3);
   oled.print("T:");
-  oled.print(currentTactic);
-  oled.print(running ? " RUN" : " STOP");
+  oled.print(currentTactic + 1);
+  oled.print(digitalRead(MOTOR_EN) ? " RUN" : " STOP");
 
   // IR command
   int32_t ir = lastIRCommand;
@@ -682,7 +814,6 @@ void setup() {
   // Motors stay disabled until the start signal
   digitalWrite(MOTOR_EN, LOW);
   pinMode(MOTOR_EN, OUTPUT);
-  add_repeating_timer_ms(-1, stopGuard, NULL, &stopTimer);
 
 #ifdef DEBUG_ENABLE
   Serial.begin(115200);
@@ -702,12 +833,15 @@ void setup() {
 
   pinMode(START_PIN, START_ACTIVE_LOW ? INPUT_PULLUP : INPUT);
   startLevel = startActive();  // already active at boot is not a start
+  // Stored STOP command with its complement; anything else = default
+  EEPROM.begin(256);
+  uint8_t stored = EEPROM.read(0);
+  if (EEPROM.read(1) == (uint8_t)~stored && !(stored & 1) && stored <= 0x7E) stopCmd = stored;
   startReady = true;
 
   // Button setup
   butt1.setDebounce(50);
-  butt1.setTimeout(300);
-  butt1.setClickTimeout(600);
+  butt1.setTimeout(1000);  // long press
   butt1.setType(HIGH_PULL);
   butt1.setDirection(NORM_OPEN);
 
@@ -716,10 +850,20 @@ void setup() {
   pixels.setBrightness(50);
   setLED(COLOR_WHITE);
 
+  // Without the stop guard the robot must not run: blink red, drivers disabled
+  if (!add_repeating_timer_ms(-1, stopGuard, NULL, &stopTimer)) {
+    while (true) {
+      setLED(COLOR_RED);
+      delay(200);
+      setLED(COLOR_OFF);
+      delay(200);
+    }
+  }
+
   // Servo
 #ifdef GP9_CENTRE_SENSOR
   pinMode(SERVO_PIN, INPUT);
-#else
+#elif defined(JOLTIK_BENCH)
   plow.attach(SERVO_PIN);
   plow.write(90); // neutral position
 #endif
@@ -743,10 +887,8 @@ void setup() {
 #ifdef DEBUG_ENABLE
   Serial.println("Waiting for start...");
 #endif
-  waitForStart(false);
-
-  // Execute selected tactic start routine
-  tactics(currentTactic);
+  // Execute selected tactic start routine, unless a stop aborted the start
+  if (waitForStart(false)) tactics(currentTactic);
 }
 
 // ==================== Main Loop ====================
@@ -754,10 +896,9 @@ void loop() {
   butt1.tick();
 
   // Button press or IR command stops the robot
-  if (butt1.isSingle() || !running) {
-    stopRobot();
-    // When stopRobot returns, we were restarted
-    tactics(currentTactic);
+  if (butt1.isPress() || stopLatch) {
+    // When stopRobot returns, we were restarted (or stopped again)
+    if (stopRobot()) tactics(currentTactic);
     return;
   }
 

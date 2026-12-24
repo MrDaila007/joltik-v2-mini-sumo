@@ -12,30 +12,8 @@ config JOLTIK_IR_REMOTE
 	bool "Enable RC5 IR remote control"
 	default y
 	help
-	  Enable RC5 infrared remote control for tactic selection and start/stop.
-
-config JOLTIK_RC5_ADDRESS
-	int "RC5 address of the team remote (-1 = learn)"
-	range -1 31
-	default -1
-	help
-	  Only this address is obeyed. -1: the first RC5 address received
-	  after power-on is latched until reset. Set it for matches.
-
-config JOLTIK_RC5_CMD_START
-	int "RC5 command: start"
-	range 0 127
-	default 16
-	help
-	  16 = VOL+. An IR start moves at once, without the 5 s countdown.
-
-config JOLTIK_RC5_CMD_STOP
-	int "RC5 command: stop"
-	range 0 127
-	default 12
-	help
-	  12 = standby / power. Obeyed at any time. Commands 1-4 select the
-	  tactic, so start and stop must be other codes.
+	  Onboard receiver for the robot-sumo start module remote
+	  (startmodule.com): start, final stop and stop-command programming.
 
 config JOLTIK_BENCH
 	bool "Bench build: shell motor commands and servo motion"

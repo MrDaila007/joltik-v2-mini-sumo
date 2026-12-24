@@ -55,10 +55,11 @@ START_MODULE = [
     "## Start module", "",
     "- [ ] **Any start module: build in level mode**, `START_MODULE_LEVEL=1` (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). "
     "Edge mode (the default) is for the KEY3 bench start only: it waits the 5 s countdown, and standing still after the referee start gives the opponent a point.",
-    "- [ ] **Use an active-low / open-collector module** (strongly preferred): R8 pulls GP4 up to 3.3 V, so an unplugged module reads idle. "
-    "Build with `START_ACTIVE_LOW=1` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW=y` (Zephyr).",
-    "- [ ] Active-high module: build it only after removing R8 and fitting a 10k pull-down from START to GND on the board (START_MODULE pins 3 and 2), "
-    "with `START_ACTIVE_LOW=0` / `CONFIG_JOLTIK_START_ACTIVE_HIGH=y`. **Do not use KEY3 in that build.** With R8 in place a lost signal wire starts the robot.",
+    "- [ ] **startmodule.com prebuilt module** (push-pull, active-high, HIGH = started): replace R8 with a 10k pull-down from START to GND "
+    "(START_MODULE pins 3 and 2) and build with `START_ACTIVE_LOW=0` / `CONFIG_JOLTIK_START_ACTIVE_HIGH=y`. **Do not use KEY3 in that build.** "
+    "With R8 in place a lost signal wire starts the robot.",
+    "- [ ] **The module cable must swap pins 1 and 3**: module JP1 is 1=START, 2=GND, 3=VCC_IN; START_MODULE here is 1=3V3, 2=GND, 3=START.",
+    "- [ ] Another module with an active-low / open-collector output works with R8 as fitted: `START_ACTIVE_LOW=1` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW=y` (Zephyr).",
     "- [ ] In level mode the polarity must be set explicitly, otherwise the build fails.",
     "- [ ] Check the module supply voltage before plugging in: header pin 1 is 3.3 V. GP4 is not 5 V tolerant, so a module powered "
     "from 5 V must not drive the line above 3.3 V.",
@@ -66,11 +67,14 @@ START_MODULE = [
     "- [ ] With motors unloaded, test start, stop and an unplugged signal wire.", "",
 ]
 IR_REMOTE = [
-    "## IR remote (RC5)", "",
-    "- [ ] **For matches, build with the team remote's fixed address**: `RC5_ADDRESS` (Arduino) / `CONFIG_JOLTIK_RC5_ADDRESS` (Zephyr), 0-31.",
-    "- [ ] If using learn mode (address -1, the default): after every power-on, send the first START (VOL+, command 16) from the team remote to pair it "
-    "(LED flash). Do it **before placing the robot in the ring**: a START also starts the robot, so send STOP right after, with motors clear.",
-    "- [ ] STOP is command 12 (standby / power).", "",
+    "## IR remote (RC5, startmodule.com protocol)", "",
+    "- [ ] The onboard receiver uses the standard robot-sumo start module remote. Program the STOP command (address 0x0B) after power-on: "
+    "the LED double-flashes and the value is stored. Unprogrammed: STOP = 4, START = 5.",
+    "- [ ] START (address 0x07, STOP + 1) moves at once. STOP is final: red blink until the power is cycled.",
+    "- [ ] With motors unloaded, test programming, start, stop and a power cycle.",
+    "- [ ] Tactic remote (NEC, 17-key): keys 1-4 before the start only, the LED flashes the number. The key codes are assumed: "
+    "check them in the `IR: NEC` log before relying on them.",
+    "- [ ] KEY1: short press = next tactic, hold 1 s = bench start (5 s countdown), any press while running = stop.", "",
 ]
 MOTOR_LIMITS = {
     "TA6586": "- [ ] **TA6586 board: 2S only** (no rail clamp).",

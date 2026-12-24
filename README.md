@@ -75,8 +75,9 @@ west flash          # or copy build/zephyr/zephyr.uf2 to the RP2040 in bootloade
 - **State machine**: search (spin) -> attack (track & ram) -> backoff (on edge)
 - **4 start tactics**: straight charge, reverse start, left sweep, right sweep
 - **WS2812 LED status**: white = waiting, green = searching, blue = attacking, red = edge
-- **Button**: single click = start/stop, double click = cycle tactics
-- **IR remote** (RC5): tactic selection, separate start (VOL+) and stop (standby) commands from one accepted address; IR start moves at once (decoded on the RP2040 second core)
+- **Button**: short press = next tactic, hold 1 s = bench start, any press stops
+- **Tactic remote** (NEC, 17-key): digits 1-4 select the tactic before the start
+- **IR remote** (RC5): robot-sumo start module protocol (startmodule.com): programmable start and stop, stop is final until power cycle, IR start moves at once (decoded on the RP2040 second core)
 - **Servo**: pin 9, plow deployment
 - **Optional OLED**: `#define USE_DISPLAY` — sensor states, tactic, IR commands
 - **Serial debug**: `#define DEBUG_ENABLE` (115200 baud)

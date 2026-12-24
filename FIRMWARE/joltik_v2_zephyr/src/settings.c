@@ -4,6 +4,7 @@
 
 #include "settings.h"
 #include "sensors.h"
+#include "remote.h"
 
 LOG_MODULE_REGISTER(app_settings, LOG_LEVEL_INF);
 
@@ -16,6 +17,7 @@ struct robot_settings g_settings = {
 	.rotate_speed = 125,
 	.breakout_speed = 160,
 	.attack_speed = 125,
+	.stop_cmd = DEFAULT_STOP_CMD,
 };
 
 static int settings_set(const char *name, size_t len, settings_read_cb read_cb,
@@ -68,6 +70,12 @@ static int settings_set(const char *name, size_t len, settings_read_cb read_cb,
 		return (rc >= 0) ? 0 : rc;
 	}
 
+	if (settings_name_steq(name, "stop_cmd", &next) && !next) {
+		rc = read_cb(cb_arg, &g_settings.stop_cmd,
+			     sizeof(g_settings.stop_cmd));
+		return (rc >= 0) ? 0 : rc;
+	}
+
 	return -ENOENT;
 }
 
@@ -99,6 +107,17 @@ int app_settings_init(void)
 		g_settings.breakout_speed, g_settings.attack_speed);
 
 	return 0;
+}
+
+int app_settings_save_stop_cmd(void)
+{
+	int ret = settings_save_one("joltik/stop_cmd", &g_settings.stop_cmd,
+				    sizeof(g_settings.stop_cmd));
+
+	if (ret) {
+		LOG_ERR("Stop command save failed: %d", ret);
+	}
+	return ret;
 }
 
 int app_settings_save(void)

@@ -16,6 +16,8 @@ static const struct gpio_dt_spec ir_pin =
 #define MAX_SHORT  1333
 #define MIN_LONG   1334
 #define MAX_LONG   2222
+/* An RC5 frame starts after this much silence; NEC has no such gap inside */
+#define RC5_IDLE_US 5000
 
 /* Events (step by 2 for bit-shift in transition table) */
 #define EVENT_SHORTSPACE  0
@@ -47,6 +49,12 @@ static volatile uint8_t rc5_state;
 static volatile uint8_t rc5_bits;
 static volatile uint16_t rc5_command;
 static volatile uint32_t rc5_last_time;
+static bool rc5_armed;
+
+/* NEC state: 9 ms leader mark, 4.5 ms space, 32 bits LSB first */
+static enum { NEC_IDLE, NEC_LEADER, NEC_DATA } nec_state;
+static uint32_t nec_bits;
+static uint8_t nec_count;
 
 static struct gpio_callback ir_cb_data;
 K_MSGQ_DEFINE(ir_msgq, sizeof(struct rc5_message), 4, 4);
@@ -87,24 +95,84 @@ static void rc5_decode_pulse(uint8_t signal, uint32_t period_us)
 	}
 }
 
-static void ir_gpio_callback(const struct device *dev, struct gpio_callback *cb,
-			      uint32_t pins)
+/*
+ * True: the edge belongs to an NEC frame and must not reach the RC5 decoder.
+ * A repeat code (2.25 ms space) never produces a message.
+ */
+static bool nec_edge(bool burst, uint32_t us)
 {
-	uint32_t now = k_cycle_get_32();
-	uint32_t elapsed_us = k_cyc_to_us_floor32(now - rc5_last_time);
-	rc5_last_time = now;
+	if (!burst) { /* a mark ended */
+		if (IN_RANGE(us, 8000, 10000)) {
+			nec_state = NEC_LEADER;
+			return true;
+		}
+		if (nec_state == NEC_DATA && !IN_RANGE(us, 300, 900)) {
+			nec_state = NEC_IDLE;
+		}
+		return nec_state != NEC_IDLE;
+	}
 
-	/* Read pin value. The IR receiver is active-low, but DT flag handles inversion,
-	 * so gpio_pin_get_dt returns 1 when IR signal is present (pulse).
-	 * The RC5 library convention: the read value after transition equals
-	 * the theoretical signal value of the period that just ended. */
-	int val = gpio_pin_get_dt(&ir_pin);
+	/* a space ended */
+	if (nec_state == NEC_LEADER) {
+		nec_state = IN_RANGE(us, 3500, 5500) ? NEC_DATA : NEC_IDLE;
+		nec_bits = 0;
+		nec_count = 0;
+		return true;
+	}
+	if (nec_state != NEC_DATA) {
+		return false;
+	}
+	if (IN_RANGE(us, 1300, 2100)) {
+		nec_bits |= BIT(nec_count);
+	} else if (!IN_RANGE(us, 300, 900)) {
+		nec_state = NEC_IDLE;
+		return false;
+	}
+	if (++nec_count == 32) {
+		uint8_t address = nec_bits;
+		uint8_t command = nec_bits >> 16;
 
-	rc5_decode_pulse(val, elapsed_us);
+		nec_state = NEC_IDLE;
+		if ((uint8_t)(nec_bits >> 8) == (uint8_t)~address &&
+		    (uint8_t)(nec_bits >> 24) == (uint8_t)~command) {
+			struct rc5_message msg = {
+				.nec = true,
+				.address = address,
+				.command = command,
+			};
+
+			k_msgq_put(&ir_msgq, &msg, K_NO_WAIT);
+		}
+	}
+	return true;
+}
+
+/* One receiver edge; the same pin carries RC5 and NEC */
+static void ir_edge(bool burst, uint32_t elapsed_us)
+{
+	if (nec_edge(burst, elapsed_us)) {
+		rc5_armed = false;
+		return;
+	}
+	if (burst && elapsed_us >= RC5_IDLE_US) {
+		rc5_reset();
+		rc5_armed = true;
+		return;
+	}
+	if (!rc5_armed) {
+		return;
+	}
+	if (elapsed_us > MAX_LONG) {
+		rc5_armed = false;
+		return;
+	}
+
+	/* The decoder takes the raw receiver level (idle = 1) after the edge */
+	rc5_decode_pulse(!burst, elapsed_us);
 
 	if (rc5_bits == 14) {
 		uint16_t msg_raw = rc5_command;
-		struct rc5_message msg;
+		struct rc5_message msg = {0};
 
 		msg.toggle = (msg_raw & TOGGLE_MASK) >> TOGGLE_SHIFT;
 		msg.address = (msg_raw & ADDRESS_MASK) >> ADDRESS_SHIFT;
@@ -113,10 +181,19 @@ static void ir_gpio_callback(const struct device *dev, struct gpio_callback *cb,
 		msg.command = ((msg_raw & COMMAND_MASK) >> COMMAND_SHIFT) | extended;
 
 		k_msgq_put(&ir_msgq, &msg, K_NO_WAIT);
-
-		rc5_command = 0;
-		rc5_bits = 0;
+		rc5_armed = false;
 	}
+}
+
+static void ir_gpio_callback(const struct device *dev, struct gpio_callback *cb,
+			      uint32_t pins)
+{
+	uint32_t now = k_cycle_get_32();
+	uint32_t elapsed_us = k_cyc_to_us_floor32(now - rc5_last_time);
+	rc5_last_time = now;
+
+	/* DT marks the pin active-low: 1 = carrier present */
+	ir_edge(gpio_pin_get_dt(&ir_pin) > 0, elapsed_us);
 }
 
 int rc5_init(void)
@@ -162,11 +239,19 @@ bool rc5_get_message(struct rc5_message *msg, int32_t timeout_ms)
 void rc5_test_reset(void)
 {
 	rc5_reset();
+	rc5_armed = false;
+	nec_state = NEC_IDLE;
+	k_msgq_purge(&ir_msgq);
 }
 
 void rc5_test_decode_pulse(uint8_t signal, uint32_t period_us)
 {
 	rc5_decode_pulse(signal, period_us);
+}
+
+void rc5_test_edge(bool burst, uint32_t us)
+{
+	ir_edge(burst, us);
 }
 
 uint8_t rc5_test_get_bits(void)

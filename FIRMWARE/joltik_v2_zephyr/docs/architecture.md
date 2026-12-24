@@ -10,9 +10,9 @@ main.c ─────── State machine, init, main loop
   ├── tactics    4 start routines
   ├── led        WS2812 color by state
   ├── servo      Plow angle (0-180)
-  ├── button     Single/double click detection
-  ├── rc5        RC5 IR decoder
-  ├── remote     RC5 address filter, start/stop mapping, countdown policy
+  ├── button     Short / long press
+  ├── rc5        RC5 and NEC IR decoder
+  ├── remote     Start module RC5 protocol, NEC tactic keys, start/stop delivery, countdown policy
   ├── settings   NVS flash persistence
   ├── shell_cmds Debug commands over USB
   └── display    Optional SSD1306 OLED
@@ -23,7 +23,7 @@ main.c ─────── State machine, init, main loop
 | Thread | Stack | Priority | Role |
 |---|---|---|---|
 | **main** | 4096 B | 0 (preemptive) | State machine, combat loop; only owner of motors and MOTOR_EN |
-| **ir_thread** | 1024 B | -2 (cooperative) | RC5 message dispatch (flags only: tactic, start, stop) |
+| **ir_thread** | 1024 B | -2 (cooperative) | RC5 message dispatch (flags only: start, stop, programming, tactic) |
 | **system workqueue** | 2048 B | — | Deferred LED updates, display refresh |
 
 ## State Machine
@@ -31,7 +31,7 @@ main.c ─────── State machine, init, main loop
 ```
                  ┌──────────┐
         power on │ WAITING  │ LED: white
-                 │ (idle)   │ Button/IR/start_pin triggers start
+                 │ (idle)   │ Hold button / IR / start_pin triggers start
                  └────┬─────┘
                       │ start event
                  ┌────▼─────┐
