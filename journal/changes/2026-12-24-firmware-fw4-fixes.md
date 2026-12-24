@@ -25,7 +25,7 @@ Round-4 reviews: [[../PCB/reports/review/2026-12-24-fw4-codex|Codex]], [[../PCB/
 |---|---|---|---|
 | RC5 0x07 `stop_cmd + 1` | start at once | ignored | as the match build of the same wiring |
 | RC5 0x07 `stop_cmd` | final stop | final stop | same |
-| RC5 0x0B | two equal frames within 250 ms program | ignored | same |
+| RC5 0x0B | one clean frame, even command >= 4, programs | ignored | same |
 | KEY1 short / any press while running | next tactic / stop | next tactic / stop | same |
 | KEY1 held 1 s | nothing | nothing | start, 5 s countdown |
 | KEY3 (GP4) | nothing | do not use | start, 5 s countdown (no module) |
@@ -40,6 +40,8 @@ Round-4 reviews: [[../PCB/reports/review/2026-12-24-fw4-codex|Codex]], [[../PCB/
 - OLED: Arduino refreshes it only while waiting. Zephyr has an SSD1306 128x32 node on I2C1 and shows tactic and state while waiting (`CONFIG_JOLTIK_DISPLAY`).
 - Deliberate deviation from the reference module: no resume after a reset or brownout. Recorded in `pinout.md`, the Arduino header and the checklists.
 
+- Correction after `f26a0c6`: the two-frame programming rule is removed. The referee remote sends the programming frame exactly once per press, so that rule rejected it. One clean frame with an even command >= 4 programs; a noise frame on 0x0B that passes this filter can still reprogram the robot.
+
 ## Verification
 
 Zephyr 4.4 (`/media/user/D/Misc/zephyrproject-v4.4`, SDK 1.0.0).
@@ -48,7 +50,7 @@ Zephyr 4.4 (`/media/user/D/Misc/zephyrproject-v4.4`, SDK 1.0.0).
 - `rp2040_zero` builds: default, level active-low, level active-high, bench, display, GP9 sensor, IR off. Level without polarity fails on `BUILD_ASSERT`.
 - Arduino (`waveshare_rp2040_zero`): default 60328 B, level active-low 60408 B, level active-high 60408 B, bench 62544 B, debug 62056 B, GP9 sensor 60376 B. Level without polarity and `START_ACTIVE_LOW=2` fail with `#error`.
 - Arduino `USE_DISPLAY`: compiled only against a stub `GyverOLED.h` (library not installed).
-- Opus 5.6 edge harness, copied to a scratch directory and updated to the current sketch: all RC5 and NEC code sweeps 0 failures in both decoders; a truncated NEC followed by one RC5 STOP, 3303 cases, 0 failures; random noise at address 0x0B fell from 44 to 28 per 10^6 bursts (single frames, which no longer program).
+- Opus 5.6 edge harness, copied to a scratch directory and updated to the current sketch: all RC5 and NEC code sweeps 0 failures in both decoders; a truncated NEC followed by one RC5 STOP, 3303 cases, 0 failures; random noise at address 0x0B fell from 44 to 28 per 10^6 bursts (single frames; only even commands >= 4 program).
 
 ## Not tested
 

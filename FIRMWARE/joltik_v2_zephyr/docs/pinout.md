@@ -43,11 +43,11 @@ The onboard TSOP receives the robot-sumo start module remote ([startmodule.com](
 
 | RC5 address | Command | Effect |
 |---|---|---|
-| 0x0B (programming) | any, two equal frames within 250 ms | `stop_cmd = command & 0xFE`, stored in flash, two long cyan flashes (fast magenta blinking: flash write failed), back to waiting |
+| 0x0B (programming) | even, 4 or higher | `stop_cmd = command`, stored in flash, two long cyan flashes (fast magenta blinking: flash write failed), back to waiting |
 | 0x07 (competition) | `stop_cmd + 1` | start at once, no countdown |
 | 0x07 (competition) | `stop_cmd` | stop, final until power cycle (red blink; button and every frame ignored) |
 
-A single programming frame is ignored, so hold the remote button until the robot flashes. A timing error inside a frame drops the whole frame. In level module builds only the STOP row applies; to change `stop_cmd` there, program it with a non-level build of the same firmware first (the value stays in flash; not verified on hardware).
+One clean programming frame is enough (the referee remote sends exactly one per press); odd commands and commands below 4 are ignored. A timing error inside a frame drops the whole frame. In level module builds only the STOP row applies; to change `stop_cmd` there, program it with a non-level build of the same firmware first (the value stays in flash; not verified on hardware).
 
 Other addresses are ignored. `stop_cmd` is 0x04 until programmed. One IR start is accepted per power-on or programming: after a button stop a repeated START does nothing. Arduino: same protocol, stored with the EEPROM library.
 

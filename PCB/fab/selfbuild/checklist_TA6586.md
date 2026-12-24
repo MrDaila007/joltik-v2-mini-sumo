@@ -37,7 +37,7 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 
 ## IR remote (RC5, startmodule.com protocol)
 
-- [ ] The onboard receiver uses the standard robot-sumo start module remote. Program the STOP command (address 0x0B) after power-on, holding the button (two equal frames are needed): two long cyan flashes = stored, fast magenta blinking = save failed. Unprogrammed: STOP = 4, START = 5.
+- [ ] The onboard receiver uses the standard robot-sumo start module remote. Program the STOP command (address 0x0B) after power-on (one press is enough): two long cyan flashes = stored, fast magenta blinking = save failed. Unprogrammed: STOP = 4, START = 5.
 - [ ] No resume after a reset or brownout (deliberate deviation from the reference module): the robot waits for a new start.
 - [ ] START (address 0x07, STOP + 1) moves at once. STOP is final: red blink until the power is cycled.
 - [ ] With motors unloaded, test programming, start, stop and a power cycle.

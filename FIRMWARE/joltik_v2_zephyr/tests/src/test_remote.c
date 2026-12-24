@@ -30,13 +30,6 @@ static void remote_before(void *fixture)
 	rc5_test_reset();
 }
 
-/* A programming frame is accepted on its second copy */
-static enum remote_action program(uint8_t command)
-{
-	zassert_equal(press(PROG, command), REMOTE_IGNORE, "one frame");
-	return press(PROG, command);
-}
-
 /* Receiver edges for one NEC frame */
 static void send_nec(uint8_t address, uint8_t command)
 {
@@ -116,7 +109,7 @@ ZTEST(remote, test_programming)
 {
 	SKIP_IN_LEVEL_MODE();
 	zassert_false(remote_take_programmed());
-	zassert_equal(program(0x2B), REMOTE_PROGRAM);
+	zassert_equal(press(PROG, 0x2A), REMOTE_PROGRAM, "one frame");
 	zassert_equal(remote_stop_cmd(), 0x2A);
 	zassert_true(remote_take_programmed());
 	zassert_false(remote_take_programmed());
@@ -147,7 +140,7 @@ ZTEST(remote, test_start_accepted_once_until_programmed)
 	zassert_equal(start_events_take(), EVENT_START);
 	/* stopped by the button: a held or repeated START does not re-arm */
 	zassert_equal(press(COMP, 0x05), REMOTE_IGNORE);
-	remote_apply(program(0x04));
+	remote_apply(press(PROG, 0x04));
 	zassert_equal(press(COMP, 0x05), REMOTE_START);
 }
 
@@ -311,18 +304,20 @@ ZTEST(remote, test_nec_selects_tactic_only_while_waiting)
 	zassert_equal(remote_decode(&msg), REMOTE_IGNORE, "stopped");
 }
 
-ZTEST(remote, test_programming_needs_two_equal_frames)
+/* The referee remote can only send id << 1 with id > 1 */
+ZTEST(remote, test_programming_rejects_odd_and_low_commands)
 {
+	static const uint8_t bad[] = {0, 1, 2, 3, 5, 0x2B, 0x7F};
+
 	SKIP_IN_LEVEL_MODE();
-	zassert_equal(press(PROG, 0x2A), REMOTE_IGNORE);
-	zassert_equal(press(PROG, 0x2C), REMOTE_IGNORE, "differs");
-	k_msleep(PROG_REPEAT_MS + 10);
-	zassert_equal(press(PROG, 0x2C), REMOTE_IGNORE, "too late");
-	zassert_equal(remote_stop_cmd(), 0x04);
+	remote_set_stop_cmd(0x20);
+	for (int i = 0; i < ARRAY_SIZE(bad); i++) {
+		zassert_equal(press(PROG, bad[i]), REMOTE_IGNORE, "%u", bad[i]);
+	}
+	zassert_equal(remote_stop_cmd(), 0x20);
 	zassert_false(remote_take_programmed());
-	k_msleep(PROG_REPEAT_MS - 10);
-	zassert_equal(press(PROG, 0x2C), REMOTE_PROGRAM);
-	zassert_equal(remote_stop_cmd(), 0x2C);
+	zassert_equal(press(PROG, 0x04), REMOTE_PROGRAM);
+	zassert_equal(remote_stop_cmd(), 0x04);
 }
 
 ZTEST(remote, test_level_module_is_the_only_start)

@@ -87,7 +87,7 @@
 // ==================== IR Remote (RC5) ====================
 // Onboard receiver for the robot-sumo start module remote
 // (startmodule.com, github.com/p1rse/robot-sumo-start-module):
-// address 0x0B programs stop_cmd = command & 0xFE (stored, LED double flash);
+// address 0x0B programs stop_cmd = command, even and >= 4 (stored, LED flashes);
 // on address 0x07, stop_cmd + 1 starts at once and stop_cmd stops until power
 // cycle. Other addresses are ignored.
 // An external start module on the header: START_MODULE_LEVEL 1,
@@ -107,7 +107,6 @@
 #define RC5_ADDR_PROG    0x0B
 #define DEFAULT_STOP_CMD 0x04
 #define RC5_IDLE_US      5000  // silence before an RC5 frame; NEC has none inside
-#define PROG_REPEAT_MS   250   // programming takes two equal frames this close
 
 // ASSUMED codes, verify with DEBUG_ENABLE. Address 0x00.
 // 1=45 2=46 3=47 4=44 5=40 6=43 7=07 8=15 9=09 0=19 *=16 #=0D
@@ -783,14 +782,9 @@ void handleRC5(uint8_t address, uint8_t command) {
 #endif
 
   if (address == RC5_ADDR_PROG) {
-    // One corrupted or noise frame must not change stopCmd
-    static int progCmd = -1;
-    static uint32_t progAt = 0;
-    bool repeat = command == progCmd && millis() - progAt <= PROG_REPEAT_MS;
-    progCmd = command;
-    progAt = millis();
-    if (!repeat) return;
-    stopCmd = command & 0xFE;
+    // The referee remote sends one frame: id << 1 with id > 1
+    if ((command & 1) || command < 4) return;
+    stopCmd = command;
     irStarted = false;
     saveStopCmd = true;
   } else if (address != RC5_ADDR_COMP) {

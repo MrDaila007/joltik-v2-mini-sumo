@@ -10,15 +10,13 @@
 /*
  * Onboard receiver for the robot-sumo start module remote
  * (startmodule.com, github.com/p1rse/robot-sumo-start-module):
- * address 0x0B programs stop_cmd = command & 0xFE; on address 0x07
+ * address 0x0B programs stop_cmd = command (even, >= 4); on address 0x07
  * stop_cmd + 1 starts and stop_cmd stops until power cycle.
  * A second, NEC remote only selects the tactic before the start.
  */
 #define RC5_ADDR_COMP    0x07
 #define RC5_ADDR_PROG    0x0B
 #define DEFAULT_STOP_CMD 0x04
-/* Programming needs two equal frames this close (remote repeat: 114 ms) */
-#define PROG_REPEAT_MS   250
 
 /* Start requests that move at once; a button / KEY3 start has none set */
 #define EVENT_START  BIT(0) /* IR */
