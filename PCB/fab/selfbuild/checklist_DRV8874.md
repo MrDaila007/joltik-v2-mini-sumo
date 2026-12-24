@@ -27,7 +27,7 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 - [ ] Prefer an **active-low / open-collector** module: R8 pulls GP4 up to 3.3 V, so an unplugged module reads idle. An active-high module reads active when unplugged.
 - [ ] Check the module supply voltage before plugging in: header pin 1 is 3.3 V. GP4 is not 5 V tolerant, so a module powered from 5 V must not drive the line above 3.3 V.
 - [ ] KEY3 shorts START to GND: never press KEY3 while a push-pull start module drives the line high.
-- [ ] Firmware polarity must match the module: `START_ACTIVE_LOW` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW` (Zephyr); 1 / y = active-low (default).
+- [ ] Firmware polarity must match the module: `START_ACTIVE_LOW=1` or `=0` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW=y` or `CONFIG_JOLTIK_START_ACTIVE_HIGH=y` (Zephyr). In level mode it must be set explicitly, otherwise the build fails; active-low is preferred.
 - [ ] A module that holds a level (start and stop) also needs `START_MODULE_LEVEL` 1 (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). The default is edge mode, where going inactive does not stop the robot.
 - [ ] With motors unloaded, test start, stop and an unplugged signal wire.
 
