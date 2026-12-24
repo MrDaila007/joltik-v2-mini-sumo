@@ -101,7 +101,7 @@ Not merged on purpose:
 | Do not place C11, C13; solder by hand | Same circuit; two 10 mm cans per board by iron or hot plate. See section 4 | about 3.07 |
 | R16 (0R) -> copper track | Removes the option to open the SEN_FC_OUT link | 0 (Economic), 1.53 (Standard) |
 | Remove U24 TS5A3167 and link VBAT_RAW to VBAT | **Not recommended.** With the RP2040 unpowered and the battery connected, the divider would feed about 0.25 mA into the ADC pin (**estimate**) | 3.07 |
-| DRV8874 -> DRV8876 on U6/U7, R18/R19 2.2k -> 1.0k (C21190, Basic) | Higher RDS(on) (700 vs 200 mOhm), 3.5 A instead of 6 A peak. See `fab/selfbuild/DRV8874_sourcing.md` | section 4 |
+| DRV8874 -> DRV8876 on U6/U7, R18/R19 2.2k -> 1.2k (C22765, Basic) | Higher RDS(on) (700 vs 200 mOhm), 3.5 A instead of 6 A peak. See `fab/selfbuild/DRV8874_sourcing.md` | section 4 |
 
 ## 3. Extended parts that stay
 
@@ -131,7 +131,7 @@ Parts prices are **live**, sums are **estimate**, for an order of 2 assembled bo
 | DRV8874PWPR | not possible, stock 0 | buy later, solder exposed pad on the hot plate | - |
 | DRV8876PWPR x 2 per board | 3.07 + 4 x 0.73 = 5.98 | 6 pcs = 4.42 from LCSC, no fee | Difference is small (1.56) and JLCPCB solders the exposed pad better |
 
-**Decision for U6/U7:** the owner said the DRV8874 board exists to try the DRV8874. So leave U6/U7 unplaced, keep R18/R19 = 2.2k, and solder a real DRV8874 when it is back (DigiKey dates conflict, see the sourcing note). If a working DRV8874 board is wanted now, let JLCPCB place DRV8876 with R18/R19 = 1.0k; this is the owner's choice. With DRV8874 fitted to a 1.0k board the limit would be about 3.3 A (**estimate**, 1.5 V / (1k x 450 uA/A)).
+**Decision for U6/U7:** the owner said the DRV8874 board exists to try the DRV8874. So leave U6/U7 unplaced, keep R18/R19 = 2.2k, and solder a real DRV8874 when it is back (DigiKey dates conflict, see the sourcing note). If a working DRV8874 board is wanted now, let JLCPCB place DRV8876 with R18/R19 = 1.2k (C22765); this is the owner's choice. With DRV8874 fitted to a 1.0k board the limit would be about 3.3 A (**estimate**, 1.5 V / (1k x 450 uA/A)).
 
 ## 5. Result
 
@@ -168,7 +168,7 @@ Datasheets of the new candidate parts (C13585, C1729, C19077569, C20526, C318884
 ## Owner decisions (2026-12-22, 02:47)
 
 - Solder mask GREEN (for JLCPCB Economic, 4 layers), silkscreen white. Assembly: Economic, top side only.
-- DRV8874 board: U6/U7 not placed by JLCPCB; owner hand-solders (DRV8874 when available, DRV8876 + R18/R19 1.0k as stand-in).
+- DRV8874 board: U6/U7 not placed by JLCPCB; owner hand-solders (DRV8874 when available, DRV8876 + R18/R19 1.2k as stand-in).
 - KEY switches -> Basic C318884 (new footprint); 470 uF cans C11/C13 hand-soldered (not in JLCPCB BOM); value/package consolidation as proposed (all 100 nF -> C14663 0603, R2/R8 -> 0603 10k, C32 -> C13585, C18/C20 -> C1729, D1 -> C19077569, Q1 -> C20526).
 - Coordinator decisions from the one-side study: no SMD under the RP2040-Zero (mounting not confirmed; keep-out). TA6586 C9/C10 (motor-supply decoupling at the DIP driver pins) stay on the bottom as owner hand-soldered parts, so the decoupling distance does not get worse; all other SMD go to the top.
 

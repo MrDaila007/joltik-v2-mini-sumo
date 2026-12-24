@@ -1,8 +1,8 @@
 # Joltik V2 Rev 2.2 fabrication outputs (DRAFT export, not a production release)
 
-Re-exported 2026-12-24 from branch `rev2.2` (a6f86f4 Opus-review fixes plus the XT30 copper fix, not yet committed at export time). Nothing was ordered. Gerbers carry revision 2.2.
+Re-exported 2026-12-24 from branch `rev2.2` with the round-1 non-firmware fixes (on top of 5c7d07d, not yet committed at export time): XT30 +/- silk, no top paste on the hand-soldered parts, documentation. Nothing was ordered. Gerbers carry revision 2.2.
 
-**Status: DRAFT.** The a6f86f4 fixes were re-verified (`../reports/review/2026-12-24-opus-reverify.md`); the XT30 fix and these files have no independent review. No fabricator viewer or CAM check, no placement preview. Change record: `../reports/review/2026-12-24-rev22-xt30fix-export.md`.
+**Status: DRAFT.** The a6f86f4 fixes were re-verified (`../reports/review/2026-12-24-opus-reverify.md`); the round-1 fixes and these files have no independent review. No fabricator viewer or CAM check, no placement preview. Change record: `../reports/review/2026-12-24-r1-fab-fixes.md` (previous: `...rev22-xt30fix-export.md`).
 
 **GP9 fit rule (never both):** SERVO build (default firmware): fit R34, J_SERVO1, J_SERVO2, leave R16 open. CENTRE SENSOR build: fit R16, leave R34, J_SERVO1, J_SERVO2 open, and build the firmware with `#define GP9_CENTRE_SENSOR` (Arduino) or `make GP9=sensor` (Zephyr).
 
@@ -14,7 +14,7 @@ Panel: 80.02 x 98.10 mm, 4 mm gap between boards and to each rail, two 5 mm mous
 
 How to order: upload the Gerber zip; select green mask; enable PCB Assembly, Economic, Top Side, PCBA qty 2; upload the matching BOM and CPL; check every IC and switch in the placement preview. Panel: Panel by Customer, Different Design 2, tooling holes "Added by Customer" (whether Economic accepts a two-design panel is unconfirmed). Step-by-step read-only quote: `quote/BROWSER_TASK_3.md`.
 
-**DRV8874 option:** R18/R19 are factory-placed 2.2k for DRV8874 (not in stock). If DRV8876 is fitted to U6/U7, rework R18/R19 to 1.0k (C21190).
+**DRV8874 option:** R18/R19 are factory-placed 2.2k for DRV8874 (not in stock). If DRV8876 is fitted to U6/U7, rework R18/R19 to 1.2k (C22765).
 
 ## Counts
 
@@ -37,11 +37,11 @@ Extended: C54620127 (L1), C728306 (R4), C7394021 (74LVC1G17), C128416 (TS5A3167)
 
 | Board | Errors | Unconnected | Parity | Warnings |
 | --- | ---: | ---: | ---: | --- |
-| panel | 0 | 0 | n/a | 80: 44 lib_footprint_issues, 2 lib_footprint_mismatch, 24 silk_over_copper, 10 silk_overlap |
-| TA6586 | 0 | 0 | 0 | 23: 9 lib_footprint_mismatch, 9 silk_over_copper, 5 silk_overlap |
-| DRV8874 | 0 | 0 | 0 | 21: 9 lib_footprint_mismatch, 9 silk_over_copper, 3 silk_overlap |
+| panel | 0 | 0 | n/a | 84: 44 lib_footprint_issues, 6 lib_footprint_mismatch, 24 silk_over_copper, 10 silk_overlap |
+| TA6586 | 0 | 0 | 0 | 25: 11 lib_footprint_mismatch, 9 silk_over_copper, 5 silk_overlap |
+| DRV8874 | 0 | 0 | 0 | 25: 13 lib_footprint_mismatch, 9 silk_over_copper, 3 silk_overlap |
 
-`check_assembly.py` passes. ERC not rerun here (0 in the 2026-12-24 re-verification; schematics unchanged).
+The extra mismatches (C11, C13; DRV8874 also U6, U7) are the intentionally removed F.Paste openings: do not run "update footprints from library" on them. `check_assembly.py` passes. ERC not rerun here (0 in the 2026-12-24 re-verification; schematics unchanged).
 
 ## Gerber check (parsed, not viewed in a fab viewer)
 
@@ -70,30 +70,31 @@ Regenerate (from `PCB/`, `pcb-env.sh` sourced): `tools/bin/kicad-python scripts/
 
 ## SHA-256
 
-    19143ceab8ea94de301ea7ee77076650a48683fd0466a6bac07a062a0200d46a  MiniSumo_Rev22_quote_package.zip
-    f19ba61a73022ae734f56324a7d1af80447380795f676a992b33be16d821c90d  MiniSumo_panel_gerber_drill.zip
-    f19ba61a73022ae734f56324a7d1af80447380795f676a992b33be16d821c90d  quote/MiniSumo_panel_gerber_drill.zip
-    2ff6a9ef764f4eac922931a2a31061fcfaa530b8ef7cba26f1720f9940dca810  MiniSumo_TA6586_gerber_drill.zip
-    7985b5fd7e1c4007644e1fab8829fe73f51a07a1fa67ad85937d87a93b1acf32  MiniSumo_DRV8874_gerber_drill.zip
-    dc1d2ea333a9c7e7dc14fe6874a5a51f5cdc03138a371be61e94c75b1e448143  quote_split/MiniSumo_TA6586_quote.zip
-    cc765e51c610eff54f0e40775a41c28eddb10c5745d3f006a262bef1b851b67f  quote_split/MiniSumo_DRV8874_quote.zip
-    d955b432da042e3637d21e2887759ffdc8107539b6503c2dc880dd94a2f28bdb  assembly/panel_JLCPCB_BOM_SMD.csv
+    fcd516801af01f498fc6cc86be50406fc992264ef4d77ba1061e45875024c84c  MiniSumo_Rev22_quote_package.zip
+    16b4f93d63fcf93f93d1d417600c6a5d4392ecfd036f300c44814e4117356976  MiniSumo_panel_gerber_drill.zip
+    16b4f93d63fcf93f93d1d417600c6a5d4392ecfd036f300c44814e4117356976  quote/MiniSumo_panel_gerber_drill.zip
+    92f51d8644fdf5a0ad4ff901ca29d834e055973e940d8654b863e2563fe04324  MiniSumo_TA6586_gerber_drill.zip
+    c1fc7be513ba0d03ead41c596f78361f83f8498fe6d1c3c2be9f437e6d7d44c1  MiniSumo_DRV8874_gerber_drill.zip
+    88250ea7cc22204fb00bb4aafff241228519f79f97b36f6501a7de8dd288fc02  quote_split/MiniSumo_TA6586_quote.zip
+    338a6f866495d70213eb587e4951fe05d62983951f10710d6a91492cceb93f92  quote_split/MiniSumo_DRV8874_quote.zip
+    f2aa56c52a462f2f237e1996bccd0f240d8ce757b8b9d47ce1ac160c5fa18e51  assembly/panel_JLCPCB_BOM_SMD.csv
     987434c60ab79f155a9a038b949d469226f6b1d8cf00f027ea62591cc530094f  assembly/panel_JLCPCB_CPL_SMD.csv
-    87adc8e189b1e26f7a6ea77fc155a0a8ac15ebfb2cdd8b7cbd256a7f75ec6615  assembly/panel_handsolder_THT.csv
-    174f333fb60a398686451e62305616b763e604688e3861cc28e9cc2454bd3d08  quote_split/TA6586/assembly/TA6586_JLCPCB_BOM_SMD.csv
+    35082817ef08945eabfd2c51bc9be12abcc67a30be961bc343814347fc005302  assembly/panel_handsolder_THT.csv
+    ac5a89196968d1a35ada773464841ea416478c6117fb72ea61b5ccaf6cbe9b71  quote_split/TA6586/assembly/TA6586_JLCPCB_BOM_SMD.csv
     7dcc30c1b391508903394437ed1ef167f245b6e473ab43dd8419bd8028976e16  quote_split/TA6586/assembly/TA6586_JLCPCB_CPL_SMD.csv
     bddae748da80537fae5577487c995122f97505842784b0eb9b62b7855bc3445e  quote_split/TA6586/assembly/TA6586_handsolder_THT.csv
-    c9eaea9fe8b13a28c2696c8ad45076d8e8a5a7d7a426e1b04de04eac5f11f843  selfbuild/assembly_TA6586_bottom.pdf
-    7b06ad047efc337320dc62eaf6392eab20f0ba37b7a1eeb88ef0060440f23667  selfbuild/checklist_TA6586.md
-    12b6b18787f9755788b66b1edd39aa15e0c9146c3efe70f7eeb93dc5642d5fd9  quote_split/DRV8874/assembly/DRV8874_JLCPCB_BOM_SMD.csv
+    9c51039859e5b50471f10995ac207fd87b038cd10bab07f66857e91545bc0eb5  selfbuild/assembly_TA6586_bottom.pdf
+    d05b2bbf7ab3c8819b906c2affbff64ec249099799e0486357b8626b1943db98  selfbuild/checklist_TA6586.md
+    4e3a746d450f10ee8e8bb9af49b2dfb90fafb3d002ea0fb0dc0355603bfd7238  quote_split/DRV8874/assembly/DRV8874_JLCPCB_BOM_SMD.csv
     b8d73e33ae7d53e8d289dabc301fb8e061643d554adf7167631549d9ae7c6b71  quote_split/DRV8874/assembly/DRV8874_JLCPCB_CPL_SMD.csv
-    19df4874cb86eba144b1cefd1dabf0e8096eb4764e8ef5a7b93bbf8c0d108685  quote_split/DRV8874/assembly/DRV8874_handsolder_THT.csv
-    c03fbc9f92b1e1758743cce650853f8a1a990b3b95ee9c04e23051a9e81029e1  selfbuild/assembly_DRV8874_bottom.pdf
-    185a4a1e88568703bcf7bf59933c3cff5376344f5e1baebeb804e3dcedd104ad  selfbuild/checklist_DRV8874.md
-    09e97a1e26fbdb52ac676fcd521506a5f799d1bca9bdad72e0e9661d946e6df9  selfbuild/purchase_rev22.csv
-    0b17909d3bfd68165266e634be6e4519bdbf6d187183767d57bd1b90be8dbc5b  ../panel/MiniSumo_panel.kicad_pcb
-    2bce6a2d5c9e958b8fbda290dd64e97e9aa0307d95e471cbd4459a7441295abb  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb
-    6440a0d1620c4db00db499886ea4b01626289401c35eb638e376c51dcd3e284b  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+    dc055acf13e9c8603fe82a589a061d47e48f7ad6d7b2159cde91799fad42bcc7  quote_split/DRV8874/assembly/DRV8874_handsolder_THT.csv
+    38d72e69afed08f0fcf9a0a5b6d8d765d264a66509a394333f72a883e4ae7050  selfbuild/assembly_DRV8874_bottom.pdf
+    b3810e699bca6fc0ce3c19e79911a24d13eda818ab08d5dfbd2dc64696811784  selfbuild/checklist_DRV8874.md
+    f3f3ccbda8daf99a3e5eef9adc34dc8f0d055c4da4c29b57a409683c51306753  selfbuild/purchase_rev22.csv
+    8b775a7fa172e61ca335bdfacf0dc4eff5a22b268bbb3a371aa32c884e3e71f3  ../panel/MiniSumo_panel.kicad_pcb
+    98201e2027b23df075cc0c9e82993125c459f341d31985442c52670f8664676e  ../boards/TA6586/MiniSumo_TA6586.kicad_pcb
+    ea8fdbf77bb00bede0b9b932bd7498c9b7d60cea3d09e9d7630649b86fbd3230  ../boards/DRV8874/MiniSumo_DRV8874.kicad_pcb
+
 
 ---
 

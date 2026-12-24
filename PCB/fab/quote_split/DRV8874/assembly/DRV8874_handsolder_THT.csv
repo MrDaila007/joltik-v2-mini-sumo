@@ -39,8 +39,8 @@ R34,330R,R_0603_1608Metric,0603WAF3300T5E,C23138,B,SMD: owner hand-solders (bott
 START_MODULE,START,HDR-M-2.54_1X4,,,F,module/connector/header: owner hand-solders
 SW1,SW_PWR,SW_Slide_SPDT_Angled_KLS7-SS04-12F23,L-KLS7-SS04-12F23-EG4,,F,module/connector/header: owner hand-solders
 TSOP,TSOP34838,SENSOR-TH_TSOP34838,TSOP34838,C44620,F,module/connector/header: owner hand-solders
-U6,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
-U7,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
+U6,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.2k (C22765)"
+U7,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,DRV8874PWPR,C1855818,F,"SMD: owner hand-solders (bottom side or Assembly=HAND); R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.2k (C22765)"
 U13,HC-06,HC-06 EASY,HC-06,,F,module/connector/header: owner hand-solders
 U15,RP2040-ZERO,WS RP2040-ZERO MINI M,RP2040-Zero,,F,module/connector/header: owner hand-solders
 XT30U,XT30U-M,XT30U-M,XT30U-M,,F,module/connector/header: owner hand-solders

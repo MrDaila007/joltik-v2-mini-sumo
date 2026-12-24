@@ -10,13 +10,13 @@ def merge_lcsc(rows):
     for c, d, f, l in rows:
         if l and (f, l) in m: m[(f, l)][1] += "," + d
         else: m[(f, l or d)] = [c, d, f, l]
-    return list(m.values())
+    return [["TS-1187A tact switch" if c == "KEY0" else c, *rest] for c, *rest in m.values()]
 H = pathlib.Path(__file__).parent
 B = sys.argv[1]; assert B in ("TA6586", "DRV8874")
 fps = json.load(open(H/f".work/split_{B}/fp.json")); pos = {p["Ref"]: p for p in csv.DictReader(open(H/f".work/split_{B}/pos_raw.csv"))}
 OUT = H/"quote_split"/B/"assembly"; OUT.mkdir(parents=True, exist_ok=True)
 SKIP = re.compile(r"^(TP\d+|JP\d+|REF\*\*|KiKit_TO_\d+|KiKit_MB_.*|Hole_.*)$")
-DRV_NOTE = "R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
+DRV_NOTE = "R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.2k (C22765)"
 WIRE = re.compile(r"^Wire_PTH_")
 # picks file is keyed by PANEL designators (DRV8874 = +100 on the number)
 def panel_uid(ref): return re.sub(r"\d+", lambda m: str(int(m.group()) + 100), ref, 1) if B == "DRV8874" else ref

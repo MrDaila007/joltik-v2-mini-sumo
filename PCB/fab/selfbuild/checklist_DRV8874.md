@@ -13,6 +13,17 @@ Parts: 78 BOM rows. Bottom side SMD (solder by hand): 28, Top side SMD (solder b
 
 With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the U16 output. The tables below list every footprint of both builds.
 
+## Solder jumpers (bottom side, open as delivered)
+
+- [ ] **JP2: bridge it for battery operation.** It is the only battery feed to the RP2040-Zero; left open, the MCU, sensor buffers and OLED are unpowered on battery.
+- [ ] **USB rule with JP2 bridged:** the module ties USB 5V to its 5V pin with no diode, so USB back-feeds the board +5V rail. Program over USB only with the battery disconnected or the power switch OFF, and accept that USB then powers the 5 V rail (sensors, LEDs; by estimate about 4 V can also reach the XT30 pins). For USB-only service, open JP2 instead.
+- [ ] **JP1 FC_VSEL, CENTRE SENSOR build only** (together with the R16/R34 rule above): bridge 1-2 for a 3.3 V sensor, or 2-3 for a 5 V sensor (Cytron MAKER-OBJECT needs 5 V: 2-3). Never all three pads. SERVO build: leave open. Check the voltage at 5V_SEN pin 14 before plugging the sensor in.
+
+## Start module
+
+- [ ] KEY3 shorts START to GND: never press KEY3 while a push-pull start module drives the line high.
+- [ ] Firmware polarity must match the module: `START_ACTIVE_LOW` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW` (Zephyr).
+
 ## Soldering order (DRV8874)
 
 Solder U6/U7 exposed pads first with hot air / hot plate, then the bottom parts (C9/C10 sit under the drivers).
@@ -24,6 +35,7 @@ Look for solder bridges, then check with a multimeter. Capacitors may make it be
 - [ ] XT30 GND pin to BAT_RAW (XT30 + pin): open (no short).
 - [ ] PWR_G (SW1 middle pin) to GND, SW1 OFF: open (no short). With SW1 ON it reads about 47k (R32), which is correct.
 - [ ] SW1 frame legs: no continuity to BAT_RAW, BAT_IN or GND.
+- [ ] Before first power: check the pigtail polarity with a meter (battery + to the XT30U pad marked + on the silk, pad 1, nearer the ON text). There is NO reverse-polarity protection: a swapped pigtail destroys the board.
 
 ## Bottom side SMD (solder by hand)
 
@@ -51,6 +63,8 @@ Look for solder bridges, then check with a multimeter. Capacitors may make it be
 |---|---|---|---|---|---|---|
 | [ ] | 470uF 25V | CP_Elec_10x10.5 | 2 | C11, C13 | C3445246 | YES |
 | [ ] | DRV8874PWPR | HTSSOP-16-1EP_TI_PWP0016J | 2 | U6, U7 | C1855818 | YES |
+
+The stencil has no openings for these parts (JLCPCB does not place them): apply solder paste or solder by hand, including paste on the U6/U7 exposed pads.
 
 R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.2k (LCSC C22765): ITRIP about 1.25 A, keeps the DRV8876 out of thermal shutdown in a long stall (see PCB/reports/review/2026-12-24-drv-thermal-experiment.md).
 

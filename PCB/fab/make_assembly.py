@@ -26,7 +26,7 @@ rows.sort(key=lambda r: (re.sub(r"\d+.*", "", r["ref"]), int((re.search(r"\d+", 
 # Rev 2.2 owner decisions 2026-12-22: the factory places top SMD only. Bottom-side parts and top parts with the field Assembly=HAND
 # (470 uF cans, DRV8874 U6/U7) are hand-soldered: listed in the hand file, not in BOM/CPL.
 assembly = {f["ref"]: f["props"].get("Assembly", "") for f in fps}
-DRV_NOTE = "R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.0k (C21190)"
+DRV_NOTE = "R18/R19 are factory-placed 2.2k (DRV8874); if DRV8876 is fitted here, rework them to 1.2k (C22765)"
 WIRE = re.compile(r"^Wire_PTH_")  # M1/M2/M101/M102 motor wire pads: hand-soldered, no LCSC part, not in factory BOM/CPL
 for r in rows:
     if r["cls"] == "SMD" and (assembly[r["ref"]] == "HAND" or r["side"] == "B"): r["cls"] = "HAND"; r["hold"] = True
@@ -42,7 +42,7 @@ def merge_lcsc(rows):
     for c, d, f, l in rows:
         if l and (f, l) in m: m[(f, l)][1] += "," + d
         else: m[(f, l or d)] = [c, d, f, l]
-    return list(m.values())
+    return [["TS-1187A tact switch" if c == "KEY0" else c, *rest] for c, *rest in m.values()]
 def group(rs):
     g = collections.OrderedDict()
     for r in rs: g.setdefault((r["val"], r["pkg"], r["mpn"], r["lcsc"]), []).append(r["uid"])

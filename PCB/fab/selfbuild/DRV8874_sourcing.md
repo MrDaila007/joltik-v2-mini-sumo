@@ -6,7 +6,7 @@ Source labels: **live** = distributor or TI record fetched today; **aggregator**
 
 ## Recommendation
 
-**Cheapest in-stock drop-in with no layout change: DRV8876PWPR, LCSC C575551** (16346 pcs, live). 6 pcs = about 4.42 USD. Change **R18 and R19 from 2.2k to 1.0k** (0603WAF1001T5E, LCSC C21190, 7249900 pcs, live, 100 pcs = 0.15 USD). No copper, footprint, stencil or firmware change.
+**Cheapest in-stock drop-in with no layout change: DRV8876PWPR, LCSC C575551** (16346 pcs, live). 6 pcs = about 4.42 USD. Change **R18 and R19 from 2.2k to 1.2k** (0603WAF1201T5E, LCSC C22765, Basic; see the update at the end). No copper, footprint, stencil or firmware change.
 
 The cost is higher resistance: 700 mOhm against 200 mOhm, so more heat and less motor voltage (see below). It does not test the DRV8874 itself. To try the DRV8874, re-check DigiKey for the restock (see table); the same board takes either chip, only R18/R19 differ.
 
@@ -87,7 +87,7 @@ ITRIP = VREF / (R x AIPROPI).
 | Ref | Qty (2 boards) | Manufacturer | MPN | Footprint | LCSC |
 |---|---|---|---|---|---|
 | U6, U7 | 4 + 2 spare | TI | DRV8876PWPR | MiniSumo_Motor:HTSSOP-16-1EP_TI_PWP0016J | C575551 |
-| R18, R19 | 4 (MOQ 100) | UNI-ROYAL | 0603WAF1001T5E (1.0k) | Resistor_SMD:R_0603_1608Metric | C21190 |
+| R18, R19 | 4 (MOQ 100) | UNI-ROYAL | 0603WAF1201T5E (1.2k) | Resistor_SMD:R_0603_1608Metric | C22765 |
 
 The KiCad files, `purchase_LCSC.csv` and the checklists still show DRV8874 and 2.2k.
 
