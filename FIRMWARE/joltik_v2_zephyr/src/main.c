@@ -26,7 +26,54 @@ static atomic_t running = ATOMIC_INIT(0);
 static atomic_t current_tactic = ATOMIC_INIT(0);
 static K_EVENT_DEFINE(start_event);
 
-#define EVENT_START BIT(0)
+#define EVENT_START  BIT(0) /* IR */
+#define EVENT_MODULE BIT(1) /* level-driven start module */
+
+/* The current run was started by the module: no countdown */
+static bool module_start;
+
+/* Level-driven start module, polled from the system timer ISR */
+static void start_module_tick(struct k_timer *timer)
+{
+	ARG_UNUSED(timer);
+
+	int edge = start_module_poll(k_uptime_get());
+
+	if (edge > 0) {
+		k_event_post(&start_event, EVENT_MODULE);
+	} else if (edge < 0) {
+		k_event_clear(&start_event, EVENT_MODULE);
+		if (atomic_get(&running)) {
+			atomic_set(&running, 0);
+			motors_enable(false);
+		}
+	}
+}
+
+static K_TIMER_DEFINE(start_timer, start_module_tick, NULL);
+
+/* IR or start-input start request; consumes it */
+static bool start_requested(void)
+{
+	/* In level mode the input is handled by start_module_tick() */
+	bool edge = !IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) &&
+		    start_triggered();
+	uint32_t events = k_event_wait(&start_event, EVENT_START | EVENT_MODULE,
+				       false, K_NO_WAIT);
+
+	k_event_clear(&start_event, events);
+	module_start = events & EVENT_MODULE;
+	return edge || events;
+}
+
+static void enter_running(void)
+{
+	atomic_set(&running, 1);
+	/* The module may have dropped before `running` was set */
+	if (module_start && !start_module_active()) {
+		atomic_set(&running, 0);
+	}
+}
 
 /* ==================== IR Thread ==================== */
 #define IR_STACK_SIZE 1024
@@ -93,7 +140,8 @@ static void stop_robot(void)
 	LOG_INF("STOPPED");
 
 	/* Drop requests from before the stop */
-	k_event_clear(&start_event, EVENT_START);
+	module_start = false;
+	k_event_clear(&start_event, EVENT_START | EVENT_MODULE);
 	start_arm();
 
 	/* Blink white, wait for restart */
@@ -119,9 +167,7 @@ static void stop_robot(void)
 		}
 
 		/* Check for IR or start-input start */
-		if (start_triggered() ||
-		    k_event_wait(&start_event, EVENT_START, false, K_NO_WAIT)) {
-			k_event_clear(&start_event, EVENT_START);
+		if (start_requested()) {
 			break;
 		}
 
@@ -134,13 +180,16 @@ static void stop_robot(void)
 		k_msleep(20);
 	}
 
-	atomic_set(&running, 1);
+	enter_running();
 }
 
-/* 5-second countdown, then enable the drivers unless stopped meanwhile */
+/*
+ * 5-second countdown (none for a start-module start), then enable the drivers
+ * unless stopped meanwhile.
+ */
 static void countdown(void)
 {
-	for (int i = 5; i > 0; i--) {
+	for (int i = module_start ? 0 : 5; i > 0 && atomic_get(&running); i--) {
 		LOG_INF("Countdown: %d", i);
 		if (i % 2) {
 			led_set_state(STATE_COUNTDOWN);
@@ -151,6 +200,10 @@ static void countdown(void)
 	}
 	if (atomic_get(&running)) {
 		motors_enable(true);
+	}
+	/* A stop from the timer or IR thread may have raced the enable */
+	if (!atomic_get(&running)) {
+		motors_enable(false);
 	}
 }
 
@@ -204,6 +257,10 @@ int main(void)
 
 	led_set_state(STATE_WAITING);
 
+	if (IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL)) {
+		k_timer_start(&start_timer, K_NO_WAIT, K_MSEC(2));
+	}
+
 	LOG_INF("Waiting for start...");
 
 	/* ---- Wait for start (button, IR or start input) ---- */
@@ -233,9 +290,7 @@ int main(void)
 		}
 
 		/* Check for IR or start-input start */
-		if (start_triggered() ||
-		    k_event_wait(&start_event, EVENT_START, false, K_NO_WAIT)) {
-			k_event_clear(&start_event, EVENT_START);
+		if (start_requested()) {
 			started = true;
 			break;
 		}
@@ -243,8 +298,8 @@ int main(void)
 		k_msleep(50);
 	}
 
-	/* ---- 5-second countdown ---- */
-	atomic_set(&running, 1);
+	/* ---- Countdown ---- */
+	enter_running();
 	countdown();
 	led_set_state(STATE_SEARCHING);
 

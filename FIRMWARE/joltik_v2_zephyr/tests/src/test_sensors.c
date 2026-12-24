@@ -223,3 +223,36 @@ ZTEST(sensors, test_start_input)
 	zassert_true(start_triggered());
 	zassert_false(start_triggered(), "one start per edge");
 }
+
+/* Start module: 20 ms debounce both ways, inactive = stop; edge mode never reports */
+ZTEST(sensors, test_start_module_level)
+{
+	const struct device *gpio = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+	int active = IS_ENABLED(CONFIG_JOLTIK_START_ACTIVE_LOW) ? 0 : 1;
+	int go = IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) ? 1 : 0;
+	int stop = -go;
+
+	gpio_emul_input_set(gpio, 4, !active);
+	start_module_poll(1000);
+	start_module_poll(1100); /* settle to inactive */
+	start_module_poll(1200);
+	zassert_false(start_module_active());
+
+	gpio_emul_input_set(gpio, 4, active);
+	zassert_equal(start_module_poll(1219), 0, "debouncing");
+	zassert_equal(start_module_poll(1220), go);
+	zassert_equal(start_module_poll(1300), 0, "one report per edge");
+	zassert_equal(start_module_active(), go == 1);
+
+	/* 19 ms dropout is noise */
+	gpio_emul_input_set(gpio, 4, !active);
+	zassert_equal(start_module_poll(1319), 0);
+	gpio_emul_input_set(gpio, 4, active);
+	zassert_equal(start_module_poll(1321), 0);
+	gpio_emul_input_set(gpio, 4, !active);
+	zassert_equal(start_module_poll(1340), 0, "debounce restarts after noise");
+
+	zassert_equal(start_module_poll(1341), stop);
+	zassert_equal(start_module_poll(1400), 0);
+	zassert_false(start_module_active());
+}

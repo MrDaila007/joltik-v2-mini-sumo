@@ -38,7 +38,16 @@
 // 1 = onboard KEY3 (active-low). A standard active-high start module needs 0,
 // and KEY3 must then not be pressed while the module drives the line high.
 #define START_PIN 4
+#ifndef START_ACTIVE_LOW
 #define START_ACTIVE_LOW 1
+#endif
+// 1 = level-driven start module: active starts at once (the module runs the
+// referee countdown), inactive stops the robot. Also set START_ACTIVE_LOW 0
+// for a standard module. 0 = momentary button (KEY3), release is ignored.
+#ifndef START_MODULE_LEVEL
+#define START_MODULE_LEVEL 0
+#endif
+#define START_DEBOUNCE_MS 20
 
 // Opponent Sensors (digital, active-low)
 #define SEN_FR 10   // Front right
@@ -93,6 +102,10 @@ int count = 0;
 volatile bool running = false;  // shared with core 1 (IR)
 volatile bool irStart = false;  // IR start request, consumed by the wait loops
 bool startWasActive = false;
+// Level mode: owned by core 1, pollStartModule()
+volatile bool startReady = false;   // GP4 configured and startLevel seeded
+volatile bool startLevel = false;   // debounced
+volatile bool moduleStart = false;  // module start request
 uint8_t currentTactic = 0;
 const uint8_t TACTIC_COUNT = 4;
 String lastIRCommand = "None";
@@ -176,6 +189,8 @@ void motorsEnable() {
     digitalWrite(MOTOR_EN, HIGH);
     delay(2);  // DRV8874 nSLEEP wake-up (1 ms)
   }
+  // A stop from core 1 may have raced the enable
+  if (!running) digitalWrite(MOTOR_EN, LOW);
 }
 
 void motorsDisable() {
@@ -191,14 +206,46 @@ bool startActive() {
 // Call on entering a wait loop: a level that is already active does not start.
 void armStart() {
   irStart = false;
+  moduleStart = false;
   startWasActive = startActive();
 }
 
 bool startRequested() {
+#if START_MODULE_LEVEL
+  return moduleStart || irStart;
+#else
   bool now = startActive();
   bool edge = now && !startWasActive;
   startWasActive = now;
   return edge || irStart;
+#endif
+}
+
+// Enter the running state; true = started by the module (no countdown).
+bool enterRunning() {
+  bool byModule = moduleStart;
+  running = true;
+  // The module may have dropped before `running` was set
+  if (byModule && !startLevel) running = false;
+  return byModule;
+}
+
+// Core 1: debounce both edges; inactive cuts the drivers at once, core 0
+// then enters stopRobot() (same path as an IR stop).
+void pollStartModule() {
+  static uint32_t since = 0;  // last poll that agreed with startLevel
+  uint32_t now = millis();
+  if (!startReady || startActive() == startLevel) {
+    since = now;
+    return;
+  }
+  if (now - since < START_DEBOUNCE_MS) return;
+  startLevel = !startLevel;
+  moduleStart = startLevel;
+  if (!startLevel && running) {
+    running = false;
+    digitalWrite(MOTOR_EN, LOW);
+  }
 }
 
 // ==================== LED Helpers ====================
@@ -443,12 +490,15 @@ void stopRobot() {
     delay(10);
   }
 
-  running = true;
+  enterRunning();
   motorsEnable();
 }
 
 // ==================== IR Remote (Core 1) ====================
 void loop1() {
+#if START_MODULE_LEVEL
+  pollStartModule();
+#endif
   processIR();
 }
 
@@ -560,6 +610,8 @@ void setup() {
   pinMode(SEN_L, INPUT);
 
   pinMode(START_PIN, START_ACTIVE_LOW ? INPUT_PULLUP : INPUT);
+  startLevel = startActive();  // already active at boot is not a start
+  startReady = true;
 
   // Button setup
   butt1.setDebounce(50);
@@ -657,11 +709,11 @@ void setup() {
   }
 
   // Start!
-  running = true;
+  bool byModule = enterRunning();
   setLED(COLOR_GREEN);
 
-  // 5-second countdown (competition rules)
-  for (int i = 5; i > 0; i--) {
+  // 5-second countdown (none for a start-module start)
+  for (int i = byModule ? 0 : 5; i > 0 && running; i--) {
 #ifdef DEBUG_ENABLE
     Serial.println(i);
 #endif

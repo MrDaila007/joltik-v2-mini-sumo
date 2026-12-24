@@ -19,6 +19,15 @@ tests:
       - native_sim
     extra_args:
       - CONFIG_JOLTIK_START_ACTIVE_LOW=n
+  joltik.unit_tests.start_module_level:
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim
+    extra_args:
+      - CONFIG_JOLTIK_START_MODULE_LEVEL=y
+      - CONFIG_JOLTIK_START_ACTIVE_LOW=n
   joltik.unit_tests.gp9_centre_sensor:
     platform_allow:
       - native_sim

@@ -26,7 +26,9 @@ RP2040-Zero pinout for the Joltik V2 sumo board. Defined in `boards/rp2040_zero.
 
 ## Start Input
 
-GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a button click or the IR power command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. A standard active-high start module needs `CONFIG_JOLTIK_START_ACTIVE_LOW=n`; do not press KEY3 while the module drives the line high. The module going inactive does not stop the robot.
+GP4 is the START net: R8 pull-up to 3.3 V, KEY3 to GND, start module pin 3. A change from idle to active starts the match, the same as a button click or the IR power command. A level that is already active when the robot begins waiting is ignored. The default (active-low) suits KEY3. A standard active-high start module needs `CONFIG_JOLTIK_START_ACTIVE_LOW=n`; do not press KEY3 while the module drives the line high. By default (momentary button) going inactive does not stop the robot.
+
+For a level-driven start module set `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (with `START_ACTIVE_LOW=n` for a standard module): GP4 going active starts at once without the 5 s countdown, going inactive stops the robot (MOTOR_EN low) and it waits for a new edge. Both edges are debounced 20 ms. Button and IR starts keep the countdown. Without a connected module do not press KEY3 in this mode with `START_ACTIVE_LOW=n`: R8 holds the line high, so releasing KEY3 starts the robot at once.
 
 ## PWM Notes
 

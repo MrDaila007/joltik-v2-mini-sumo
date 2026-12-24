@@ -22,6 +22,16 @@ config JOLTIK_START_ACTIVE_LOW
 	  module needs n; KEY3 must then not be pressed while the module
 	  drives the line high.
 
+config JOLTIK_START_MODULE_LEVEL
+	bool "Start input (GP4) is a level-driven start module"
+	default n
+	help
+	  y: GP4 going active starts at once, without the 5 s countdown (the
+	  module runs the referee countdown), and going inactive stops the
+	  robot. 20 ms debounce. A standard module also needs
+	  JOLTIK_START_ACTIVE_LOW=n.
+	  n: momentary button (KEY3), edge starts, release is ignored.
+
 choice JOLTIK_GP9
 	prompt "GP9 function"
 	default JOLTIK_GP9_SERVO

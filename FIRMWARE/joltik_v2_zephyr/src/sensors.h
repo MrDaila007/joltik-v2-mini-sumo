@@ -19,6 +19,13 @@ bool opponent_detected(void);
 void start_arm(void);
 bool start_triggered(void);
 
+/*
+ * Level-driven start module (CONFIG_JOLTIK_START_MODULE_LEVEL), debounced.
+ * Poll with the uptime in ms: 1 = went active, -1 = went inactive, else 0.
+ */
+int start_module_poll(int64_t now);
+bool start_module_active(void);
+
 /* Line sensors (12-bit ADC) */
 int line_read_left(void);
 int line_read_right(void);

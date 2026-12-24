@@ -54,3 +54,29 @@ GP4 START, GP5/6 left motor, GP7/8 right motor, GP9 servo or centre sensor, GP10
 ## Links
 
 - Daily: [[daily/2026-12-24]]
+
+## Level-driven start module (follow-up)
+
+Addresses the wired-stop gap in [[../PCB/reports/review/2026-12-24-r1-codex|the Codex review]] and the two start items under Open above.
+
+- New compile option, off by default: `START_MODULE_LEVEL` (Arduino), `CONFIG_JOLTIK_START_MODULE_LEVEL` (Zephyr). Off: unchanged, momentary KEY3 edge start, release ignored.
+- On: GP4 going active starts at once with no countdown; going inactive stops at any time, countdown included (MOTOR_EN low, `drive(0,0)`, back to the stop/wait state, new edge needed). 20 ms debounce on both edges. A level already active at boot does not start. A standard module also needs `START_ACTIVE_LOW=0` / `CONFIG_JOLTIK_START_ACTIVE_LOW=n`.
+- Arduino polls on core 1 (same path as the IR stop). Zephyr polls from a 2 ms `k_timer`.
+- Button, KEY3 (option off) and IR starts keep their countdown behaviour. [[../docs/rules/mini-sumo-10x10|The rules]] ("Start by the team's IR remote after the judge's verbal start") name no 5 s countdown; whether IR start should be immediate is an owner decision.
+- The countdown loop now ends on any stop (also IR stop), instead of running to 5 s with the drivers off.
+
+### Verification
+
+- Arduino: default 61804 bytes; `-DSTART_MODULE_LEVEL=1 -DSTART_ACTIVE_LOW=0` 61900 bytes; `-DGP9_CENTRE_SENSOR` 59652 bytes. All build.
+- Zephyr `native_sim/native/64`: default 67/67, `START_ACTIVE_LOW=n` 67/67, level (active-high) 67/67, level (active-low) 67/67, GP9 sensor 62/62.
+- Zephyr `rp2040_zero`: default, level (active-high) and GP9 sensor build.
+
+### Not tested
+
+- Nothing on hardware; no real start module (voltage and output type still unverified).
+- `main.c` (timer handler, countdown skip, stop paths) and the Arduino sketch have no unit tests; the tests cover only the debounce and edge reporting in `sensors.c`.
+
+### Open
+
+- Arduino restarts after a stop have no 5 s countdown for button or IR (older behaviour, unchanged); Zephyr restarts do.
+- Delays inside tactics and backoff still run out after a stop, with the drivers disabled, before the wait state is entered; a new module edge during that time is ignored.

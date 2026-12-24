@@ -23,6 +23,10 @@ static const struct gpio_dt_spec sen_r =
 static const struct gpio_dt_spec start_in =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, start_gpios);
 static bool start_was_active;
+#define START_DEBOUNCE_MS 20
+static bool module_level; /* debounced */
+static int64_t module_since; /* last poll that agreed with module_level */
+static bool start_active(void);
 
 /* GP9 front-centre sensor; devicetree and Kconfig must agree */
 BUILD_ASSERT(DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, sensor_c_gpios) ==
@@ -89,6 +93,8 @@ int sensors_init(void)
 	if (ret < 0) {
 		return ret;
 	}
+	/* A level already active at boot is not a start */
+	module_level = start_active();
 
 	/* ADC setup */
 	if (!adc_is_ready_dt(&line_right_adc) ||
@@ -174,6 +180,25 @@ bool start_triggered(void)
 
 	start_was_active = now;
 	return edge;
+}
+
+int start_module_poll(int64_t now)
+{
+	if (!IS_ENABLED(CONFIG_JOLTIK_START_MODULE_LEVEL) ||
+	    start_active() == module_level) {
+		module_since = now;
+		return 0;
+	}
+	if (now - module_since < START_DEBOUNCE_MS) {
+		return 0;
+	}
+	module_level = !module_level;
+	return module_level ? 1 : -1;
+}
+
+bool start_module_active(void)
+{
+	return module_level;
 }
 
 /* Line sensors: read ADC value */

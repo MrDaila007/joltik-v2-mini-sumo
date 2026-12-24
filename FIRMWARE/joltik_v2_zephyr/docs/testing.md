@@ -22,6 +22,11 @@ west build -p -b native_sim/native/64 tests -d build_tests -- \
   -DEXTRA_DTC_OVERLAY_FILE=$PWD/tests/boards/gp9_centre_sensor.overlay \
   -DEXTRA_CONF_FILE=$PWD/gp9_centre_sensor.conf
 build_tests/zephyr/zephyr.exe
+
+west build -p -b native_sim/native/64 tests -d build_tests -- \
+  -DDTC_OVERLAY_FILE=$PWD/tests/boards/native_sim.overlay \
+  -DCONFIG_JOLTIK_START_MODULE_LEVEL=y -DCONFIG_JOLTIK_START_ACTIVE_LOW=n
+build_tests/zephyr/zephyr.exe
 ``` Expected output:
 
 ```
