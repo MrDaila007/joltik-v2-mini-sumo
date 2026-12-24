@@ -32,3 +32,5 @@ C22790,12k,R_0603_1608Metric,0,1,100,0.0015,0.15,,R20,
 C1855818,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,0,2,5,,,,U6 U7,"old list: NOT IN STOCK (DigiKey incoming 2027-02-22, see lcsc_alternatives.md, seen 2026-12-21). Excluded from totals (LCSC list price 5.7791 @1); price unknown"
 C575551,DRV8876PWPR (stand-in for U6/U7),HTSSOP-16-1EP_TI_PWP0016J,0,0,0,0.737,0,,,"FALLBACK ONLY, not ordered: owner builds with DRV8874PWPR (2026-12-24). Use only if DRV8874 cannot be bought; needs R18/R19 = 1.2k (see C22765). Pin-compatible substitute while DRV8874PWPR is out of stock; 4 + 2 spares. Requires R18/R19 = 1.2k (C22765)"
 C22765,1.2k,R_0603_1608Metric,0,0,0,,,,R18 R19,"R18/R19 rework to 1.2k (UNI-ROYAL 0603WAF1201T5E, Basic), only with DRV8876; ITRIP ~1.25 A; not a hand-list ref; price unknown. "
+C23162,4.7k,R_0603_1608Metric,2,2,100,,,R9 R10,R9 R10,"I2C pull-ups (UNI-ROYAL 0603WAF4701T5E), DNP on the board: fit only without the OLED; not a hand-list ref; price unknown"
+,"OLED socket stack, 11 mm",2.54 mm female socket 1x4,1,1,5,,,DP0,DP0,buy locally; OLED module underside at least 11 mm above the board (clears C11/C13); price unknown

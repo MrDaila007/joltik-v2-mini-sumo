@@ -4,6 +4,11 @@ All three quotes were recreated from the task 4 files and settings and saved to 
 
 USD, shipping to Poland (the account's preselected country). Screenshots: `rev22_cart/`.
 
+## Before paying
+
+- [ ] In the JLCPCB placement preview, check pin 1 and rotation against the silk for U16, U18-U24 (both boards), U17 (TA6586 only), KEY1, KEY3, L1, R1 (factory-placed on TA6586 only, hand-soldered on DRV8874), C19/C21 (DRV8874 only) and C36. Correct any part in the preview before ordering. The CPL check in [check_assembly.py](../check_assembly.py) only proves the files agree with each other.
+- [ ] Secure the hand-fit motor drivers first, 2 per board (the factory order does not include U6/U7): DRV8874PWPR (C1855818) and TA6586 (C128851), both without stock at LCSC when last checked. See [purchase_rev22.csv](../selfbuild/purchase_rev22.csv).
+
 ## Result
 
 | | A: panel, 1 item | B: TA6586 + DRV8874, 2 items in one checkout |

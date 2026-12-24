@@ -24,12 +24,19 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 
 ## Start module
 
-- [ ] Prefer an **active-low / open-collector** module: R8 pulls GP4 up to 3.3 V, so an unplugged module reads idle. An active-high module reads active when unplugged.
+- [ ] **Any start module: build in level mode**, `START_MODULE_LEVEL=1` (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). Edge mode (the default) is for the KEY3 bench start only: it waits the 5 s countdown, and standing still after the referee start gives the opponent a point.
+- [ ] **Use an active-low / open-collector module** (strongly preferred): R8 pulls GP4 up to 3.3 V, so an unplugged module reads idle. Build with `START_ACTIVE_LOW=1` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW=y` (Zephyr).
+- [ ] Active-high module: build it only after removing R8 and fitting a 10k pull-down from START to GND on the board (START_MODULE pins 3 and 2), with `START_ACTIVE_LOW=0` / `CONFIG_JOLTIK_START_ACTIVE_HIGH=y`. **Do not use KEY3 in that build.** With R8 in place a lost signal wire starts the robot.
+- [ ] In level mode the polarity must be set explicitly, otherwise the build fails.
 - [ ] Check the module supply voltage before plugging in: header pin 1 is 3.3 V. GP4 is not 5 V tolerant, so a module powered from 5 V must not drive the line above 3.3 V.
 - [ ] KEY3 shorts START to GND: never press KEY3 while a push-pull start module drives the line high.
-- [ ] Firmware polarity must match the module: `START_ACTIVE_LOW=1` or `=0` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW=y` or `CONFIG_JOLTIK_START_ACTIVE_HIGH=y` (Zephyr). In level mode it must be set explicitly, otherwise the build fails; active-low is preferred.
-- [ ] A module that holds a level (start and stop) also needs `START_MODULE_LEVEL` 1 (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). The default is edge mode, where going inactive does not stop the robot.
 - [ ] With motors unloaded, test start, stop and an unplugged signal wire.
+
+## IR remote (RC5)
+
+- [ ] **For matches, build with the team remote's fixed address**: `RC5_ADDRESS` (Arduino) / `CONFIG_JOLTIK_RC5_ADDRESS` (Zephyr), 0-31.
+- [ ] If using learn mode (address -1, the default): after every power-on, send the first START (VOL+, command 16) from the team remote to pair it (LED flash). Do it **before placing the robot in the ring**: a START also starts the robot, so send STOP right after, with motors clear.
+- [ ] STOP is command 12 (standby / power).
 
 ## Motor and pack limits
 

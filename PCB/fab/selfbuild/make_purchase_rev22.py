@@ -143,6 +143,20 @@ def build():
         "Note": "R18/R19 rework to 1.2k (UNI-ROYAL 0603WAF1201T5E, Basic), only with DRV8876; ITRIP ~1.25 A; not a hand-list ref; price unknown. "
                 + (r1k["Notes"].strip() if r1k else ""), "_hand": False,
     })
+    rows.append({
+        "LCSC": "C23162", "Value": "4.7k", "Package": "R_0603_1608Metric",
+        "Qty_TA6586": 2, "Qty_DRV8874": 2, "Order_qty": PASSIVE_MOQ,
+        "Unit_USD": "", "Line_USD": "",
+        "Refs_TA6586": "R9 R10", "Refs_DRV8874": "R9 R10",
+        "Note": "I2C pull-ups (UNI-ROYAL 0603WAF4701T5E), DNP on the board: fit only without the OLED; not a hand-list ref; price unknown", "_hand": False,
+    })
+    rows.append({
+        "LCSC": "", "Value": "OLED socket stack, 11 mm", "Package": "2.54 mm female socket 1x4",
+        "Qty_TA6586": 1, "Qty_DRV8874": 1, "Order_qty": 2 * BOARDS_COUNT + 1,
+        "Unit_USD": "", "Line_USD": "",
+        "Refs_TA6586": "DP0", "Refs_DRV8874": "DP0",
+        "Note": "buy locally; OLED module underside at least 11 mm above the board (clears C11/C13); price unknown", "_hand": False,
+    })
     return rows
 
 
