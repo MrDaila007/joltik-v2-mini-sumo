@@ -1,5 +1,5 @@
 Drill report for MiniSumo_DRV8874.kicad_pcb
-Created on 2026-12-24T23:27:23
+Created on 2026-12-24T23:37:52
 
 Copper Layer Stackup:
     =============================================================
