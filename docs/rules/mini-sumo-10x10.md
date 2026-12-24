@@ -31,4 +31,5 @@ Black ring 770 mm diameter, height >= 25 mm, white boundary line 25 mm wide (par
 - Power switch and mode buttons must be operable from the top or side of the closed robot; the power-switch knob must sit recessed in the case (protection), not protrude beyond the body.
 - The IR receiver (TSOP) needs a line of sight to the operator's remote from outside the ring.
 - Firmware: motors stay off until the IR start signal, even when powered.
+- Tactic selection before the start with the small NEC IR remote is allowed (owner confirmed with the organisers, 2026-12-24). The NEC remote never starts or stops the robot, and the firmware ignores it after the start.
 - Active IR opponent sensors are standard in mini sumo, but the "IR LED interference" clause is broad: confirm with the organisers.
