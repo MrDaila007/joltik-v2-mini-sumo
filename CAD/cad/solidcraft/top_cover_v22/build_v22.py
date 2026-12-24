@@ -105,7 +105,7 @@ def chassis():
     box(8.7, 9.02, 19.7, 57, ledge, 28, "cut", "board_clearance_left")
     box(88.98, 89.3, 19.7, 57, ledge, 28, "cut", "board_clearance_right")
     box(42.5, 55.5, 14, 20, 12, 28, "cut", "sensor_cable_notch")  # narrowed: tunnels moved inboard
-    box(9.0, 16.9, 40.5, 45.8, ledge - 0.5, ledge + 0.01, "cut", "d1_relief")  # DRV8874 D1 hangs 2.24 below
+    box(9.0, 16.9, 39.5, 45.8, ledge - 0.5, ledge + 0.01, "cut", "d1_relief")  # DRV8874 D1 hangs 2.24 below
     return c, None, []
 
 

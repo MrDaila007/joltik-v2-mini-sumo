@@ -16,17 +16,53 @@ With R16 and R34 both fitted, or R16 fitted with servo firmware, GP9 fights the 
 ## Solder jumpers (bottom side, open as delivered)
 
 - [ ] **JP2: bridge it for battery operation.** It is the only battery feed to the RP2040-Zero; left open, the MCU, sensor buffers and OLED are unpowered on battery.
-- [ ] **USB rule with JP2 bridged:** the module ties USB 5V to its 5V pin with no diode, so USB back-feeds the board +5V rail. Program over USB only with the battery disconnected or the power switch OFF, and accept that USB then powers the 5 V rail (sensors, LEDs; by estimate about 4 V can also reach the XT30 pins). For USB-only service, open JP2 instead.
+- [ ] **USB isolation rule.** With JP2 bridged the module ties USB 5V to the board +5V rail with no diode, and USB back-feeds through the buck high-side body diode to the battery-side rail, so **the motors can run from the USB port**.
+  - Program over USB only with the battery disconnected or SW1 OFF. USB then powers sensors and LEDs; by estimate about 4 V can also reach the XT30 pins.
+  - **No motor tests and no start command on USB power only.**
+  - Motor tests with USB serial connected, or any USB-only service: open JP2 first (the battery then powers +5V, USB powers only the module). Bridge it again for matches.
 - [ ] **JP1 FC_VSEL, CENTRE SENSOR build only** (together with the R16/R34 rule above): bridge 1-2 for a 3.3 V sensor, or 2-3 for a 5 V sensor (Cytron MAKER-OBJECT needs 5 V: 2-3). Never all three pads. SERVO build: leave open. Check the voltage at 5V_SEN pin 14 before plugging the sensor in.
 
 ## Start module
 
+- [ ] Prefer an **active-low / open-collector** module: R8 pulls GP4 up to 3.3 V, so an unplugged module reads idle. An active-high module reads active when unplugged.
+- [ ] Check the module supply voltage before plugging in: header pin 1 is 3.3 V. GP4 is not 5 V tolerant, so a module powered from 5 V must not drive the line above 3.3 V.
 - [ ] KEY3 shorts START to GND: never press KEY3 while a push-pull start module drives the line high.
-- [ ] Firmware polarity must match the module: `START_ACTIVE_LOW` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW` (Zephyr).
+- [ ] Firmware polarity must match the module: `START_ACTIVE_LOW` (Arduino) / `CONFIG_JOLTIK_START_ACTIVE_LOW` (Zephyr); 1 / y = active-low (default).
+- [ ] A module that holds a level (start and stop) also needs `START_MODULE_LEVEL` 1 (Arduino) / `CONFIG_JOLTIK_START_MODULE_LEVEL=y` (Zephyr). The default is edge mode, where going inactive does not stop the robot.
+- [ ] With motors unloaded, test start, stop and an unplugged signal wire.
+
+## Motor and pack limits
+
+- [ ] DRV8874 board: 2S or 3S; check the exact motors and pack before using 3S.
+- [ ] Motor rating must match the pack: the bridges apply pack voltage (8.4 V full 2S, 12.6 V full 3S). 6 V motors on 8.4 V are overdriven: limit PWM in firmware or use motors rated for the pack.
+
+## Mounting
+
+- [ ] Bottom-left mounting hole (nearest RX/TX, board position x 108.6, y 109.75): **nylon washers** under the screw head and on the bottom. RX (top) and MCU_5V (bottom) tracks pass under the hardware, and scraped mask would short them to the screw. Applies to both boards.
+- [ ] A washer under the board lifts it: fit the same thickness at all four holes and re-check the cover fit.
+
+## OLED over C11/C13
+
+- [ ] Solder C11/C13 (10.5 mm cans) before the OLED socket.
+- [ ] Put Kapton tape on both can tops.
+- [ ] Mount the OLED on the 11 mm socket stack (module underside at least 11 mm above the board), not on its short stock header.
+
+Do **not** run "Update footprints from library" on C11/C13/U6/U7 in KiCad: it restores the removed paste openings.
 
 ## Soldering order (DRV8874)
 
-Solder U6/U7 exposed pads first with hot air / hot plate, then the bottom parts (C9/C10 sit under the drivers).
+Solder U6/U7 first, then the bottom parts (C9/C10 sit under the drivers).
+
+- [ ] Exposed pad: a small paste dot (not a full-pad print) and flux, on the hot plate (hot air from the top alone is too slow: the pad is tied to planes).
+- [ ] Check the leads for opens and bridges, then pad 17 to GND (TP4): near 0 ohm.
+
+## Soldering XT30
+
+Pad 2 (GND) is solidly joined to the planes on all layers, pad 1 to the large BAT_RAW pours. A cold joint here causes resets under motor load.
+
+- [ ] Use a 70-100 W iron with a large chisel tip and preheat the board (hot plate or hot air, about 100-120 C).
+- [ ] Check that both joints wet the pad and the pin all round, on both sides where visible.
+- [ ] Strain-relieve the pigtail (cable tie or glue).
 
 ## After soldering XT30 and SW1 (battery disconnected)
 
