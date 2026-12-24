@@ -24,7 +24,7 @@ OUT_MD = SELF / "purchase_rev22.md"
 PASSIVE_RE = re.compile(r"_(0402|0603|0805|1206)_")
 PASSIVE_MOQ = 100
 DRV8876_CODE = "C575551"
-R1K_CODE = "C21190"
+R1K_CODE = "C22765"  # 1.2k: ITRIP ~1.25 A keeps DRV8876 below thermal shutdown (2026-12-24-drv-thermal-experiment.md)
 OUT_FIELDS = ["LCSC", "Value", "Package", "Qty_TA6586", "Qty_DRV8874", "Order_qty",
               "Unit_USD", "Line_USD", "Refs_TA6586", "Refs_DRV8874", "Note"]
 
@@ -132,15 +132,15 @@ def build():
         "Unit_USD": price_of(drv8876), "Line_USD": round(price_of(drv8876) * int(drv8876["Order_2TA_2DRV"]), 4),
         "Refs_TA6586": "", "Refs_DRV8874": "",
         "Note": "owner choice: stand-in while DRV8874PWPR is out of stock; U6/U7 refs are on the DRV8874PWPR row; "
-                "needs R18/R19 = 1.0k (see C21190). " + drv8876["Notes"].strip(), "_hand": False,
+                "needs R18/R19 = 1.2k (see C22765). " + drv8876["Notes"].strip(), "_hand": False,
     })
     r1k = old[R1K_CODE] if R1K_CODE in old else None
     rows.append({
-        "LCSC": R1K_CODE, "Value": "1.0k", "Package": "R_0603_1608Metric",
+        "LCSC": R1K_CODE, "Value": "1.2k", "Package": "R_0603_1608Metric",
         "Qty_TA6586": 0, "Qty_DRV8874": 2, "Order_qty": 0 if any(r["LCSC"] == R1K_CODE for r in rows) else PASSIVE_MOQ,
         "Unit_USD": "", "Line_USD": "",
         "Refs_TA6586": "", "Refs_DRV8874": "R18 R19",
-        "Note": "R18/R19 rework to 1.0k, only with DRV8876 (owner choice); not a hand-list ref; price unknown. "
+        "Note": "R18/R19 rework to 1.2k (UNI-ROYAL 0603WAF1201T5E, Basic), only with DRV8876; ITRIP ~1.25 A; not a hand-list ref; price unknown. "
                 + (r1k["Notes"].strip() if r1k else ""), "_hand": False,
     })
     return rows

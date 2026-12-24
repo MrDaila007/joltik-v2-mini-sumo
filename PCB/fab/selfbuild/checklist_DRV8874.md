@@ -52,7 +52,7 @@ Look for solder bridges, then check with a multimeter. Capacitors may make it be
 | [ ] | 470uF 25V | CP_Elec_10x10.5 | 2 | C11, C13 | C3445246 | YES |
 | [ ] | DRV8874PWPR | HTSSOP-16-1EP_TI_PWP0016J | 2 | U6, U7 | C1855818 | YES |
 
-R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.0k (LCSC C21190).
+R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.2k (LCSC C22765): ITRIP about 1.25 A, keeps the DRV8876 out of thermal shutdown in a long stall (see PCB/reports/review/2026-12-24-drv-thermal-experiment.md).
 
 ## Through-hole / modules / hand parts
 

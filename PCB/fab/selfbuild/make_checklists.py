@@ -186,7 +186,7 @@ def build(board):
               "put Kapton tape under SW1, and check that the SW1 frame has no continuity to BAT_RAW, BAT_IN or GND.", ""]
     lines += [f"## {S_TOP_HAND}", "", *smd_table(sec[S_TOP_HAND]), ""]
     if board == "DRV8874":
-        lines += ["R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.0k (LCSC C21190).", ""]
+        lines += ["R18/R19 are factory-placed 2.2k (for DRV8874). If DRV8876 is fitted as U6/U7, rework R18/R19 to 1.2k (LCSC C22765): ITRIP about 1.25 A, keeps the DRV8876 out of thermal shutdown in a long stall (see PCB/reports/review/2026-12-24-drv-thermal-experiment.md).", ""]
     lines += [f"## {S_THT}", "", *part_table(sec[S_THT], hand), ""]
     lines += [f"## {S_TOP}", "", *smd_table(sec[S_TOP]), ""]
     lines += [f"## {S_DNP}", "", *dnp_table(sec[S_DNP]), ""]

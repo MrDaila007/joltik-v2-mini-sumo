@@ -17,7 +17,7 @@ C25804,10k,R_0603_1608Metric,6,4,100,0.0017,0.17,R18 R19 R20 R21 R22 R24,R3 R21 
 C25803,100k,R_0603_1608Metric,1,0,100,0.002,0.2,R23,,
 C23178,470k,R_0603_1608Metric,1,1,100,,,R31,R31,price unknown
 C25819,47k,R_0603_1608Metric,1,1,100,,,R32,R32,price unknown
-C21190,1k,R_0603_1608Metric,1,1,100,,,R33,R33,R33 (power switch); the same reel covers the optional R18/R19 rework; price unknown
+C21190,1k,R_0603_1608Metric,1,1,100,,,R33,R33,"old list: Superseded 2026-12-24: with DRV8876 use R18/R19 1.2k (C22765), see DRV8874_sourcing.md. Price unknown, check cart; price unknown"
 C23138,330R,R_0603_1608Metric,1,1,100,,,R34,R34,price unknown
 ,START,HDR-M-2.54_1X4,1,1,5,,,START_MODULE,START_MODULE,no LCSC code in hand list; old list hint C2337 (price not used); price unknown
 ,SW_PWR,SW_Slide_SPDT_Angled_KLS7-SS04-12F23,1,1,5,,,SW1,SW1,"KLS7-SS04-12F23-EG4, bought locally (not at LCSC); price unknown"
@@ -30,5 +30,5 @@ C19077569,SMBJ15A,D_SMB,0,1,3,,,,D1,price unknown
 C23153,39k,R_0603_1608Metric,0,1,100,0.0017,0.17,,R1,
 C22790,12k,R_0603_1608Metric,0,1,100,0.0015,0.15,,R20,
 C1855818,DRV8874PWPR,HTSSOP-16-1EP_TI_PWP0016J,0,2,5,,,,U6 U7,"old list: NOT IN STOCK (DigiKey incoming 2027-02-22, see lcsc_alternatives.md, seen 2026-12-21). Excluded from totals (LCSC list price 5.7791 @1); price unknown"
-C575551,DRV8876PWPR (stand-in for U6/U7),HTSSOP-16-1EP_TI_PWP0016J,0,2,6,0.737,4.422,,,owner choice: stand-in while DRV8874PWPR is out of stock; U6/U7 refs are on the DRV8874PWPR row; needs R18/R19 = 1.0k (see C21190). Pin-compatible substitute while DRV8874PWPR is out of stock; 4 + 2 spares. Requires R18/R19 = 1.0k
-C21190,1.0k,R_0603_1608Metric,0,2,0,,,,R18 R19,"R18/R19 rework to 1.0k, only with DRV8876 (owner choice); not a hand-list ref; price unknown. Only with DRV8876: R18/R19 1.0k instead of 2.2k (ITRIP 1.5 A). Price unknown, check cart"
+C575551,DRV8876PWPR (stand-in for U6/U7),HTSSOP-16-1EP_TI_PWP0016J,0,2,6,0.737,4.422,,,owner choice: stand-in while DRV8874PWPR is out of stock; U6/U7 refs are on the DRV8874PWPR row; needs R18/R19 = 1.2k (see C22765). Pin-compatible substitute while DRV8874PWPR is out of stock; 4 + 2 spares. Requires R18/R19 = 1.2k (C22765)
+C22765,1.2k,R_0603_1608Metric,0,2,100,,,,R18 R19,"R18/R19 rework to 1.2k (UNI-ROYAL 0603WAF1201T5E, Basic), only with DRV8876; ITRIP ~1.25 A; not a hand-list ref; price unknown. "

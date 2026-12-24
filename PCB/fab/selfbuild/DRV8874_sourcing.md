@@ -90,3 +90,7 @@ ITRIP = VREF / (R x AIPROPI).
 | R18, R19 | 4 (MOQ 100) | UNI-ROYAL | 0603WAF1001T5E (1.0k) | Resistor_SMD:R_0603_1608Metric | C21190 |
 
 The KiCad files, `purchase_LCSC.csv` and the checklists still show DRV8874 and 2.2k.
+
+## Update 2026-12-24: R18/R19 = 1.2k with DRV8876 (owner decision)
+
+The thermal model (`PCB/reports/review/2026-12-24-drv-thermal-experiment.md`, calculated) shows DRV8876 at 1.5 A with both motors stalled reaches thermal shutdown after about 40-85 s; more vias or copper under the drivers buy only 2-10 C. Owner decision: fit R18/R19 = **1.2k** (UNI-ROYAL 0603WAF1201T5E, LCSC C22765, Basic) with DRV8876, giving ITRIP about 1.25 A (below 140 C for 3 min in the model). The 1.0k values above are superseded. Return to 2.2k when DRV8874 is fitted.
