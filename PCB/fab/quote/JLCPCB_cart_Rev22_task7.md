@@ -60,6 +60,10 @@ Pin-1 dots are at the silkscreen marks and the parts are centred on their pads.
 
 There is no U17 on the DRV8874 board. L1 (C54620127) still has no JLCPCB model, so its body orientation cannot be seen. Check it in the DFM preview after ordering.
 
+## PCBA $20 coupon (checked 2026-12-25)
+
+Claimed from the coupon center at the owner's request; valid until 2027-01-23 (the cart shows 2027-01-24). Condition: "For orders over $100 excluding freight". With both boards selected the cart lists it under **Unavailable coupons**, although the goods total is 107.59. The site gives no reason. This fits a threshold that counts only the PCBA part (42.90 + 38.49 = 81.39). New User SMT $10 stays the best coupon and the total stays 108.21. Screenshot: `cart_coupon_PCBA20_unavailable.jpg`.
+
 ## Not done or not known
 
 - Customer # and Remark were left empty. The cart did not ask for an address.
