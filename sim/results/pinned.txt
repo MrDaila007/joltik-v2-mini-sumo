@@ -1,0 +1,9 @@
+pinned: 420 rounds, 394 s. MODEL ONLY, nothing is measured on the robot. [..] = 95 % interval
+case                                                    n            win %           loss %  self-out %  outcomes
+DRV8874 2S, pinned, firmware                           60     5 [  2.. 14]    27 [ 17.. 39]           0  {'draw_timeout': 41, 'loss_pushed': 16, 'win_push': 3}
+DRV8874 3S, pinned, firmware                           60    23 [ 14.. 35]    20 [ 12.. 32]           0  {'draw_timeout': 34, 'win_push': 14, 'loss_pushed': 12}
+TA6586 2S, pinned, firmware                            60     3 [  1.. 11]    40 [ 29.. 53]           0  {'draw_timeout': 34, 'loss_pushed': 24, 'win_push': 2}
+DRV8874 2S, pinned, full ahead                         60     0 [ -0..  6]   100 [ 94..100]           0  {'loss_pushed': 60}
+DRV8874 2S, pinned, full reverse                       60     8 [  4.. 18]    92 [ 82.. 96]          73  {'loss_selfout': 44, 'loss_pushed': 11, 'win_push': 4, 'win_selfout': 1}
+DRV8874 2S, pinned, spin 255                           60     0 [ -0..  6]   100 [ 94..100]           0  {'loss_pushed': 60}
+DRV8874 2S, pinned, stop                               60     0 [ -0..  6]   100 [ 94..100]           0  {'loss_pushed': 60}

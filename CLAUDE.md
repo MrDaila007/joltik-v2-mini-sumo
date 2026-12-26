@@ -11,6 +11,7 @@ Joltik V2 is a mini sumo robot project containing both CAD designs (SolidWorks) 
 ## Repository Structure
 
 - **CAD/** — SolidWorks parts, assemblies, and drawings in `CAD/SolidWorks/`, DXF cut files in `CAD/CUT/`, plus STEP/KOMPAS and STL exports. CAD agent rules, FreeCAD/SolidCraft MCP, and skills live in `CAD/AGENTS.md`.
+- **sim/** — MuJoCo model of a round that runs the real Zephyr combat code on a PC; see `sim/README.md`. Model only, not measured.
 - **FIRMWARE/** — Arduino sketches and bundled libraries
   - `JoltikV1_last_test_firmware/` — Main competition firmware (ATmega-based, V1 board). Implements search/attack/backoff state machine with SharpIR and digital opponent sensors, TA6586 dual H-bridge motor driver, optional GyverMotor2 library support.
   - `Joltik_sumo_board_test/` — Board test firmware (RP2040-Zero, V2 board). Tests motors, digital/analog sensors, WS2812 LED, IR remote (RC5), optional OLED display. Uses second core (`loop1()`) for IR processing.

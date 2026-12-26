@@ -1,0 +1,22 @@
+matched: 800 rounds, 277 s. MODEL ONLY, nothing is measured on the robot. [..] = 95 % interval
+case                                                    n            win %           loss %  self-out %  outcomes
+DRV8874 2S, rammer, opp_left, tactic 1                 40     8 [  3.. 20]    80 [ 65.. 90]           0  {'loss_pushed': 32, 'win_push': 3, 'replay_interlock': 3, 'draw_timeout': 2}
+DRV8874 2S, rammer, opp_left, tactic 3                 40    22 [ 12.. 38]    15 [  7.. 29]           0  {'replay_interlock': 23, 'win_motionless': 9, 'loss_motionless': 6, 'draw_timeout': 2}
+DRV8874 2S, rammer, opp_right, tactic 1                40     8 [  3.. 20]    92 [ 80.. 97]           0  {'loss_pushed': 37, 'win_push': 3}
+DRV8874 2S, rammer, opp_right, tactic 4                40    10 [  4.. 23]     8 [  3.. 20]           0  {'replay_interlock': 31, 'win_motionless': 4, 'loss_motionless': 3, 'draw_timeout': 2}
+DRV8874 2S, rammer, back, tactic 2                     40     0 [ -0..  9]   100 [ 91..100]           0  {'loss_pushed': 39, 'loss_motionless': 1}
+DRV8874 2S, flanker, opp_left, tactic 1                40    30 [ 18.. 45]    70 [ 55.. 82]           0  {'loss_pushed': 28, 'win_push': 11, 'win_selfout': 1}
+DRV8874 2S, flanker, opp_left, tactic 3                40    92 [ 80.. 97]     0 [ -0..  9]           0  {'win_push': 33, 'win_selfout': 4, 'draw_timeout': 3}
+DRV8874 2S, flanker, opp_right, tactic 1               40    25 [ 14.. 40]    75 [ 60.. 86]           0  {'loss_pushed': 30, 'win_push': 10}
+DRV8874 2S, flanker, opp_right, tactic 4               40    75 [ 60.. 86]     0 [ -0..  9]           0  {'win_push': 29, 'draw_timeout': 10, 'win_selfout': 1}
+DRV8874 2S, flanker, back, tactic 2                    40    52 [ 37.. 67]    28 [ 16.. 43]           0  {'win_push': 20, 'loss_pushed': 11, 'draw_timeout': 8, 'win_selfout': 1}
+DRV8874 3S, rammer, opp_left, tactic 1                 40    32 [ 20.. 48]    68 [ 52.. 80]           0  {'loss_pushed': 27, 'win_selfout': 9, 'win_push': 4}
+DRV8874 3S, rammer, opp_left, tactic 3                 40    15 [  7.. 29]    22 [ 12.. 38]           0  {'replay_interlock': 22, 'loss_motionless': 5, 'loss_pushed': 4, 'draw_timeout': 3, 'win_motionless': 3, 'win_push': 2, 'win_selfout': 1}
+DRV8874 3S, rammer, opp_right, tactic 1                40    25 [ 14.. 40]    75 [ 60.. 86]           5  {'loss_pushed': 28, 'win_push': 7, 'win_selfout': 3, 'loss_selfout': 2}
+DRV8874 3S, rammer, opp_right, tactic 4                40    25 [ 14.. 40]    40 [ 26.. 55]           0  {'replay_interlock': 14, 'loss_motionless': 8, 'loss_pushed': 8, 'win_motionless': 7, 'win_push': 2, 'win_selfout': 1}
+DRV8874 3S, rammer, back, tactic 2                     40     5 [  1.. 17]    95 [ 83.. 99]           0  {'loss_pushed': 37, 'win_push': 2, 'loss_motionless': 1}
+DRV8874 3S, flanker, opp_left, tactic 1                40    18 [  9.. 32]    82 [ 68.. 91]           5  {'loss_pushed': 31, 'win_push': 5, 'win_selfout': 2, 'loss_selfout': 2}
+DRV8874 3S, flanker, opp_left, tactic 3                40    95 [ 83.. 99]     2 [  0.. 13]           0  {'win_push': 37, 'loss_pushed': 1, 'draw_timeout': 1, 'win_selfout': 1}
+DRV8874 3S, flanker, opp_right, tactic 1               40    28 [ 16.. 43]    72 [ 57.. 84]           5  {'loss_pushed': 27, 'win_push': 9, 'win_selfout': 2, 'loss_selfout': 2}
+DRV8874 3S, flanker, opp_right, tactic 4               40    95 [ 83.. 99]     2 [  0.. 13]           0  {'win_push': 37, 'win_selfout': 1, 'loss_pushed': 1, 'replay_interlock': 1}
+DRV8874 3S, flanker, back, tactic 2                    40    72 [ 57.. 84]    25 [ 14.. 40]           0  {'win_selfout': 15, 'win_push': 14, 'loss_pushed': 10, 'draw_timeout': 1}

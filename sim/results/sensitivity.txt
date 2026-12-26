@@ -1,0 +1,58 @@
+sensitivity: 2240 rounds, 1333 s. MODEL ONLY, nothing is measured on the robot. [..] = 95 % interval
+case                                                    n            win %           loss %  self-out %  outcomes
+base, flanker face                                     40    78 [ 62.. 88]     0 [ -0..  9]           0  {'win_push': 29, 'draw_timeout': 9, 'win_selfout': 2}
+base, flanker side                                     40    18 [  9.. 32]    82 [ 68.. 91]           2  {'loss_pushed': 32, 'win_push': 6, 'loss_selfout': 1, 'win_selfout': 1}
+base, rammer pinned                                    40     5 [  1.. 17]    28 [ 16.. 43]           0  {'draw_timeout': 27, 'loss_pushed': 11, 'win_push': 2}
+base, stationary face                                  40    38 [ 24.. 53]     0 [ -0..  9]           0  {'replay_no_contact': 25, 'win_push': 15}
+mu_tyre 0.5, flanker face                              40    95 [ 83.. 99]     0 [ -0..  9]           0  {'win_push': 32, 'win_selfout': 6, 'draw_timeout': 2}
+mu_tyre 0.5, flanker side                              40    42 [ 29.. 58]    58 [ 42.. 71]           2  {'loss_pushed': 22, 'win_push': 14, 'win_selfout': 3, 'loss_selfout': 1}
+mu_tyre 0.5, rammer pinned                             40     2 [  0.. 13]    18 [  9.. 32]           0  {'draw_timeout': 21, 'replay_interlock': 11, 'loss_pushed': 6, 'loss_motionless': 1, 'win_motionless': 1}
+mu_tyre 0.5, stationary face                           40    22 [ 12.. 38]     0 [ -0..  9]           0  {'replay_no_contact': 31, 'win_push': 9}
+mu_tyre 1.2, flanker face                              40   100 [ 91..100]     0 [ -0..  9]           0  {'win_push': 38, 'win_motionless': 2}
+mu_tyre 1.2, flanker side                              40    15 [  7.. 29]    85 [ 71.. 93]           2  {'loss_pushed': 33, 'win_push': 6, 'loss_selfout': 1}
+mu_tyre 1.2, rammer pinned                             40     0 [ -0..  9]   100 [ 91..100]           0  {'loss_pushed': 40}
+mu_tyre 1.2, stationary face                           40    35 [ 22.. 50]     0 [ -0..  9]           0  {'replay_no_contact': 26, 'win_push': 14}
+mu_blade 0.15, flanker face                            40   100 [ 91..100]     0 [ -0..  9]           0  {'win_push': 37, 'win_selfout': 3}
+mu_blade 0.15, flanker side                            40     8 [  3.. 20]    92 [ 80.. 97]           0  {'loss_pushed': 37, 'win_push': 3}
+mu_blade 0.15, rammer pinned                           40     0 [ -0..  9]   100 [ 91..100]           0  {'loss_pushed': 40}
+mu_blade 0.15, stationary face                         40    78 [ 62.. 88]     0 [ -0..  9]           0  {'win_push': 31, 'replay_no_contact': 9}
+torsion 0.002, flanker face                            40    92 [ 80.. 97]     0 [ -0..  9]           0  {'win_push': 35, 'draw_timeout': 3, 'win_selfout': 2}
+torsion 0.002, flanker side                            40    20 [ 10.. 35]    80 [ 65.. 90]           0  {'loss_pushed': 32, 'win_push': 7, 'win_selfout': 1}
+torsion 0.002, rammer pinned                           40     5 [  1.. 17]    45 [ 31.. 60]           0  {'draw_timeout': 20, 'loss_pushed': 18, 'win_push': 2}
+torsion 0.002, stationary face                         40    32 [ 20.. 48]     0 [ -0..  9]           0  {'replay_no_contact': 27, 'win_push': 13}
+torsion 0.010, flanker face                            40    70 [ 55.. 82]     0 [ -0..  9]           0  {'win_push': 27, 'draw_timeout': 12, 'win_selfout': 1}
+torsion 0.010, flanker side                            40    15 [  7.. 29]    85 [ 71.. 93]           0  {'loss_pushed': 34, 'win_push': 6}
+torsion 0.010, rammer pinned                           40     5 [  1.. 17]    42 [ 29.. 58]           0  {'draw_timeout': 21, 'loss_pushed': 17, 'win_push': 2}
+torsion 0.010, stationary face                         40    35 [ 22.. 50]     0 [ -0..  9]           0  {'replay_no_contact': 26, 'win_push': 14}
+range 0.25, flanker face                               40    82 [ 68.. 91]     0 [ -0..  9]           0  {'win_push': 32, 'draw_timeout': 7, 'win_selfout': 1}
+range 0.25, flanker side                               40    18 [  9.. 32]    82 [ 68.. 91]           2  {'loss_pushed': 32, 'win_push': 6, 'loss_selfout': 1, 'win_selfout': 1}
+range 0.25, rammer pinned                              40     5 [  1.. 17]    28 [ 16.. 43]           0  {'draw_timeout': 27, 'loss_pushed': 11, 'win_push': 2}
+range 0.25, stationary face                            40     0 [ -0..  9]     0 [ -0..  9]           0  {'replay_no_contact': 40}
+range 0.60, flanker face                               40    65 [ 50.. 78]    10 [  4.. 23]           0  {'win_push': 26, 'draw_timeout': 10, 'loss_pushed': 4}
+range 0.60, flanker side                               40    15 [  7.. 29]    82 [ 68.. 91]           8  {'loss_pushed': 30, 'win_push': 5, 'loss_selfout': 3, 'draw_timeout': 1, 'win_selfout': 1}
+range 0.60, rammer pinned                              40     2 [  0.. 13]    55 [ 40.. 69]           0  {'loss_pushed': 22, 'draw_timeout': 17, 'win_push': 1}
+range 0.60, stationary face                            40   100 [ 91..100]     0 [ -0..  9]           0  {'win_push': 40}
+range 0.90, flanker face                               40    52 [ 37.. 67]    38 [ 24.. 53]          22  {'win_push': 21, 'loss_selfout': 9, 'loss_pushed': 6, 'draw_timeout': 4}
+range 0.90, flanker side                               40    12 [  5.. 26]    88 [ 74.. 95]          48  {'loss_selfout': 19, 'loss_pushed': 16, 'win_push': 4, 'win_selfout': 1}
+range 0.90, rammer pinned                              40     0 [ -0..  9]   100 [ 91..100]           0  {'loss_pushed': 40}
+range 0.90, stationary face                            40    78 [ 62.. 88]    22 [ 12.. 38]          20  {'win_push': 31, 'loss_selfout': 8, 'loss_pushed': 1}
+sensor 20 ms, flanker face                             40    80 [ 65.. 90]     0 [ -0..  9]           0  {'win_push': 32, 'draw_timeout': 8}
+sensor 20 ms, flanker side                             40    18 [  9.. 32]    82 [ 68.. 91]           0  {'loss_pushed': 33, 'win_push': 7}
+sensor 20 ms, rammer pinned                            40     5 [  1.. 17]    28 [ 16.. 43]           0  {'draw_timeout': 27, 'loss_pushed': 11, 'win_push': 2}
+sensor 20 ms, stationary face                          40    38 [ 24.. 53]     0 [ -0..  9]           0  {'replay_no_contact': 25, 'win_push': 15}
+loop 2 ms, flanker face                                40    80 [ 65.. 90]     0 [ -0..  9]           0  {'win_push': 31, 'draw_timeout': 8, 'win_selfout': 1}
+loop 2 ms, flanker side                                40    15 [  7.. 29]    82 [ 68.. 91]           0  {'loss_pushed': 33, 'win_push': 6, 'draw_timeout': 1}
+loop 2 ms, rammer pinned                               40     0 [ -0..  9]    42 [ 29.. 58]           0  {'draw_timeout': 23, 'loss_pushed': 17}
+loop 2 ms, stationary face                             40    38 [ 24.. 53]     0 [ -0..  9]           0  {'replay_no_contact': 25, 'win_push': 15}
+mass 0.45, flanker face                                40    90 [ 77.. 96]     0 [ -0..  9]           0  {'win_push': 34, 'draw_timeout': 4, 'win_selfout': 2}
+mass 0.45, flanker side                                40    18 [  9.. 32]    80 [ 65.. 90]           0  {'loss_pushed': 32, 'win_push': 6, 'draw_timeout': 1, 'win_selfout': 1}
+mass 0.45, rammer pinned                               40    10 [  4.. 23]    32 [ 20.. 48]           0  {'draw_timeout': 23, 'loss_pushed': 13, 'win_push': 4}
+mass 0.45, stationary face                             40    48 [ 33.. 63]     0 [ -0..  9]           0  {'replay_no_contact': 21, 'win_push': 19}
+stall 0.4, flanker face                                40    62 [ 47.. 76]     2 [  0.. 13]           0  {'win_push': 25, 'draw_timeout': 14, 'loss_pushed': 1}
+stall 0.4, flanker side                                40    22 [ 12.. 38]    70 [ 55.. 82]           2  {'loss_pushed': 27, 'win_push': 9, 'draw_timeout': 3, 'loss_selfout': 1}
+stall 0.4, rammer pinned                               40     0 [ -0..  9]    45 [ 31.. 60]           0  {'draw_timeout': 22, 'loss_pushed': 18}
+stall 0.4, stationary face                             40    92 [ 80.. 97]     0 [ -0..  9]           0  {'win_push': 37, 'replay_no_contact': 3}
+PWM 20 kHz, flanker face                               40    80 [ 65.. 90]     0 [ -0..  9]           0  {'win_push': 31, 'draw_timeout': 8, 'win_selfout': 1}
+PWM 20 kHz, flanker side                               40     5 [  1.. 17]    95 [ 83.. 99]           2  {'loss_pushed': 37, 'win_push': 2, 'loss_selfout': 1}
+PWM 20 kHz, rammer pinned                              40     8 [  3.. 20]    40 [ 26.. 55]           0  {'draw_timeout': 21, 'loss_pushed': 16, 'win_push': 3}
+PWM 20 kHz, stationary face                            40    38 [ 24.. 53]     0 [ -0..  9]           0  {'replay_no_contact': 25, 'win_push': 15}

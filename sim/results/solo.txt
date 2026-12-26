@@ -1,0 +1,26 @@
+solo: 960 rounds, 74 s. MODEL ONLY, nothing is measured on the robot. [..] = 95 % interval
+case                                                    n            win %           loss %  self-out %  outcomes
+DRV8874 2S, tactic 1, face                             40     0 [ -0..  9]     0 [ -0..  9]           0  {'stayed': 40}
+DRV8874 2S, tactic 1, side                             40     0 [ -0..  9]    12 [  5.. 26]          12  {'stayed': 35, 'loss_selfout': 5}
+DRV8874 2S, tactic 1, back                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 2S, tactic 2, face                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 2S, tactic 2, side                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 2S, tactic 2, back                             40     0 [ -0..  9]     0 [ -0..  9]           0  {'stayed': 40}
+DRV8874 2S, tactic 3, face                             40     0 [ -0..  9]     2 [  0.. 13]           2  {'stayed': 39, 'loss_selfout': 1}
+DRV8874 2S, tactic 3, side                             40     0 [ -0..  9]     2 [  0.. 13]           2  {'stayed': 39, 'loss_selfout': 1}
+DRV8874 2S, tactic 3, back                             40     0 [ -0..  9]    85 [ 71.. 93]          85  {'loss_selfout': 34, 'stayed': 6}
+DRV8874 2S, tactic 4, face                             40     0 [ -0..  9]    55 [ 40.. 69]          55  {'loss_selfout': 22, 'stayed': 18}
+DRV8874 2S, tactic 4, side                             40     0 [ -0..  9]    28 [ 16.. 43]          28  {'stayed': 29, 'loss_selfout': 11}
+DRV8874 2S, tactic 4, back                             40     0 [ -0..  9]    70 [ 55.. 82]          70  {'loss_selfout': 28, 'stayed': 12}
+DRV8874 3S, tactic 1, face                             40     0 [ -0..  9]     0 [ -0..  9]           0  {'stayed': 40}
+DRV8874 3S, tactic 1, side                             40     0 [ -0..  9]    22 [ 12.. 38]          22  {'stayed': 31, 'loss_selfout': 9}
+DRV8874 3S, tactic 1, back                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 3S, tactic 2, face                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 3S, tactic 2, side                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 3S, tactic 2, back                             40     0 [ -0..  9]     0 [ -0..  9]           0  {'stayed': 40}
+DRV8874 3S, tactic 3, face                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 3S, tactic 3, side                             40     0 [ -0..  9]    35 [ 22.. 50]          35  {'stayed': 26, 'loss_selfout': 14}
+DRV8874 3S, tactic 3, back                             40     0 [ -0..  9]    88 [ 74.. 95]          88  {'loss_selfout': 35, 'stayed': 5}
+DRV8874 3S, tactic 4, face                             40     0 [ -0..  9]   100 [ 91..100]         100  {'loss_selfout': 40}
+DRV8874 3S, tactic 4, side                             40     0 [ -0..  9]    65 [ 50.. 78]          65  {'loss_selfout': 26, 'stayed': 14}
+DRV8874 3S, tactic 4, back                             40     0 [ -0..  9]    78 [ 62.. 88]          78  {'loss_selfout': 31, 'stayed': 9}

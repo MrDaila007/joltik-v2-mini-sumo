@@ -1,0 +1,38 @@
+bouts: 2160 rounds, 445 s. MODEL ONLY, nothing is measured on the robot. [..] = 95 % interval
+case                                                    n            win %           loss %  self-out %  outcomes
+DRV8874 2S, stationary, face                           60    38 [ 27.. 51]     0 [ -0..  6]           0  {'replay_no_contact': 37, 'win_push': 23}
+DRV8874 2S, stationary, side                           60    58 [ 46.. 70]    13 [  7.. 24]          13  {'win_push': 35, 'replay_no_contact': 17, 'loss_selfout': 8}
+DRV8874 2S, stationary, back                           60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 2S, circling, face                             60    68 [ 56.. 79]     3 [  1.. 11]           0  {'win_selfout': 16, 'win_push': 14, 'replay_interlock': 13, 'win_motionless': 11, 'draw_timeout': 4, 'loss_pushed': 2}
+DRV8874 2S, circling, side                             60    77 [ 65.. 86]    18 [ 11.. 30]           3  {'win_selfout': 35, 'win_push': 9, 'loss_pushed': 9, 'loss_selfout': 2, 'replay_interlock': 2, 'win_motionless': 2, 'draw_timeout': 1}
+DRV8874 2S, circling, back                             60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 2S, rammer, face                               60    18 [ 11.. 30]    15 [  8.. 26]           0  {'replay_interlock': 39, 'win_motionless': 11, 'loss_motionless': 7, 'loss_pushed': 2, 'draw_timeout': 1}
+DRV8874 2S, rammer, side                               60     8 [  4.. 18]    92 [ 82.. 96]           0  {'loss_pushed': 54, 'win_push': 4, 'loss_motionless': 1, 'win_motionless': 1}
+DRV8874 2S, rammer, back                               60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 2S, flanker, face                              60    80 [ 68.. 88]     0 [ -0..  6]           0  {'win_push': 46, 'draw_timeout': 12, 'win_selfout': 2}
+DRV8874 2S, flanker, side                              60    15 [  8.. 26]    85 [ 74.. 92]           2  {'loss_pushed': 50, 'win_push': 8, 'loss_selfout': 1, 'win_selfout': 1}
+DRV8874 2S, flanker, back                              60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 3S, stationary, face                           60    72 [ 59.. 81]     8 [  4.. 18]           0  {'win_push': 43, 'replay_no_contact': 12, 'loss_pushed': 5}
+DRV8874 3S, stationary, side                           60    60 [ 47.. 71]    25 [ 16.. 37]          25  {'win_push': 36, 'loss_selfout': 15, 'replay_no_contact': 9}
+DRV8874 3S, stationary, back                           60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 3S, circling, face                             60    77 [ 65.. 86]     2 [  0..  9]           0  {'win_selfout': 33, 'win_push': 13, 'draw_timeout': 11, 'replay_interlock': 2, 'loss_pushed': 1}
+DRV8874 3S, circling, side                             60    83 [ 72.. 91]    17 [  9.. 28]           2  {'win_selfout': 47, 'loss_pushed': 9, 'win_push': 3, 'loss_selfout': 1}
+DRV8874 3S, circling, back                             60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 3S, rammer, face                               60    18 [ 11.. 30]    33 [ 23.. 46]           0  {'replay_interlock': 26, 'loss_motionless': 16, 'win_motionless': 9, 'loss_pushed': 4, 'draw_timeout': 3, 'win_push': 2}
+DRV8874 3S, rammer, side                               60    47 [ 35.. 59]    53 [ 41.. 65]           0  {'loss_pushed': 32, 'win_push': 18, 'win_selfout': 10}
+DRV8874 3S, rammer, back                               60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+DRV8874 3S, flanker, face                              60    93 [ 84.. 97]     5 [  2.. 14]           3  {'win_push': 46, 'win_selfout': 10, 'loss_selfout': 2, 'replay_interlock': 1, 'loss_pushed': 1}
+DRV8874 3S, flanker, side                              60    27 [ 17.. 39]    73 [ 61.. 83]           2  {'loss_pushed': 43, 'win_selfout': 10, 'win_push': 6, 'loss_selfout': 1}
+DRV8874 3S, flanker, back                              60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+TA6586 2S, stationary, face                            60    33 [ 23.. 46]     0 [ -0..  6]           0  {'replay_no_contact': 40, 'win_push': 20}
+TA6586 2S, stationary, side                            60    48 [ 36.. 61]    17 [  9.. 28]          17  {'win_push': 29, 'replay_no_contact': 21, 'loss_selfout': 10}
+TA6586 2S, stationary, back                            60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+TA6586 2S, circling, face                              60    63 [ 51.. 74]     3 [  1.. 11]           0  {'win_push': 14, 'win_selfout': 13, 'replay_interlock': 12, 'win_motionless': 11, 'draw_timeout': 8, 'loss_pushed': 2}
+TA6586 2S, circling, side                              60    73 [ 61.. 83]    18 [ 11.. 30]           3  {'win_selfout': 36, 'loss_pushed': 9, 'win_push': 7, 'replay_interlock': 3, 'loss_selfout': 2, 'draw_timeout': 2, 'win_motionless': 1}
+TA6586 2S, circling, back                              60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+TA6586 2S, rammer, face                                60    13 [  7.. 24]     3 [  1.. 11]           0  {'replay_interlock': 48, 'win_motionless': 8, 'draw_timeout': 2, 'loss_pushed': 1, 'loss_motionless': 1}
+TA6586 2S, rammer, side                                60     3 [  1.. 11]    97 [ 89.. 99]           0  {'loss_pushed': 58, 'win_push': 2}
+TA6586 2S, rammer, back                                60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
+TA6586 2S, flanker, face                               60    80 [ 68.. 88]     0 [ -0..  6]           0  {'win_push': 48, 'draw_timeout': 12}
+TA6586 2S, flanker, side                               60    18 [ 11.. 30]    82 [ 70.. 89]           0  {'loss_pushed': 49, 'win_push': 11}
+TA6586 2S, flanker, back                               60     0 [ -0..  6]   100 [ 94..100]         100  {'loss_selfout': 60}
